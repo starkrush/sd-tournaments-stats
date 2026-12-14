@@ -12,21 +12,17 @@ When nothing is new, it commits and deploys nothing. Everything here runs on Git
 - `archive/`: the past-tournaments add-on, wrapped around the page by `assemble.py`.
 - `site/` (not committed): what Pages serves. It includes `ver.json`; an open page polls it and reloads itself when it changes.
 
+## How the sync runs
+An hourly run (GitHub's schedule, free on public repos) stays up for about 55 minutes and checks the sheet every minute.
+When a new game is in, it rebuilds, commits and deploys, then starts a fresh run to keep watching. It stops early when
+no game is due and the next one is over an hour away, or when every game is done. The page has a "Refresh now" button.
+
 ## New tournament
 1. Edit `sync/config.json`: `"active": true`, new `sheet_id`. Reset `sync/last.json` to `{"g": 0, "pts": null}`.
 2. Check `sync/read_sheet.py` and `sync/sim.js` (game list `AV`) still match the new sheet.
-3. Turn the cron-job.org job on for game days.
 
 ## End of a tournament
-Set `"active": false` in `sync/config.json` and turn the cron-job.org job off.
+Set `"active": false` in `sync/config.json`. Paused runs exit in seconds.
 
-## Faster updates with cron-job.org (free)
-GitHub's own schedule (every 10 minutes here) often runs late, so an outside timer triggers the workflow instead.
-1. GitHub: Settings > Developer settings > Personal access tokens > Fine-grained tokens > Generate new token.
-   Repository access: Only select repositories > this repo. Permissions: Repository > Actions: Read and write. Nothing else.
-2. cron-job.org (free account): Create cronjob.
-   - URL: `https://api.github.com/repos/starkrush/sd-tournaments-stats/actions/workflows/sync.yml/dispatches`
-   - Schedule: every 2 minutes (limit it to game days/hours if you like).
-   - Advanced: request method POST; headers `Authorization: Bearer <token>`, `Accept: application/vnd.github+json`,
-     `X-GitHub-Api-Version: 2022-11-28`; request body `{"ref":"main"}`.
-   - A successful trigger returns HTTP 204.
+## Rebuild by hand
+Actions > sync > Run workflow, tick "force".
