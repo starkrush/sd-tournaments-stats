@@ -314,6 +314,7 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
   document.querySelectorAll('#fmt-s button').forEach(function (b) { b.addEventListener('click', function () {
     var was = cur; fmt = b.getAttribute('data-f'); try { localStorage.setItem('avalon-fmt', fmt); } catch (e) {}
     fillSel(); if (cur !== '14' || was !== '14') show();
+    if (document.getElementById('c14') && typeof cmp14 === 'function') cmp14();
   }); });
 
   /* the all-time tabs, in three groups picked by the mode switch above the page */
@@ -1614,7 +1615,7 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
   });
 
   /* ---- #14 against past champions: the six #14 teams in colour over every past champion's win chance in grey (in the #14 odds tab) ---- */
-  var c14x = 'share', c14ro = null, c14hide = {};
+  var c14x = 'share', c14ro = null, c14hide = {}, c14fmt = null;
   function cmp14() {
     var host = document.getElementById('main'); if (!host) return;
     var sec = document.getElementById('c14');
@@ -1624,31 +1625,30 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
     var G14 = Object.keys(ns).length || 1, hs = H ? H.h.filter(function (q) { return q && q.p1; }) : [];
     var C = ARCH.x.champions, C8 = (ARCH.x8 && ARCH.x8.champions) || [], P = G14 + 1, k, xs = [], mx = 0;
     var lastG = hs.length ? hs[hs.length - 1].g : 0;
-    sec.innerHTML = '<h2 id="c14-h">#14 against past champions</h2><p class="sub">Each #14 team\'s chance of 1st, in colour, over the 13 six-player champions\' chances through their own tournaments in grey, and the four 8-player champions\' in tan. The dashed lines are the average champion of each format. Eight-player teams start at 12.5%.</p>' +
+    sec.innerHTML = '<h2 id="c14-h">#14 against past champions</h2><p class="sub">Each #14 team\'s chance of 1st, in colour, over ' + (fmt === '8' ? 'the four 8-player champions\' chances through their own tournaments in tan' : fmt === '6' ? 'the 13 six-player champions\' chances through their own tournaments in grey' : 'the 13 six-player champions\' chances through their own tournaments in grey and the four 8-player champions\' in tan') + '. The dashed line is the average of ' + (fmt === 'all' ? 'all those champions' : 'those champions') + '; the Show setting above picks 6-player, 8-player or both.' + (fmt !== '6' ? ' Eight-player teams start at 12.5%.' : '') + '</p>' +
       '<div class="seg2" role="group" aria-label="Across"><button type="button" data-x="share" aria-pressed="' + (c14x === 'share') + '">Share of tournament</button><button type="button" data-x="game" aria-pressed="' + (c14x === 'game') + '">Game number</button></div>' +
       '<div class="fig tall"><div class="tip" hidden></div><svg role="img" aria-label="Each #14 team\'s win chance so far, over every past champion\'s in grey"></svg></div><ul class="lg"></ul>' +
       '<p class="sub">Hover over a line to name it; click a name to hide or show it. The dotted line is the 16.7% every team starts at.' + (c14x === 'share' ? ' Across is the share of each tournament\'s games played; #14 has ' + G14 + '.' : '') + '</p>';
     sec.querySelectorAll('button[data-x]').forEach(function (bt) { bt.addEventListener('click', function () { c14x = bt.getAttribute('data-x'); cmp14(); }); });
-    var gs = C.map(function (c) {
+    if (c14fmt !== fmt) { c14fmt = fmt; c14hide = {}; }
+    var gs = (fmt === '8' ? [] : C).map(function (c) {
       var v = [];
       if (c14x === 'share') for (k = 0; k < P; k++) { var f = k / (P - 1) * (c.p1.length - 1), i = Math.floor(f), r = f - i; v.push(i + 1 < c.p1.length ? c.p1[i] * (1 - r) + c.p1[i + 1] * r : c.p1[i]); }
       else v = c.p1.slice();
       return { name: '#' + c.n + ' ' + c.team + ' (champion)', c: '#9a9a9a', ghost: true, w: 1.5, v: v };
     });
-    gs.forEach(function (se) { mx = Math.max(mx, se.v.length); });
-    var av = []; for (k = 0; k < mx; k++) { var sm = 0, nn = 0; gs.forEach(function (se) { if (k < se.v.length) { sm += se.v[k]; nn++; } }); if (nn) av.push(sm / nn); }
-    gs.push({ name: 'Average past champion' + (C8.length ? ' (6-player)' : ''), c: '#9a9a9a', ghost: true, avg: true, w: 2.25, dash: '7 4', op: '.85', v: av });
-    var g8 = C8.map(function (c) {
+    var g8 = (fmt === '6' ? [] : C8).map(function (c) {
       var v = [];
       if (c14x === 'share') for (k = 0; k < P; k++) { var f = k / (P - 1) * (c.p1.length - 1), i = Math.floor(f), r = f - i; v.push(i + 1 < c.p1.length ? c.p1[i] * (1 - r) + c.p1[i + 1] * r : c.p1[i]); }
       else v = c.p1.slice();
       return { name: '8p #' + String(c.n).slice(1) + ' ' + c.team + ' (champion)', c: '#b58a52', gc: '#b58a52', g8: true, ghost: true, w: 1.5, op: '.5', v: v };
     });
-    if (g8.length) {
-      var m8 = 0; g8.forEach(function (se) { m8 = Math.max(m8, se.v.length); });
-      var av8 = []; for (k = 0; k < m8; k++) { var s8 = 0, n8 = 0; g8.forEach(function (se) { if (k < se.v.length) { s8 += se.v[k]; n8++; } }); if (n8) av8.push(s8 / n8); }
-      gs = gs.concat(g8); gs.push({ name: 'Average 8-player champion', c: '#b58a52', gc: '#b58a52', ghost: true, avg: true, w: 2.25, dash: '7 4', op: '.85', v: av8 });
-    }
+    gs = gs.concat(g8);
+    /* one average line over the champions in view (6-player, 8-player or both, from the Show setting) */
+    gs.forEach(function (se) { mx = Math.max(mx, se.v.length); });
+    var av = []; for (k = 0; k < mx; k++) { var sm = 0, nn = 0; gs.forEach(function (se) { if (k < se.v.length) { sm += se.v[k]; nn++; } }); if (nn) av.push(sm / nn); }
+    var avc = fmt === '8' ? '#b58a52' : fmt === '6' ? '#9a9a9a' : '#7a7a7a';
+    if (av.length) gs.push({ name: 'Average past champion (' + (fmt === '8' ? '8-player' : fmt === '6' ? '6-player' : '6- and 8-player') + ')', c: avc, gc: avc, ghost: true, avg: true, w: 2.5, dash: '7 4', op: '.9', v: av });
     var at = function (gg, t) { for (var j = 0; j < hs.length; j++) { if (hs[j].g >= gg) { if (!j || hs[j].g === gg) return hs[j].p1[t]; var a = hs[j - 1], b = hs[j], r = (gg - a.g) / (b.g - a.g); return a.p1[t] * (1 - r) + b.p1[t] * r; } } return hs[hs.length - 1].p1[t]; };
     var tms = (d14 && d14.teams) || [], cur14 = [];
     if (hs.length) for (var t = 0; t < 6; t++) {
@@ -1667,7 +1667,7 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
     if (!hs.length) sec.querySelector('.fig').insertAdjacentHTML('afterend', '<p class="sub">#14\'s odds history has not loaded yet.</p>');
   }
   var c14k = '';
-  function cmp14Maybe() { var H = window.__hist14 ? window.__hist14() : null, d = window.__live14, kk = JSON.stringify([H && H.h.length, H && H.h.length && H.h[H.h.length - 1].g, H && H.col, d && d.updated]); if (kk === c14k && document.getElementById('c14')) return; c14k = kk; cmp14(); }
+  function cmp14Maybe() { var H = window.__hist14 ? window.__hist14() : null, d = window.__live14, kk = JSON.stringify([fmt, H && H.h.length, H && H.h.length && H.h[H.h.length - 1].g, H && H.col, d && d.updated]); if (kk === c14k && document.getElementById('c14')) return; c14k = kk; cmp14(); }
   (function () {
     var bn = document.getElementById('avb'), hd = document.querySelector('header.top'); if (!bn) return;
     if (hd && hd.parentNode) hd.parentNode.insertBefore(bn, hd);
