@@ -12,7 +12,7 @@ When nothing is new, it commits and deploys nothing. Everything here runs on Git
 - `archive/`: the past-tournaments add-on (`addon.html`), wrapped around the page by `assemble.py` with its data `archive.json`.
   - `archive/build/`: the pipeline that makes `archive.json` from `archive/data/` (parsed sheets `out/`, `out8/`, odds histories `hist/`, `hist8/`,
     names, and the per-player/cross-tournament numbers `stats*.json`, `cross*.json`, `verify*.json`). `update.py` runs it for one tournament.
-- `site/` (not committed): what Pages serves. It includes `ver.json`; an open page polls it and reloads itself when it changes.
+- `site/` (not committed): what Pages serves (plus `files.json`, and `/dev/`, see Dev preview). It includes `ver.json`; an open page polls it and reloads itself when it changes.
 
 ## How the sync runs
 An hourly run (GitHub's schedule, free on public repos) stays up for about 55 minutes and checks the sheet every minute.
@@ -41,6 +41,18 @@ After each synced game (and on a forced rebuild) `check.py` runs `archive/build/
 ## End of a tournament
 Set `"active": false` in `sync/config.json`. Paused runs exit in seconds. The last synced game already rebuilt the archive
 with the tournament as finished; "Run workflow" with "force" redoes it (for example after the global sheet catches up).
+
+## Dev preview (/dev/)
+The Secret Hitler work is built on the `sh-dev` branch and served at https://starkrush.github.io/sd-tournaments-stats/dev/
+(the live Avalon page at the root is untouched). Pages serves one site and only main may deploy it, so:
+- every push to `sh-dev` runs `.github/workflows/dev.yml` (on that branch), which starts `pages.yml` on main;
+- `pages.yml` checks out `sh-dev`, runs that branch's `sync/build_dev.py site/dev` (offline: assembles its page and archive,
+  adds a "DEV PREVIEW" banner and noindex, keeps its saved settings apart from the live page's), then
+  `sync/pages_merge.py --own dev` copies the live root files (listed in the live `files.json`) into the upload unchanged;
+- `sync.yml` runs `sync/pages_merge.py --own root` before it uploads, which copies the live `/dev/` files into the upload.
+So neither deploy wipes the other. If the live Avalon page can't be fetched, `pages.yml` stops without deploying.
+Rebuild /dev/ by hand: Actions > dev preview > Run workflow. Without a live `/dev/files.json` nothing is kept, so to drop the
+preview, delete `site/dev/files.json` handling or the live preview's `files.json` (the next main deploy then leaves /dev/ out).
 
 ## Rebuild by hand
 Actions > sync > Run workflow, tick "force".

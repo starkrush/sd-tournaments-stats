@@ -1,0 +1,44 @@
+# Builds the Secret Hitler dev preview from the sh-dev branch and serves it at /dev/, next to the live Avalon page.
+# Started by .github/workflows/dev.yml on every push to sh-dev (or "Run workflow" by hand). It runs from main because
+# GitHub Pages only accepts deploys from main. It copies the live root files (the Avalon page, /test/) into the upload
+# unchanged, so the Avalon page is never rebuilt here; sync.yml likewise keeps the live /dev/ when it deploys.
+name: dev preview
+on:
+  workflow_dispatch:
+concurrency:
+  group: dev-preview
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          ref: sh-dev
+          path: dev-src
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Build sh-dev into site/dev
+        run: python -I dev-src/sync/build_dev.py site/dev
+      - name: Keep the live Avalon page
+        run: python -I sync/pages_merge.py site --own dev
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}dev/
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v5

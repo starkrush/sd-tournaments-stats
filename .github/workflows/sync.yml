@@ -46,6 +46,9 @@ jobs:
         id: loop
         if: steps.cfg.outputs.on == 'true' || inputs.force
         run: python -I sync/watch.py ${{ inputs.force && '--force' || '' }}
+      - name: Keep the dev preview
+        if: steps.loop.outputs.deploy == 'true'
+        run: python -I sync/pages_merge.py site --own root
       - uses: actions/upload-pages-artifact@v5
         if: steps.loop.outputs.deploy == 'true'
         with:
