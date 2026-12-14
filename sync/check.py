@@ -2,7 +2,7 @@
 # usage: python3 -I sync/check.py <sheet.xlsx> [--force]
 # Prints one JSON line. action "publish": a new game is in, page/index.html was rebaked and site/ rebuilt.
 # action "wait"/"done": nothing new, nothing written. --force rebuilds site/ from the current page anyway.
-import json, os, subprocess, sys, hashlib
+import json, os, subprocess, sys, hashlib, time
 S = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(S); x = sys.argv[1]; force = '--force' in sys.argv
 # --root DIR: keep this channel's state (sync/last.json, page/, site/) under DIR instead of the repo root (used by the test copy)
 R = sys.argv[sys.argv.index('--root') + 1] if '--root' in sys.argv else REPO
@@ -33,7 +33,12 @@ if new or force:
     ver = hashlib.sha1(h.encode()).hexdigest()[:12]
     cfg = json.load(open(os.path.join(REPO, 'sync', 'config.json')))
     auto = not (test and cfg.get('test_autoreload') is False)
-    js = open(os.path.join(S, 'refresh.js'), encoding='utf-8').read().replace('__VER__', ver).replace('__AUTO__', 'true' if auto else 'false')
+    import re
+    m = re.search(r'"updated":(\d{12,})', h)
+    at = int(m.group(1)) if m else int(time.time() * 1000)
+    active = bool(cfg.get('test_sheet_id')) if test else bool(cfg.get('active'))
+    js = (open(os.path.join(S, 'refresh.js'), encoding='utf-8').read().replace('__VER__', ver).replace('__AUTO__', 'true' if auto else 'false')
+          .replace('__AT__', str(at)).replace('__ACTIVE__', 'true' if active else 'false'))
     poll = '<script>\n' + js + '</script>\n'
     if cfg.get('feedback_url'):
         poll += '<script>\n' + open(os.path.join(S, 'feedback.js'), encoding='utf-8').read().replace('__FEEDBACK_URL__', cfg['feedback_url']) + '</script>\n'
