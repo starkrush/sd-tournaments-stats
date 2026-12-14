@@ -25,7 +25,9 @@
   function getj(u) { return fetch(u, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw r.status; return r.json(); }); }
   function go(v) {
     var u = new URL(location.href); if (u.searchParams.get('v') === v) return;
-    reloading = true; show(); u.searchParams.set('v', v); location.replace(u.toString());
+    reloading = true; show(); u.searchParams.set('v', v);
+    try { sessionStorage.setItem('analyticsAutoReload', '1'); } catch (e) {}  // analytics.js: not a new visit
+    location.replace(u.toString());
   }
   function checkVer() { return getj('ver.json?t=' + Date.now()).then(function (j) { if (j.v && j.v !== V && AUTO) go(j.v); }).catch(function () {}); }
   // The sync's watcher checks the sheet about 20 s after it starts and then every minute; a new run starts each hour.
