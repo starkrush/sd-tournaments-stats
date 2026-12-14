@@ -1,0 +1,15 @@
+# On every push to sh-dev, start the "dev preview" workflow (pages.yml) on main, which builds this branch into /dev/.
+# (Pages only accepts deploys from main, so this branch can't deploy by itself.)
+name: dev trigger
+on:
+  push:
+    branches: [sh-dev]
+permissions:
+  actions: write
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/pages.yml/dispatches" -f ref=main

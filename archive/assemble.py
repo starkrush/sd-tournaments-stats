@@ -42,6 +42,14 @@ b = b.replace(h3, "    tw.appendChild(meth);\n    if (window.__refNote && hMetri
 st, rest = a.split('</style>', 1); st += '</style>\n'
 mk, sc = rest.split('<script>', 1); sc = '<script>' + sc
 sc = sc.replace('__ARCHIVE__', data)
+# Secret Hitler (the gear menu's game switch): when archive/sh.json exists, its data and archive/sh/ui.js go into sh.js next to the
+# page, which the page loads only when the switch is on Secret Hitler or Both. Without sh.json the switch stays hidden.
+import os, hashlib
+if os.path.exists(W + '/sh.json') and os.path.exists(W + '/sh/ui.js'):
+    shj = json.dumps(json.load(open(W + '/sh.json')), ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
+    shs = '/* Secret Hitler tournaments: data (archive/sh.json) and views (archive/sh/ui.js) */\nwindow.__SHDATA = ' + shj + ';\n' + open(W + '/sh/ui.js').read()
+    open(os.path.join(os.path.dirname(os.path.abspath(OUT)), 'sh.js'), 'w').write(shs)
+    sc = '<script>window.__SHSRC = "sh.js?v=' + hashlib.sha1(shs.encode()).hexdigest()[:12] + '";</script>\n' + sc
 assert b.count('</head>') == 1 and b.count('</header>') == 1 and b.count('\n</body>') == 1
 b = b.replace('</head>', st + '</head>').replace('</header>', '</header>\n' + mk.strip() + '\n', 1).replace('\n</body>', '\n' + sc + '\n</body>')
 open(OUT, 'w').write(b)

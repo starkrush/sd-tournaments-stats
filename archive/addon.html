@@ -26,6 +26,8 @@
 .tsel .fmt { display: inline-flex; align-items: center; gap: 8px; }
 .tsel .sets .seg2 button, .tsel .sets .seg button { min-height: 32px; padding: 2px 10px; }
 
+body.game-sh .avb { display: none !important; }
+.tsel .fmt[hidden] { display: none !important; }
 .tsel .fmt-l { font-weight: 600; color: var(--muted); font-size: 15px; }
 .tsel .seg2 { display: inline-flex; gap: 4px; }
 .tsel .seg2 button { font: inherit; font-size: 14px; min-height: 36px; padding: 4px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
@@ -185,7 +187,8 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
   <span class="note" id="tsel-note"></span>
   <div id="gear-w"><button type="button" id="gear" aria-label="Settings" aria-expanded="false" aria-controls="sets" title="Settings"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M19.14 12.94a7.07 7.07 0 0 0 0-1.88l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.03 7.03 0 0 0-1.62-.94l-.36-2.54a.5.5 0 0 0-.5-.42h-3.84a.5.5 0 0 0-.5.42l-.36 2.54c-.58.24-1.12.55-1.62.94l-2.39-.96a.5.5 0 0 0-.6.22L2.67 8.84a.5.5 0 0 0 .12.64l2.03 1.58a7.07 7.07 0 0 0 0 1.88l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.13.22.39.3.6.22l2.39-.96c.5.39 1.04.7 1.62.94l.36 2.54c.04.24.25.42.5.42h3.84c.25 0 .46-.18.5-.42l.36-2.54c.58-.24 1.12-.55 1.62-.94l2.39.96c.22.08.47 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></button>
   <fieldset class="sets" id="sets" hidden><legend>Settings</legend>
-    <span class="fmt"><span class="fmt-l" id="fmt-l">Show</span><span class="seg2" role="group" aria-labelledby="fmt-l" id="fmt-s"><button type="button" data-f="6">6-player</button><button type="button" data-f="8">8-player</button><button type="button" data-f="all">Both</button></span></span>
+    <span class="fmt" id="game-row" hidden><span class="fmt-l" id="game-l">Game</span><span class="seg2" role="group" aria-labelledby="game-l" id="game-s"><button type="button" data-g="av">Avalon</button><button type="button" data-g="sh">Secret Hitler</button><button type="button" data-g="both">Both</button></span></span>
+    <span class="fmt" id="fmt-row"><span class="fmt-l" id="fmt-l">Show</span><span class="seg2" role="group" aria-labelledby="fmt-l" id="fmt-s"><button type="button" data-f="6">6-player</button><button type="button" data-f="8">8-player</button><button type="button" data-f="all">Both</button></span></span>
     <span class="fmt" id="tz-slot"><span class="fmt-l" id="tz-l">Times</span></span>
   </fieldset></div>
 </div>
@@ -205,8 +208,16 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
   /* 6-player, 8-player or both: which tournaments the all-time records and the tournament list cover */
   var fmt = 'all';
   try { var f0 = localStorage.getItem('avalon-fmt'); if (f0 === '6' || f0 === '8' || f0 === 'all') fmt = f0; } catch (e) {}
+  /* which game: 'av' (Avalon, the default), 'sh' (Secret Hitler) or 'both'. Secret Hitler's views and data are in sh.js
+     (archive/sh/ui.js + archive/sh.json), loaded only when the switch is not on Avalon; window.__SHSRC is its URL, set by assemble.py */
+  var SHON = !!window.__SHSRC, GAME = 'av';
+  try { var g0 = localStorage.getItem('sd-game'); if (SHON && (g0 === 'sh' || g0 === 'both')) GAME = g0; } catch (e) {}
+  function isSH(n) { return /^sh\d/.test(String(n)); }
+  function SHD() { return window.__SH && window.__SH.ready ? window.__SH : null; }
+  /* the tournament the picker falls back to: the live Avalon one, or the newest Secret Hitler one ('sh0' until sh.js is in) */
+  function defT() { return GAME === 'sh' ? (SHD() ? SHD().ids()[0] : 'sh0') : CUR; }
   function is8(n) { return String(n).charAt(0) === 'e'; }
-  function tlab(n) { return is8(n) ? '8p #' + String(n).slice(1) : '#' + n; }
+  function tlab(n) { if (isSH(n)) return 'SH #' + String(n).slice(2); return is8(n) ? '8p #' + String(n).slice(1) : '#' + n; }
   /* cross-navigation: tgo = a tournament label that opens that tournament (view v); vgo = a button to an all-time tab; hgo = a panel heading with such a button */
   function tgo(n, v, lab) { n = String(n); return '<button type="button" class="go" data-gt="' + esc(n) + '" data-gv="' + esc(v || 'standings') + '" title="Open ' + esc(tlab(n)) + '">' + (lab || esc(tlab(n))) + '</button>'; }
   function vgo(v, lab, who) { return '<button type="button" class="go sec" data-gt="all" data-gv="' + esc(v) + '"' + (who ? ' data-gp="' + esc(who) + '"' : '') + '>' + esc(lab) + ' →</button>'; }
@@ -319,14 +330,22 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
 
   function fillSel() {
     /* the page's own tournament first, then every archived one, newest first */
-    var opts = '<option value="' + CUR + '">#' + CUR + '</option>', ks = Object.keys(ARCH.t);
-    if (fmt !== '8') ks.filter(function (k) { return !is8(k) && k !== CUR; }).sort(function (a, b) { return b - a; }).forEach(function (n) { opts += '<option value="' + n + '">#' + n + (n === '10' ? ' (All Stars)' : '') + '</option>'; });
-    if (fmt !== '6') ks.filter(is8).sort(function (a, b) { return b.slice(1) - a.slice(1); }).forEach(function (k) { opts += '<option value="' + k + '">8-player #' + k.slice(1) + '</option>'; });
+    var opts = GAME === 'sh' ? '' : '<option value="' + CUR + '">#' + CUR + '</option>', ks = GAME === 'sh' ? [] : Object.keys(ARCH.t);
+    if (GAME !== 'sh' && fmt !== '8') ks.filter(function (k) { return !is8(k) && k !== CUR; }).sort(function (a, b) { return b - a; }).forEach(function (n) { opts += '<option value="' + n + '">#' + n + (n === '10' ? ' (All Stars)' : '') + '</option>'; });
+    if (GAME !== 'sh' && fmt !== '6') ks.filter(is8).sort(function (a, b) { return b.slice(1) - a.slice(1); }).forEach(function (k) { opts += '<option value="' + k + '">8-player #' + k.slice(1) + '</option>'; });
+    if (GAME !== 'av') {
+      var so = SHD() ? SHD().ids().map(function (k) { return '<option value="' + k + '">' + (GAME === 'both' ? 'SH ' : '') + '#' + k.slice(2) + '</option>'; }).join('') : '';
+      opts = GAME === 'both' ? '<optgroup label="Avalon">' + opts + '</optgroup><optgroup label="Secret Hitler">' + so + '</optgroup>' : so;
+    }
     sel.innerHTML = opts;
-    if (cur !== 'all' && !sel.querySelector('option[value="' + cur + '"]')) cur = CUR;
+    if (cur !== 'all' && !sel.querySelector('option[value="' + cur + '"]') && !(cur === 'sh0' && !SHD())) cur = defT();
     if (cur !== 'all') { sel.value = cur; lastT = cur; } else if (sel.querySelector('option[value="' + lastT + '"]')) sel.value = lastT;
     document.querySelectorAll('#fmt-s button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-f') === fmt)); });
+    document.querySelectorAll('#game-s button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-g') === GAME)); });
+    var fr = document.getElementById('fmt-row'); if (fr) fr.hidden = GAME === 'sh';
+    document.body.classList.toggle('game-sh', GAME === 'sh');
   }
+  if (GAME === 'sh') cur = lastT = 'sh0';
   fillSel();
   (function () {
     var tz = document.getElementById('tz-seg'), slot = document.getElementById('tz-slot');
@@ -345,14 +364,61 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
     if (document.getElementById('c14') && typeof cmp14 === 'function') cmp14();
   }); });
 
+  /* ---- Secret Hitler: load sh.js once, the first time the switch leaves Avalon ---- */
+  var shReq = false, shHash = null;
+  function shLoad() {
+    if (SHD() || shReq || !SHON) return; shReq = true;
+    var s = document.createElement('script'); s.src = window.__SHSRC; s.async = true;
+    s.onload = function () {
+      if (!window.__SH) { shFail(); return; }
+      window.__SH.init(SHK);
+      if (cur === 'sh0') cur = lastT = SHD().ids()[0];
+      fillSel();
+      if (shHash) { var h0 = shHash; shHash = null; if (applyHash(h0)) return; }
+      if (GAME !== 'av' && cur !== CUR) show();
+    };
+    s.onerror = shFail; document.head.appendChild(s);
+  }
+  function shFail() { shReq = false; if (GAME !== 'av' && cur !== CUR) body.innerHTML = '<section class="panel"><p class="sub">The Secret Hitler data could not be loaded. Check your connection and reload the page.</p></section>'; }
+  if (SHON) document.getElementById('game-row').hidden = false;
+  document.querySelectorAll('#game-s button').forEach(function (b) { b.addEventListener('click', function () {
+    var g = b.getAttribute('data-g'); if (g === GAME) return;
+    var gq = cur === 'all' ? grpOf(view) : null;
+    GAME = g; try { localStorage.setItem('sd-game', g); } catch (e) {}
+    back = null; hideT = {};
+    if (g === 'sh' && cur !== 'all' && !isSH(cur)) cur = defT();
+    if (g === 'av' && isSH(cur)) cur = CUR;
+    if (cur !== 'all') lastT = cur;
+    if (gq && !GR()[gq].some(function (k) { return k[0] === view; })) view = GR()[gq][0][0];
+    if (g !== 'av') shLoad();
+    fillSel(); show(); if (cur === CUR) q14();
+  }); });
+  /* what sh.js gets from the page: its helpers and state */
+  var SHK = {
+    esc: esc, num: num, pc: pc, col: col, sw: sw, ord: function (n) { return ord(n); }, chart: function () { return chart.apply(null, arguments); },
+    tgo: tgo, vgo: vgo, hgo: hgo, tlab: tlab, plg: function (n, l) { return plg(n, l); }, known: function () { return known(); },
+    game: function () { return GAME; }, cur: function () { return cur; }, view: function () { return view; }, setView: function (v) { view = v; },
+    prof: function (v) { if (v !== undefined) profP = v; return profP; }, h2h: function (v) { if (v !== undefined) h2hP = v; return h2hP; },
+    hide: function () { return hideT; }, mode: function (v) { if (v !== undefined) mode = v; return mode; }, back: function () { return back; },
+    body: body, show: function () { show(); }, ARCH: ARCH, FS: function () { return FS(); }, rng: function () { return rng(); }
+  };
+  if (GAME !== 'av') shLoad();
+
   /* the all-time tabs, in three groups picked by the mode switch above the page */
   var GRP = {
     teams: [['hof', 'Hall of Fame'], ['champs', 'Champions'], ['near', 'Near misses'], ['tourns', 'Tournaments'], ['teams', 'Teams']],
     players: [['lead', 'Leaderboards'], ['aplayers', 'Players'], ['profile', 'Player profile'], ['h2h', 'Head to head'], ['coach', 'Coaching'], ['afantasy', 'Fantasy']],
     nerdy: [['overall', 'Overall'], ['momentum', 'Momentum'], ['gameodds', 'Odds vs results'], ['misc', 'Rare streaks'], ['adraft', 'Draft']]
   };
+  /* Secret Hitler on its own has fewer all-time tabs */
+  var SHGRP = {
+    teams: [['hof', 'Hall of Fame'], ['tourns', 'Tournaments'], ['teams', 'Teams']],
+    players: [['lead', 'Leaderboards'], ['aplayers', 'Players'], ['profile', 'Player profile'], ['h2h', 'Head to head']],
+    nerdy: [['overall', 'Overall'], ['modes', 'Game modes']]
+  };
+  function GR() { return GAME === 'sh' ? SHGRP : GRP; }
   var GRPT = { teams: 'teams and Hall of Fame', players: 'players', nerdy: 'nerdy stats' }, lastV = {};
-  function grpOf(v) { for (var g in GRP) if (GRP[g].some(function (k) { return k[0] === v; })) return g; return 'teams'; }
+  function grpOf(v) { var G = GR(); for (var g in G) if (G[g].some(function (k) { return k[0] === v; })) return g; return 'teams'; }
   function modeUI() {
     var m = cur === 'all' ? grpOf(view) : 't';
     document.querySelectorAll('#mode-s button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-m') === m)); });
@@ -360,8 +426,8 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
   }
   document.querySelectorAll('#mode-s button').forEach(function (b) { b.addEventListener('click', function () {
     var m = b.getAttribute('data-m'); back = null; hideT = {};
-    if (m === 't') { if (cur !== 'all') return; cur = lastT || CUR; fillSel(); view = 'standings'; }
-    else { cur = 'all'; fillSel(); view = lastV[m] || GRP[m][0][0]; }
+    if (m === 't') { if (cur !== 'all') return; cur = lastT || defT(); fillSel(); view = 'standings'; }
+    else { cur = 'all'; fillSel(); view = lastV[m] && GR()[m].some(function (k) { return k[0] === lastV[m]; }) ? lastV[m] : GR()[m][0][0]; }
     show(); if (cur === CUR) q14();
   }); });
   setTimeout(modeUI, 0);
@@ -1527,7 +1593,7 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
   function decName(x, v) { if (!x) return v; try { var b = ''; for (var i = 0; i + 1 < v.length; i += 2) b += String.fromCharCode(parseInt(v.substr(i, 2), 16)); return decodeURIComponent(escape(b)); } catch (e) { return ''; } }
   function stateHash() {
     if (cur === CUR) { var a = document.querySelector('nav.tabs:not(#arch-tabs) a[aria-current]'); return a ? a.id.replace(/^tab-/, '') : ''; }
-    var h = cur === 'all' ? 'all' + (fmt === '6' ? '6' : fmt === '8' ? '8' : '') : (is8(cur) ? cur : 't' + cur);
+    var h = cur === 'all' ? 'all' + (GAME === 'sh' ? 'sh' : (GAME === 'both' ? 'b' : '') + (fmt === '6' ? '6' : fmt === '8' ? '8' : '')) : (is8(cur) || isSH(cur) ? cur : 't' + cur);
     h += '-' + view;
     var who = view === 'profile' ? profP : view === 'h2h' ? h2hP : null;
     if (who) { var e = encName(who); h += e.x + '-' + e.v; }
@@ -1539,13 +1605,22 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
     try { history.replaceState(null, '', '#' + h); } catch (e) { try { location.replace('#' + h); } catch (e2) {} }
   }
   function applyHash(raw) {
-    var m = /^(?:(all)([68]?)|t(\d{1,2})|(e\d))-([a-z0-9]+?)(x?)(?:-(.+))?$/.exec(raw || ''); if (!m) return false;
-    var c = m[1] ? 'all' : m[3] || m[4], v = m[5], who = m[7] ? decName(m[6], m[7]) : null;
-    if (m[1]) fmt = m[2] || 'all';
+    var m = /^(?:(all)(sh|b)?([68]?)|t(\d{1,2})|(e\d)|(sh\d{1,2}))-([a-z0-9]+?)(x?)(?:-(.+))?$/.exec(raw || ''); if (!m) return false;
+    /* the link's game: a Secret Hitler link switches to Secret Hitler (or keeps Both); an Avalon one leaves Secret Hitler for Avalon */
+    var lg = m[6] || m[2] === 'sh' ? 'sh' : m[2] === 'b' ? 'both' : 'av';
+    if (lg !== 'av' && !SHON) return false;
+    if (lg === 'both' || (lg === 'sh' && GAME === 'both' && !m[1])) lg = 'both';
+    else if (lg === 'av' && GAME === 'both') lg = 'both';
+    if (lg !== GAME) { GAME = lg; try { localStorage.setItem('sd-game', GAME); } catch (e) {} }
+    if (GAME !== 'av' && !SHD()) { shHash = raw; shLoad(); if (GAME === 'sh') { cur = 'sh0'; fillSel(); show0(); } return true; }
+    m = [m[0], m[1], m[3], m[4], m[5], m[7], m[8], m[9], m[6]];
+    var c = m[1] ? 'all' : m[3] || m[4] || m[8], v = m[5], who = m[7] ? decName(m[6], m[7]) : null;
+    if (m[1]) fmt = GAME === 'sh' ? fmt : m[2] || 'all';
+    else if (isSH(c)) {}
     else if (is8(c) && fmt === '6') fmt = 'all';
     else if (!is8(c) && fmt === '8') fmt = 'all';
     if (m[1] && v === 'profilex') v = 'profile'; if (m[1] && v === 'h2hx') v = 'h2h';
-    if (who) { var c2 = known()[who.toLowerCase()] || who; if (v === 'profile') profP = c2; else if (v === 'h2h') h2hP = c2; }
+    if (who) { var c2 = (GAME !== 'sh' && known()[who.toLowerCase()]) || who; if (v === 'profile') profP = c2; else if (v === 'h2h') h2hP = c2; }
     try { localStorage.setItem('avalon-fmt', fmt); } catch (e) {}
     cur = c; fillSel(); if (c !== 'all' && sel.value !== c) return false; cur = c;
     view = v; back = null; lastHash = raw; show0();
@@ -1554,18 +1629,28 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
   window.addEventListener('hashchange', function () { var h = location.hash.replace('#', ''); if (h && h !== lastHash && applyHash(h)) window.scrollTo(0, arch.getBoundingClientRect().top + window.scrollY - 10); });
   function show() { show0(); syncHash(); }
   function show0() {
-    var past = cur !== CUR;
+    var past = cur !== CUR || GAME === 'sh';
     document.body.classList.toggle('arch-on', past);
     arch.hidden = !past;
     if (ro && !past) { ro.disconnect(); ro = null; }
     document.getElementById('tsel-note').textContent = '';
     modeUI();
     if (!past) { if (h1) h1.textContent = h1Text; return; }
+    if ((GAME === 'sh' || isSH(cur)) && !SHD()) {
+      tabs.innerHTML = ''; if (h1) h1.textContent = 'Secret Hitler tournaments';
+      body.innerHTML = '<section class="panel"><p class="sub">Loading the Secret Hitler tournaments…</p></section>'; shLoad(); return;
+    }
     if (cur === 'all') {
       var gq = grpOf(view); lastV[gq] = view;
-      if (h1) h1.textContent = 'Avalon tournaments: ' + GRPT[gq];
-      setTabs(GRP[gq]); modeUI();
-      allTime();
+      if (h1) h1.textContent = (GAME === 'sh' ? 'Secret Hitler tournaments: ' : GAME === 'both' ? 'Avalon and Secret Hitler: ' : 'Avalon tournaments: ') + GRPT[gq];
+      setTabs(GR()[gq]); modeUI();
+      if (GAME === 'sh') SHD().allTime(view);
+      else if (GAME === 'both' && SHD() && SHD().owns(view)) SHD().allTime(view);
+      else { allTime(); if (GAME === 'both') { if (SHD()) SHD().both(view); else shLoad(); } }
+    } else if (isSH(cur)) {
+      if (h1) h1.textContent = SHD().title(cur);
+      setTabs(SHD().tabs(cur)); modeUI();
+      SHD().tourn(cur, view);
     } else {
       var t = ARCH.t[cur];
       if (h1) h1.textContent = (t.title || (t.np === 8 ? '8-player Avalon Tournament #' + String(cur).slice(1) : 'Avalon Tournament #' + cur)).replace(/\s*[-–]?\s*Scoreboard\/Standings\s*$/i, '');
@@ -1585,11 +1670,11 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
   function toTop() { window.scrollTo(0, arch.getBoundingClientRect().top + window.scrollY - 10); }
   function openProf(name, from) {
     back = from; profP = name;
-    if (fmt === '8') { fmt = 'all'; try { localStorage.setItem('avalon-fmt', fmt); } catch (e) {} }
+    if (GAME !== 'sh' && fmt === '8') { fmt = 'all'; try { localStorage.setItem('avalon-fmt', fmt); } catch (e) {} }
     cur = 'all'; fillSel(); cur = 'all'; sel.value = 'all'; view = 'profile'; show(); toTop();
   }
   function goTo(gt, gv, gp, from) {
-    if (gt !== 'all' && gt !== CUR) { if (is8(gt) && fmt === '6') fmt = 'all'; else if (!is8(gt) && fmt === '8') fmt = 'all'; try { localStorage.setItem('avalon-fmt', fmt); } catch (e) {} }
+    if (gt !== 'all' && gt !== CUR && !isSH(gt)) { if (is8(gt) && fmt === '6') fmt = 'all'; else if (!is8(gt) && fmt === '8') fmt = 'all'; try { localStorage.setItem('avalon-fmt', fmt); } catch (e) {} }
     if (gp && gv === 'h2h') h2hP = gp; if (gp && gv === 'profile') profP = gp;
     back = gt === CUR ? null : from; hideT = {};
     cur = gt; fillSel(); if (sel.querySelector('option[value="' + gt + '"]')) { cur = gt; sel.value = gt; }

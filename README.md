@@ -31,6 +31,18 @@ After each synced game (and on a forced rebuild) `check.py` runs `archive/build/
   live views) and every archived one under it.
 - If the archive step fails (say a new sheet layout `norm.py` can't read), the sync still publishes the page with the last archive.
 
+## Secret Hitler archive (sh-dev)
+Past SH tournaments (#1 to #16) are built by hand, since they no longer change: `python3 -I archive/build/sh_norm.py`
+(reads the SH global sheet and each tournament's sheet through their htmlview pages on docs.google.com into
+`archive/data/sh/games.json` and `sheet.json`; `--cache DIR` reuses downloads), then `python3 -I archive/build/sh_build.py`
+(writes `archive/sh.json` for the page, and `archive/data/sh/verify.json`, every difference from the sheet's Personal Stats).
+- Games, players, roles, modes and team wins come from the global "Game Results & Roles" tab (788 games, split parts
+  weighted 1/3 or 1/4). Bonus games (mode BD, #10) are kept but left out of every count, as the sheet does.
+- Players are the sheet's current names (old names mapped); teams and rosters from Personal Stats and the Teams tab.
+- Points: official team totals (Teams tab) and personal scores (Personal Stats) are used as they are. Per-game points
+  are read where a tournament sheet has a Points column (#6, #8, #11, #12, #14, #15, #16); otherwise null.
+- `archive/data/sh/names_cross.csv` is the owner's SH -> Avalon name list; "yes" rows become `cross` in sh.json.
+
 ## New tournament
 1. Edit `sync/config.json`: `"active": true`, new `tournament` number and `sheet_id`. Reset `sync/last.json` to `{"g": 0, "pts": null}`.
 2. Check `sync/read_sheet.py` and `sync/sim.js` (game list `AV`) still match the new sheet.
