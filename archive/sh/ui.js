@@ -61,7 +61,7 @@
   function plList(s) { return String(s || '').split(/\s*\/\s*/).filter(Boolean).map(function (n) { return pOf(n) ? plF(pOf(n).name) : esc(n); }).join(' / '); }
   /* a renamed player with the name(s) they played under before, for places that quote the sheets (MVPs, fantasy, draft) */
   function plF(n) { var o = (PL[n] && PL[n].old || []).filter(function (a) { return lc(a) !== lc(n); }); return pl(n) + (o.length ? ' <span class="sub">(formerly ' + esc(o.join(', ')) + ')</span>' : ''); }
-  function pl(n, label) { return n ? '<button type="button" class="pl" data-pl="' + esc(uni(n)) + '">' + esc(label || n) + '</button>' : ''; }
+  function pl(n, label) { var c = PLC && PLC[lc(n)]; return n ? '<button type="button" class="pl' + (c ? ' tc" style="--tc:' + c : '') + '" data-pl="' + esc(uni(n)) + '">' + esc(label || n) + '</button>' : ''; }
 
   /* ---- per-player totals from every game, computed once ---- */
   var AP = null, APM = null;
@@ -129,14 +129,111 @@
   function tgo(id, v, lab) { return K.tgo(id, v, lab); }
   function gameCount(t) { var s = {}; t.games.forEach(function (g) { s[baseG(g.g)] = 1; }); return Object.keys(s).length; }
 
+  /* ---- one tournament, laid out like the Avalon tabs (and the live Avalon #14 page): team colours, captains, draft picks, dark horse ---- */
+  var PLC = null;
+  function hex(c) { return /^#[0-9A-Fa-f]{6}$/.test(c || '') ? c : '#888888'; }
+  function isLight(c) { c = hex(c); var r = parseInt(c.substr(1, 2), 16), g = parseInt(c.substr(3, 2), 16), b = parseInt(c.substr(5, 2), 16); return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.82; }
+  function tedge(c) { return isLight(c) ? 'color-mix(in srgb, ' + c + ' 60%, #6B7480)' : c; }
+  function chipS(t, i) { var c = tcol(t, i); return '<span class="chip2" style="background:' + c + (isLight(c) ? ';box-shadow:0 0 0 1px var(--line)' : '') + '"></span>'; }
+  function trS(t, i, cls) { return i >= 0 && t.teams[i] ? ' class="tmrow' + (cls ? ' ' + cls : '') + '" style="--tc:' + tedge(tcol(t, i)) + '"' : (cls ? ' class="' + cls + '"' : ''); }
+  function tnm(t, i) { return t.teams[i] ? chipS(t, i) + esc(t.teams[i].name) : ''; }
+  function tshort(t, i) { return t.teams[i] ? chipS(t, i) + esc(t.teams[i].name.replace(/^\S+\s+(?=\S)/, '')) : ''; }
+  var sRO = 'alpha', sPS = 'team', sPT = -1, sPQ = '', sPR = false, sGT = -1, sGP = '', sGS = 'all';
+  try { if (localStorage.getItem('avalon-ro') === 'draft') sRO = 'draft'; } catch (e) {}
+  function cntS(n, w) {
+    if (!n) return '<span class="sub2">–</span>';
+    var r = w / n, d = r - 0.5, a = Math.round(Math.min(1, Math.abs(d) * 2) * 42 + 4);
+    return '<span class="hm" style="background:color-mix(in srgb, ' + (d >= 0 ? '#2FA866' : '#E0484E') + ' ' + a + '%, transparent)">' + Math.round(100 * r) + '%</span> <span class="sub2">(' + num(w) + ' of ' + n + ')</span>';
+  }
+  function dedS(v) { return v ? '<span class="ded">' + num(v) + '</span>' : '<span class="sub2">0</span>'; }
+  /* every player of one tournament: the team they played most for, captain, draft pick and round, rank on the score order, dark horse */
+  function smeta(t) {
+    if (t._m) return t._m;
+    var C = tcalc(t), by = {}, role = {}, pick = {}, rnd = {}, col2 = {}, cnt = {};
+    t.games.forEach(function (g) { g.slots.forEach(function (s) { if (!s.p) return; var c = cnt[lc(s.p)] = cnt[lc(s.p)] || {}; c[s.t] = (c[s.t] || 0) + 1; }); });
+    t.teams.forEach(function (tm) { Object.keys(tm.caps || {}).forEach(function (r) { role[lc(r)] = tm.caps[r]; }); });
+    (t.draft || []).forEach(function (d) { var k = lc(d[1]); if (d[0] === 0) { if (!role[k]) role[k] = 'C'; } else if (!(k in pick)) { pick[k] = d[0]; rnd[k] = d[3]; } });
+    var P = C.players.map(function (q) {
+      var k = lc(q.name), c = cnt[k] || {}, ti = q.t, bt = 0; Object.keys(c).forEach(function (i) { if (c[i] > bt) { bt = c[i]; ti = +i; } });
+      var o = { name: q.name, k: k, ti: ti, gp: q.gp, w: q.w, wr: q.gp ? q.w / q.gp : 0, score: q.pts || 0, roles: q.roles, role: role[k] || '' };
+      o.pick = o.role === 'C' ? undefined : pick[k]; o.rnd = rnd[k];
+      by[k] = o; col2[lc(uni(q.name))] = col2[k] = tedge(tcol(t, ti));
+      return o;
+    });
+    /* roster names with no games still get their team colour */
+    t.teams.forEach(function (tm, i) { (tm.roster || []).forEach(function (r) { if (!col2[lc(r)]) col2[lc(r)] = tedge(tcol(t, i)); }); });
+    var prev = null, rk = 0;
+    P.slice().sort(function (a, b) { return (b.score - a.score) || (b.wr - a.wr) || (b.gp - a.gp) || a.name.toLowerCase().localeCompare(b.name.toLowerCase()); }).forEach(function (p, i) {
+      if (!(prev && prev.score === p.score && prev.gp === p.gp)) rk = i + 1; else { prev.tied = 1; p.tied = 1; }
+      p.rank = rk; prev = p;
+    });
+    P.forEach(function (p) { p.dh = p.pick === undefined ? null : p.pick - p.rank; });
+    t._m = { P: P, by: by, col: col2, hasDraft: Object.keys(pick).length > 0 };
+    return t._m;
+  }
+  /* each game row on its own (a split game's parts each count as a game), bonus games left out */
+  function srows(t) {
+    if (t._r) return t._r;
+    var st = t.teams.map(function () { return { gp: 0, L: 0, LW: 0, F: 0, FW: 0, H: 0, HW: 0 }; }), modes = {}, n = 0, libW = 0, morder = [];
+    t.games.forEach(function (g) {
+      if (!counted(g)) return;
+      var lw = g.win === 'L', y = modes[g.mode]; if (!y) { y = modes[g.mode] = { n: 0, lib: 0, pts: g.pts, tm: t.teams.map(function () { return { n: 0, w: 0 }; }) }; morder.push(g.mode); }
+      n++; if (lw) libW++; y.n++; if (lw) y.lib++;
+      g.slots.forEach(function (s) { var x = st[s.t]; if (!x) return; var w = won(s, g); x.gp++; x[s.r]++; if (w) x[s.r + 'W']++; y.tm[s.t].n++; if (w) y.tm[s.t].w++; });
+    });
+    t._r = { st: st, modes: modes, morder: morder, n: n, libW: libW }; return t._r;
+  }
+  function nameS(p) { return plF(p.name) + (p.role ? ' <span class="sub2">(' + esc(p.role) + ')</span>' : ''); }
+  function rosterS(M, i) {
+    var L = M.P.filter(function (p) { return p.ti === i; }), rv = function (p) { return p.role === 'C' ? 0 : p.role === 'VC' ? 1 : 2; };
+    return L.sort(function (a, b) {
+      if (sRO === 'draft') return (rv(a) === 0 ? -1 : 0) - (rv(b) === 0 ? -1 : 0) || ((a.pick === undefined ? 1e9 : a.pick) - (b.pick === undefined ? 1e9 : b.pick)) || a.name.toLowerCase().localeCompare(b.name.toLowerCase());
+      return rv(a) - rv(b) || a.name.toLowerCase().localeCompare(b.name.toLowerCase());
+    });
+  }
+  function roSegS(id, label, M) {
+    if (!M.hasDraft) return '';
+    return '<div class="filters"><span class="cmp-l" id="' + id + '-l">' + (label || 'Order players') + '</span><div class="seg" role="group" aria-labelledby="' + id + '-l" id="' + id + '"><button type="button" data-v="alpha" aria-pressed="' + (sRO === 'alpha') + '">Alphabetical</button><button type="button" data-v="draft" aria-pressed="' + (sRO === 'draft') + '">Draft order</button></div></div>';
+  }
+  function roBindS(id) { var e = document.getElementById(id); if (e) e.querySelectorAll('button').forEach(function (b) { b.addEventListener('click', function () { sRO = b.getAttribute('data-v'); try { localStorage.setItem('avalon-ro', sRO); } catch (x) {} K.show(); }); }); }
+  function salpha(a, b) { return a.name.toLowerCase().localeCompare(b.name.toLowerCase()); }
+  var SSORTS = {
+    team: ['Team', null],
+    score: ['Score', function (a, b) { return (b.score - a.score) || (b.wr - a.wr) || (b.gp - a.gp) || salpha(a, b); }],
+    wr: ['Win rate', function (a, b) { return (b.wr - a.wr) || (b.gp - a.gp) || (b.score - a.score) || salpha(a, b); }],
+    w: ['Wins', function (a, b) { return (b.w - a.w) || (b.wr - a.wr) || (b.score - a.score) || salpha(a, b); }],
+    gp: ['Games', function (a, b) { return (b.gp - a.gp) || (b.score - a.score) || (b.wr - a.wr) || salpha(a, b); }],
+    pick: ['Draft pick', function (a, b) { return ((a.pick === undefined ? 1e9 : a.pick) - (b.pick === undefined ? 1e9 : b.pick)) || salpha(a, b); }],
+    dh: ['Dark horse', function (a, b) { return ((b.dh === null ? -1e9 : b.dh) - (a.dh === null ? -1e9 : a.dh)) || salpha(a, b); }],
+    player: ['Name', salpha]
+  };
+  function dhCell(d) { return d === null ? '-' : '<span class="' + (d > 0 ? 'dhu' : d < 0 ? 'dhd' : 'sub2') + '">' + (d > 0 ? '+' : '') + d + '</span>'; }
+  function gEl(id) { return document.getElementById(id); }
+
   function tourn(id, view) {
-    var t = T[id], body = K.body, n = t.teams.length, C;
+    var t = T[id], body = K.body, n = t.teams.length, C, M = smeta(t), R = srows(t);
+    PLC = M.col;
     if (view === 'standings') {
-      var h = '<section class="panel"><h2>Final standings</h2>' + info(t) + '<div class="scroll"><table class="dt"><thead><tr><th>#</th><th>Team</th><th class="n">Points</th><th class="n">Game wins</th><th class="n">Deductions</th><th class="n">Lowest win chance</th><th class="n">Highest win chance</th></tr></thead><tbody>' +
-        order(t).map(function (i) { var x = t.teams[i], lo = 1, hi = 0; if (t.hist) t.hist.slice(0, -1).forEach(function (q) { lo = Math.min(lo, q[1][i]); hi = Math.max(hi, q[1][i]); }); return '<tr' + (isWin(t, i) ? ' class="champ"' : '') + '><td>' + (x.place || '') + '</td><td style="white-space:nowrap">' + sw(tcol(t, i)) + ' ' + esc(x.name) + '</td><td class="n">' + num(x.pts) + '</td><td class="n">' + num(x.wins) + '</td><td class="n">' + (x.ded ? num(x.ded) : '') + '</td><td class="n">' + (t.hist ? pc(lo) : '') + '</td><td class="n">' + (t.hist ? pc(hi) : '') + '</td></tr>'; }).join('') +
-        '</tbody></table></div><p class="sub">Points, wins and deductions from the tournament\'s sheet. Each game has one player from every team: four Liberals, two Fascists and Hitler. ' +
-        (t.hist ? 'Win chances are the odds model rebuilt after every game, before the last game was played: each game three teams are drawn at random for the Fascist side (two Fascists and Hitler), which wins ' + pc(D.pF) + ' of games (the rate across every Secret Hitler tournament), and every winning team scores the game\'s points (a split game by how many parts it won). Each team\'s points after a game come from its team tab, deductions included; deductions are the points a team tab is short of what its wins were worth, plus any gap to the sheet\'s total. Game wins are the tiebreak (a split game\'s parts count as a fraction of a win).'
-          : 'This tournament\'s sheet has no points for each game, so there are no win chances.') + '</p></section>';
+      var w0 = order(t)[0], h = '<div class="cards3">' +
+        '<div class="stat"><div class="k">Games played</div><div class="v">' + R.n + '</div><div class="sub2">counting each part of a split game' + (t.games.some(function (g) { return !counted(g); }) ? ', bonus games left out' : '') + '</div></div>' +
+        '<div class="stat"><div class="k">Fascists won</div><div class="v spy-c">' + (R.n ? pc((R.n - R.libW) / R.n) : '–') + '</div><div class="sub2">' + (R.n - R.libW) + ' of ' + R.n + ' games</div></div>' +
+        '<div class="stat"><div class="k">' + (t.complete === false ? 'Leader' : 'Champion') + '</div><div class="v" style="font-size:22px">' + champ(t).replace(/<span class="sw"[^>]*><\/span>/g, '') + '</div><div class="sub2">' + num(t.teams[w0].pts) + ' points</div></div></div>';
+      h += '<section class="panel"><h2>Standings</h2>' + info(t) + '<p class="sub">Points, wins and team deductions from the tournament\'s sheet; points already include deductions. Ties on points are broken by wins (a split game\'s parts count as a fraction of a win). Each game has one player from every team: four Liberals, two Fascists and Hitler.</p><div class="scroll"><table class="dt"><thead><tr><th>#</th><th>Team</th><th class="r">Points</th><th class="r">Wins</th><th class="r">As Liberal</th><th class="r">As Fascist</th><th class="r">As Hitler</th><th class="r">Team deductions</th></tr></thead><tbody>';
+      order(t).forEach(function (i, r) {
+        var x = t.teams[i], s = R.st[i];
+        h += '<tr' + trS(t, i) + '><td class="sub2">' + (x.place || r + 1) + '</td><td class="tname">' + tnm(t, i) + '</td><td class="r"><b>' + num(x.pts) + '</b></td><td class="r">' + num(x.wins) + '</td><td class="r">' + s.LW + ' of ' + s.L + ' won</td><td class="r">' + s.FW + ' of ' + s.F + ' won</td><td class="r">' + s.HW + ' of ' + s.H + ' won</td><td class="r">' + dedS(x.ded) + '</td></tr>';
+      });
+      h += '</tbody></table></div></section>';
+      var depth = 0, ros = t.teams.map(function (_, i) { var L = rosterS(M, i); depth = Math.max(depth, L.length); return L; });
+      h += '<section class="panel"><h2>Rosters</h2><p class="sub">Every player on each team with games played, under their current names (a player who changed team is listed with the team they played most for). Alphabetical is captain' + (t.teams.some(function (x) { return Object.keys(x.caps || {}).some(function (k) { return x.caps[k] === 'VC'; }); }) ? ', vice-captain' : '') + ', then the rest A to Z.</p>' + roSegS('s-ro', '', M) + '<div class="scroll"><table class="dt roster"><thead><tr>';
+      t.teams.forEach(function (_, i) { h += '<th colspan="2">' + tnm(t, i) + '</th>'; });
+      h += '</tr></thead><tbody>';
+      for (var ri = 0; ri < depth; ri++) h += '<tr>' + ros.map(function (L) { var p = L[ri]; return p ? '<td>' + nameS(p) + '</td><td class="r gp">' + num(p.gp) + '</td>' : '<td></td><td></td>'; }).join('') + '</tr>';
+      h += '</tbody></table></div></section>';
+      body.innerHTML = h; roBindS('s-ro');
+    } else if (view === 'odds') {
+      var h5 = '<section class="panel"><h2>Finishing odds</h2><p class="sub">' + (t.hist ? 'Each team\'s chance of winning the tournament, from the odds model rebuilt after every game: each game three teams are drawn at random for the Fascist side (two Fascists and Hitler), which wins ' + pc(D.pF) + ' of games (the rate across every Secret Hitler tournament), and every winning team scores the game\'s points (a split game by how many parts it won). Lowest and highest are before the last game was played. Each team\'s points after a game come from its team tab, deductions included.' : 'This tournament\'s sheet has no points for each game, so there are no win chances.') + '</p><div class="scroll"><table class="dt"><thead><tr><th>#</th><th>Team</th><th class="r">Points</th><th class="r">Lowest win chance</th><th class="r">Highest win chance</th></tr></thead><tbody>' +
+        order(t).map(function (i, r) { var x = t.teams[i], lo = 1, hi = 0; if (t.hist) t.hist.slice(0, -1).forEach(function (q) { lo = Math.min(lo, q[1][i]); hi = Math.max(hi, q[1][i]); }); return '<tr' + trS(t, i) + '><td class="sub2">' + (x.place || r + 1) + '</td><td class="tname">' + tnm(t, i) + '</td><td class="r"><b>' + num(x.pts) + '</b></td><td class="r">' + (t.hist ? pc(lo) : '') + '</td><td class="r">' + (t.hist ? pc(hi) : '') + '</td></tr>'; }).join('') + '</tbody></table></div></section>';
       var hist = t.hist && t.hist.length > 1 ? t.hist : null, mode = K.mode(), pts = null;
       if (!hist) {
         /* no odds history: each team's points after every game, from the game rows (before any deductions) */
@@ -144,10 +241,10 @@
         t.games.forEach(function (g) { var k = baseG(g.g); if (idx[k] === undefined) { idx[k] = by.length; by.push([]); } by[idx[k]].push(g); });
         if (t.games.length && t.games.every(function (g) { return g.pts || !counted(g); })) pts = [{ g: 0, v: run.slice() }].concat(by.map(function (gs, j) { gs.forEach(function (g) { g.slots.forEach(function (s) { if (counted(g) && won(s, g) && run[s.t] !== undefined) run[s.t] += gpts(g); }); }); return { g: baseG(gs[0].g), v: run.slice() }; }));
       }
-      if (hist) h += '<section class="panel"><h2>Odds by game</h2><div class="seg2" role="group" aria-label="Show"><button type="button" data-m="p1" aria-pressed="' + (mode === 'p1') + '">Win</button><button type="button" data-m="p3" aria-pressed="' + (mode === 'p3') + '">Top 3</button><button type="button" data-m="pts" aria-pressed="' + (mode === 'pts') + '">Points</button></div>';
-      else if (pts) h += '<section class="panel"><h2>Points by game</h2>';
-      if (hist || pts) h += '<div class="fig"><div class="tip" hidden></div><svg role="img" aria-label="Each team\'s ' + (hist ? 'odds' : 'points') + ' after every game"></svg></div><ul class="lg"></ul><p class="sub">' + (hist ? '' : 'Points from the game rows, before deductions. ') + 'Hover or tap the chart for each team\'s value; click a team to hide or show it.</p></section>';
-      body.innerHTML = h;
+      if (hist) h5 += '<section class="panel"><h2>Odds by game</h2><div class="seg2" role="group" aria-label="Show"><button type="button" data-m="p1" aria-pressed="' + (mode === 'p1') + '">Win</button><button type="button" data-m="p3" aria-pressed="' + (mode === 'p3') + '">Top 3</button><button type="button" data-m="pts" aria-pressed="' + (mode === 'pts') + '">Points</button></div>';
+      else if (pts) h5 += '<section class="panel"><h2>Points by game</h2>';
+      if (hist || pts) h5 += '<div class="fig"><div class="tip" hidden></div><svg role="img" aria-label="Each team\'s ' + (hist ? 'odds' : 'points') + ' after every game"></svg></div><ul class="lg"></ul><p class="sub">' + (hist ? '' : 'Points from the game rows, before deductions. ') + 'Hover or tap the chart for each team\'s value; click a team to hide or show it.</p></section>';
+      body.innerHTML = h5;
       if (hist) {
         body.querySelectorAll('.seg2 button[data-m]').forEach(function (b) { b.addEventListener('click', function () { K.mode(b.getAttribute('data-m')); K.show(); }); });
         if (['p1', 'p3', 'pts'].indexOf(mode) < 0) mode = 'p1';
@@ -162,35 +259,97 @@
             fmt: function (v) { return num(v * m2) + ' pts'; }, yl: function (v) { return num(v * m2); } });
       }
     } else if (view === 'games') {
-      var h2 = '<section class="panel"><h2>Results</h2><p class="sub">Each team\'s player, their role (' + rb('L') + ' Liberal, ' + rb('F') + ' Fascist, ' + rb('H') + ' Hitler) and the points the game was worth. Highlighted cells won. Split games show each part, worth its fraction of a game.</p><div class="scroll"><table class="dt gt"><thead><tr><th>Game</th><th>Mode</th><th>Winner</th>' +
-        t.teams.map(function (x, i) { return '<th>' + sw(tcol(t, i)) + ' ' + esc(x.name) + '</th>'; }).join('') + '</tr></thead><tbody>';
+      var pq = lc(sGP), plist = M.P.map(function (p) { return p.name; }).sort(function (a, b) { return lc(a).localeCompare(lc(b)); });
+      var h2 = '<section class="panel"><h2>Results</h2><p class="sub">Every game with each team\'s player, role and the points a win scored. Highlighted cells won. Split games show each part, worth its fraction of a game.</p><div class="filters">' +
+        '<label class="sr" for="sg-team">Team</label><select class="in" id="sg-team"><option value="-1">All teams</option>' + t.teams.map(function (x, i) { return '<option value="' + i + '"' + (sGT === i ? ' selected' : '') + '>' + esc(x.name) + '</option>'; }).join('') + '</select>' +
+        '<label class="sr" for="sg-player">Player</label><select class="in" id="sg-player"><option value="">All players</option>' + plist.map(function (p) { return '<option' + (lc(p) === pq ? ' selected' : '') + '>' + esc(p) + '</option>'; }).join('') + '</select>' +
+        '<label class="sr" for="sg-show">Which games</label><select class="in" id="sg-show">' + [['all', 'All games'], ['L', 'Liberals won'], ['F', 'Fascists won']].map(function (o) { return '<option value="' + o[0] + '"' + (sGS === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div>' +
+        '<div class="scroll"><table class="dt gtab"><thead><tr><th class="c0">Game</th><th>Result</th>';
+      t.teams.forEach(function (x, i) { if (sGT < 0 || sGT === i) h2 += '<th class="slot">' + tnm(t, i) + '</th>'; });
+      h2 += '</tr></thead><tbody>';
+      var shown = 0;
       t.games.forEach(function (g) {
-        var cells = t.teams.map(function () { return '<td></td>'; });
-        g.slots.forEach(function (s) { cells[s.t] = '<td' + (won(s, g) ? ' class="w"' : '') + '>' + pl(s.p) + ' ' + rb(s.r) + (s.coach ? '<br><span class="sub">coached by ' + String(s.coach).split(/\s*[\/&]\s*/).map(function (c) { return pl(c); }).join(' / ') + '</span>' : '') + '</td>'; });
-        h2 += '<tr><td>' + esc(g.g) + (val(g) < 1 ? ' <span class="sh-split">(' + num(val(g)) + ')</span>' : '') + (g.bonus ? ' <span class="sh-split">(bonus, not counted)</span>' : '') + '</td><td>' + esc(modeName(g.mode)) + (g.pts ? ' <span class="sub">' + num(g.pts) + ' pts</span>' : '') + '</td><td class="' + (g.win === 'L' ? 'lib' : 'fas') + '">' + (g.win === 'L' ? 'Liberals' : 'Fascists') + (g.method ? '<br><span class="sub">' + esc(g.method) + '</span>' : '') + '</td>' + cells.join('') + '</tr>';
+        if (sGS !== 'all' && g.win !== sGS) return;
+        if (pq && !g.slots.some(function (s) { return lc(s.p) === pq && (sGT < 0 || sGT === s.t); })) return;
+        shown++;
+        var cells = t.teams.map(function () { return '<td class="slot"></td>'; });
+        g.slots.forEach(function (s) {
+          var w = won(s, g), sd = s.r === 'L' ? 'res' : 'spy';
+          cells[s.t] = '<td class="slot ' + sd + (w ? ' won' : '') + (pq && lc(s.p) === pq ? ' me' : '') + '"><b>' + pl(s.p) + '</b><span>' + esc(ROLE[s.r] || s.r) + ' · ' + num(w && counted(g) ? gpts(g) : 0) + ' pts</span>' + (s.coach ? '<span><br>coached by ' + String(s.coach).split(/\s*[\/&]\s*/).map(function (c) { return pl(c); }).join(' / ') + '</span>' : '') + '</td>';
+        });
+        h2 += '<tr><td class="c0"><div class="gl1">' + esc(g.g) + ' · ' + esc(modeName(g.mode)) + '</div><div class="sub2">' + (val(g) < 1 ? 'part worth ' + num(val(g)) + ' of a game' : '') + (g.bonus ? 'bonus, not counted' : '') + '</div></td><td><span class="badge ' + (g.win === 'L' ? 'res' : 'spy') + '">' + (g.win === 'L' ? 'Liberals' : 'Fascists') + ' won</span>' + (g.method ? '<div class="sub2">' + esc(g.method) + '</div>' : '') + '</td>' +
+          cells.filter(function (_, i) { return sGT < 0 || sGT === i; }).join('') + '</tr>';
       });
-      body.innerHTML = h2 + '</tbody></table></div></section>';
+      body.innerHTML = h2 + '</tbody></table></div>' + (shown ? '' : '<p class="empty">No games match.</p>') + '</section>';
+      gEl('sg-team').addEventListener('change', function (e) { sGT = +e.target.value; K.show(); });
+      gEl('sg-player').addEventListener('change', function (e) { sGP = e.target.value; K.show(); });
+      gEl('sg-show').addEventListener('change', function (e) { sGS = e.target.value; K.show(); });
     } else if (view === 'tstats') {
+      var st = R.st, head = function (lab) { return '<div class="scroll"><table class="dt roles"><thead><tr><th>' + lab + '</th>' + t.teams.map(function (_, i) { return '<th class="r">' + tshort(t, i) + '</th>'; }).join('') + '</tr></thead><tbody>'; };
+      var h3 = '<section class="panel"><h2>Team win rate by role</h2><p class="sub">Games each team played in each role, with its win rate in brackets. Each part of a split game counts as its own game.</p>' + head('Role') +
+        '<tr class="sec res"><th scope="row">Liberal</th>' + st.map(function (x) { return '<td class="r"><b>' + cntS(x.L, x.LW) + '</b></td>'; }).join('') + '</tr>' +
+        '<tr class="sec spy"><th scope="row">All Fascist side</th>' + st.map(function (x) { return '<td class="r"><b>' + cntS(x.F + x.H, x.FW + x.HW) + '</b></td>'; }).join('') + '</tr>' +
+        '<tr class="spy"><th scope="row" class="rl">Fascist</th>' + st.map(function (x) { return '<td class="r">' + cntS(x.F, x.FW) + '</td>'; }).join('') + '</tr>' +
+        '<tr class="spy"><th scope="row" class="rl">Hitler</th>' + st.map(function (x) { return '<td class="r">' + cntS(x.H, x.HW) + '</td>'; }).join('') + '</tr></tbody></table></div></section>';
+      var ms = R.morder.slice().sort(function (a, b) { return R.modes[b].n - R.modes[a].n; });
+      h3 += '<section class="panel"><h2>Team win rate by game mode</h2><p class="sub">Games each team played of each mode, with its win rate in brackets. Each part of a split game counts as its own game.</p>' + head('Game mode');
+      ms.forEach(function (k) { h3 += '<tr><th scope="row">' + esc(modeName(k)) + '</th>' + R.modes[k].tm.map(function (y) { return '<td class="r">' + cntS(y.n, y.w) + '</td>'; }).join('') + '</tr>'; });
+      h3 += '</tbody></table></div></section>';
       C = tcalc(t);
-      var h3 = '<section class="panel"><h2>Team statistics</h2><p class="sub">Win–loss as each role; a split game\'s parts count as fractions.</p><div class="scroll"><table class="dt"><thead><tr><th>Team</th><th class="n">Games</th><th class="n">Win rate</th><th class="n">As Liberal</th><th class="n">Rate</th><th class="n">As Fascist</th><th class="n">Rate</th><th class="n">As Hitler</th><th class="n">Rate</th></tr></thead><tbody>' +
-        order(t).map(function (i) { var x = C.teams[i], tm = t.teams[i]; return '<tr><td>' + sw(tcol(t, i)) + ' ' + esc(tm.name) + '</td><td class="n">' + num(x.gp) + '</td><td class="n">' + pc(x.gp ? x.w / x.gp : null) + '</td>' + ['L', 'F', 'H'].map(function (r) { return '<td class="n">' + wl(x.roles[r]) + '</td><td class="n">' + wr(x.roles[r]) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div></section>';
-      h3 += '<section class="panel"><h2>Liberal wins by game mode</h2><div class="scroll"><table class="dt"><thead><tr><th>Mode</th><th class="n">Games</th><th class="n">Liberal wins</th><th class="n">Liberal win rate</th></tr></thead><tbody>' +
-        Object.keys(C.modes).sort(function (a, b) { return C.modes[b][0] - C.modes[a][0]; }).map(function (k) { var y = C.modes[k]; return '<tr><td>' + esc(modeName(k)) + '</td><td class="n">' + num(y[0]) + '</td><td class="n">' + num(y[1]) + '</td><td class="n">' + pc(y[1] / y[0]) + '</td></tr>'; }).join('') +
-        '<tr><th>All</th><td class="n">' + num(C.lib[0]) + '</td><td class="n">' + num(C.lib[1]) + '</td><td class="n">' + pc(C.lib[0] ? C.lib[1] / C.lib[0] : null) + '</td></tr></tbody></table></div>' +
+      h3 += '<section class="panel"><h2>Win rate by game mode</h2><p class="sub">Which side won each mode of game. Each part of a split game counts as its own game. Points are what a win scored on this tournament\'s sheet.</p><div class="scroll"><table class="dt gtypes"><thead><tr><th>Game mode</th><th class="r">Points</th><th class="r">Played</th><th class="r">Liberals won</th><th class="r">Fascists won</th></tr></thead><tbody>';
+      ms.forEach(function (k) { var x = R.modes[k]; h3 += '<tr><th scope="row">' + esc(modeName(k)) + '</th><td class="r">' + (x.pts ? num(x.pts) : '') + '</td><td class="r">' + x.n + '</td><td class="r">' + cntS(x.n, x.lib) + '</td><td class="r">' + cntS(x.n, x.n - x.lib) + '</td></tr>'; });
+      h3 += '<tr class="tot"><th scope="row">All games</th><td></td><td class="r"><b>' + R.n + '</b></td><td class="r"><b>' + cntS(R.n, R.libW) + '</b></td><td class="r"><b>' + cntS(R.n, R.n - R.libW) + '</b></td></tr></tbody></table></div>' +
         (Object.keys(C.meth).length ? '<h3>How games were won</h3><p>' + Object.keys(C.meth).sort(function (a, b) { return C.meth[b] - C.meth[a]; }).map(function (k) { return esc(k) + ' ' + num(C.meth[k]); }).join(' · ') + '</p>' : '') + '</section>';
-      h3 += '<section class="panel"><h2>Rosters</h2><div class="scroll"><table class="dt"><thead><tr><th>Team</th><th>Players (captain and vice-captain first)</th></tr></thead><tbody>' +
-        order(t).map(function (i) { var x = t.teams[i]; return '<tr><td style="white-space:nowrap">' + sw(tcol(t, i)) + ' ' + esc(x.name) + '</td><td>' + (x.roster || []).map(function (r) { return pl(r) + (x.caps && x.caps[r] ? ' <span class="sub">(' + esc(x.caps[r]) + ')</span>' : ''); }).join(', ') + '</td></tr>'; }).join('') +
-        '</tbody></table></div><p class="sub">Everyone the global sheet lists on the team, under their current names.</p></section>';
       body.innerHTML = h3;
     } else if (view === 'players') {
-      C = tcalc(t);
-      var ps = C.players.sort(function (a, b) { return b.pts - a.pts || b.w - a.w || b.gp - a.gp; });
-      body.innerHTML = '<section class="panel">' + K.hgo('Player statistics', K.vgo('aplayers', 'All-time players')) + '<p class="sub">From the game rows: games, win rate and win–loss as each role. Points are the sheet\'s personal score.</p><div class="scroll"><table class="dt"><thead><tr><th>Player</th><th>Team</th><th class="n">Games</th><th class="n">Win rate</th><th class="n">Liberal</th><th class="n">Fascist</th><th class="n">Hitler</th><th class="n">Points</th></tr></thead><tbody>' +
-        ps.map(function (p) { var tm = t.teams[p.t] || {}; return '<tr><td>' + pl(p.name) + '</td><td>' + (tm.name ? sw(tcol(t, p.t)) + ' ' + esc(tm.name) : '') + '</td><td class="n">' + num(p.gp) + '</td><td class="n">' + pc(p.gp ? p.w / p.gp : null) + '</td><td class="n">' + wl(p.roles.L) + '</td><td class="n">' + wl(p.roles.F) + '</td><td class="n">' + wl(p.roles.H) + '</td><td class="n">' + num(p.pts) + '</td></tr>'; }).join('') + '</tbody></table></div></section>';
+      if (!M.hasDraft && (sPS === 'pick' || sPS === 'dh')) sPS = 'team';
+      var list = M.P.filter(function (p) { return (sPT < 0 || p.ti === sPT) && (!sPQ || lc(p.name).indexOf(sPQ) >= 0); });
+      if (sPS === 'team') { var pos = {}; t.teams.forEach(function (_, i) { rosterS(M, i).forEach(function (p, k) { pos[p.k] = k; }); }); list.sort(function (a, b) { return (a.ti - b.ti) || (pos[a.k] - pos[b.k]); }); }
+      else list.sort(SSORTS[sPS][1]);
+      var sk = Object.keys(SSORTS).filter(function (k) { return M.hasDraft || (k !== 'pick' && k !== 'dh'); });
+      var h4 = '<section class="panel">' + K.hgo('Players', K.vgo('aplayers', 'All-time players')) + '<p class="sub">Personal scores are the sheet\'s; games and wins are from the game rows (a split game\'s parts count as fractions). Players on the same score and the same games are tied and share a rank, shown with =; otherwise the order is a better win rate, then more games.' + (M.hasDraft ? ' Draft pick is the overall pick from the team tabs' + (t.n >= 14 ? '' : ' (assuming a snake draft in the sheet\'s team order)') + '; dark horse is draft pick minus rank on the score order, so a late pick ranked high scores well. Captains weren\'t picked, so they show -, as do players added after the draft.' : ' This tournament\'s sheet has no draft, so there are no draft picks or dark horse numbers.') + '</p>' +
+        '<div class="filters"><label class="sr" for="sp-q">Find a player</label><input class="in" id="sp-q" type="search" placeholder="Find a player" value="' + esc(sPQ) + '">' +
+        '<label class="sr" for="sp-team">Team</label><select class="in" id="sp-team"><option value="-1">All teams</option>' + t.teams.map(function (x, i) { return '<option value="' + i + '"' + (sPT === i ? ' selected' : '') + '>' + esc(x.name) + '</option>'; }).join('') + '</select>' +
+        '<span class="cmp-l" id="sp-sort-l">Sort by</span><div class="seg" role="group" aria-labelledby="sp-sort-l" id="sp-sort">' + sk.map(function (k) { return '<button type="button" data-k="' + k + '" aria-pressed="' + (sPS === k) + '">' + SSORTS[k][0] + '</button>'; }).join('') + '</div>' +
+        '<span class="cmp-l" id="sp-rl-l">Roles</span><div class="seg" role="group" aria-labelledby="sp-rl-l" id="sp-rl"><button type="button" data-r="0" aria-pressed="' + !sPR + '">Hide</button><button type="button" data-r="1" aria-pressed="' + sPR + '">Show</button></div></div>' +
+        (sPS === 'team' ? roSegS('sp-ro', 'Order players within team', M) : '') +
+        '<div class="scroll"><table class="dt"><thead><tr><th>#</th><th>Player</th><th>Team</th><th class="r">Games</th><th class="r">Wins</th><th class="r">Win rate</th><th class="r">Score</th>' + (sPS === 'dh' ? '<th class="r">Rank</th>' : '') + (M.hasDraft ? '<th class="r">Draft pick</th><th class="r">Dark horse</th>' : '') +
+        (sPR ? '<th class="r">Liberal</th><th class="r">Fascist</th><th class="r">Hitler</th>' : '') + '</tr></thead><tbody>';
+      list.forEach(function (p, k) {
+        h4 += '<tr' + trS(t, p.ti) + '><td class="sub2">' + (sPS === 'score' ? (p.tied ? '=' : '') + p.rank : k + 1) + '</td><td><b>' + nameS(p) + '</b></td><td class="tname">' + tnm(t, p.ti) + '</td><td class="r">' + num(p.gp) + '</td><td class="r">' + num(p.w) + '</td><td class="r">' + (p.gp ? pc(p.wr) : '–') + '</td><td class="r"><b>' + num(p.score) + '</b></td>' +
+          (sPS === 'dh' ? '<td class="r">' + (p.tied ? '=' : '') + p.rank + '</td>' : '') + (M.hasDraft ? '<td class="r">' + (p.pick === undefined ? '-' : p.pick) + '</td><td class="r">' + dhCell(p.dh) + '</td>' : '') +
+          (sPR ? '<td class="r">' + wl(p.roles.L) + '</td><td class="r">' + wl(p.roles.F) + '</td><td class="r">' + wl(p.roles.H) + '</td>' : '') + '</tr>';
+      });
+      body.innerHTML = h4 + '</tbody></table></div>' + (list.length ? '' : '<p class="empty">No players match.</p>') + '</section>';
+      gEl('sp-q').addEventListener('input', function (e) { sPQ = lc(e.target.value.trim()); K.show(); var nq = gEl('sp-q'); nq.focus(); nq.setSelectionRange(nq.value.length, nq.value.length); });
+      gEl('sp-team').addEventListener('change', function (e) { sPT = +e.target.value; K.show(); });
+      document.querySelectorAll('#sp-sort button').forEach(function (b) { b.addEventListener('click', function () { sPS = b.getAttribute('data-k'); K.show(); }); });
+      document.querySelectorAll('#sp-rl button').forEach(function (b) { b.addEventListener('click', function () { sPR = b.getAttribute('data-r') === '1'; K.show(); }); });
+      roBindS('sp-ro');
     } else if (view === 'fantasy') {
-      var F = t.fantasy;
-      body.innerHTML = '<section class="panel">' + K.hgo('Fantasy standings', K.vgo('afantasy', 'All-time fantasy')) + '<p class="sub">From the tournament sheet\'s Fantasy League tab' + (F.opt ? '; the best possible fantasy team scored ' + num(F.opt) : '') + '.</p><div class="scroll"><table class="dt"><thead><tr><th>Rank</th><th>Drafter</th><th>Team</th><th class="n">Games</th><th class="n">Points</th><th class="n">Per game</th>' + (F.opt ? '<th class="n">% of best possible</th>' : '') + '</tr></thead><tbody>' +
-        F.rows.map(function (f) { return '<tr><td>' + f[0] + '</td><td>' + (pOf(f[1]) ? pl(pOf(f[1]).name) : esc(f[1])) + '</td><td>' + esc(f[2]) + '</td><td class="n">' + num(f[3]) + '</td><td class="n">' + num(f[5]) + '</td><td class="n">' + (f[3] ? (f[5] / f[3]).toFixed(2) : '') + '</td>' + (F.opt ? '<td class="n">' + pc(f[5] / F.opt) + '</td>' : '') + '</tr>'; }).join('') + '</tbody></table></div></section>';
+      var F = t.fantasy, md = { 1: '🥇', 2: '🥈', 3: '🥉' };
+      body.innerHTML = '<section class="panel">' + K.hgo('Fantasy league', K.vgo('afantasy', 'All-time fantasy')) + '<p class="sub">Each drafter\'s team, games played (G), points and points per game, from the tournament sheet\'s Fantasy League tab' + (F.opt ? '; Optimal Fantasy is the best possible fantasy team' : '') + '. Only the totals were kept from this sheet, so each drafter\'s picks are not shown.</p><div class="scroll"><table class="dt fzt2"><thead><tr><th>Rank</th><th>Team</th><th class="r">G</th><th class="r">Pts</th><th class="r">PPG</th>' + (F.opt ? '<th class="r">% of best possible</th>' : '') + '</tr></thead><tbody>' +
+        (F.opt ? '<tr class="pin pinlast"><td>-</td><td><b>Optimal Fantasy</b></td><td></td><td class="r"><b>' + num(F.opt) + '</b></td><td></td><td class="r">100%</td></tr>' : '') +
+        F.rows.map(function (f) { return '<tr><td>' + (md[f[0]] || esc(f[0])) + '</td><td><b>' + esc(f[2]) + '</b>' + (f[1] ? '<div class="sub2">' + (pOf(f[1]) ? pl(pOf(f[1]).name) : esc(f[1])) + '</div>' : '') + '</td><td class="r">' + num(f[3]) + '</td><td class="r"><b>' + num(f[5]) + '</b></td><td class="r">' + (f[3] ? (f[5] / f[3]).toFixed(2) : '') + '</td>' + (F.opt ? '<td class="r">' + pc(f[5] / F.opt) + '</td>' : '') + '</tr>'; }).join('') + '</tbody></table></div></section>';
+    } else if (view === 'draft') {
+      var dl = t.draft, rows = {}, mxp = 0, mxr = 0, gone = [];
+      dl.forEach(function (d) { (rows[d[3]] = rows[d[3]] || {})[d[2]] = ((rows[d[3]] || {})[d[2]] || []).concat([d]); mxp = Math.max(mxp, d[0]); mxr = Math.max(mxr, d[3]); });
+      var cell = function (L) {
+        if (!L) return '<td></td>';
+        return '<td' + (L.some(function (d) { var p = M.by[lc(d[1])]; return p && (p.role === 'C' || p.role === 'VC'); }) ? ' class="b"' : '') + '>' + L.map(function (d) {
+          var p = M.by[lc(d[1])];
+          return '<span class="pn">' + (pOf(d[1]) ? pl(pOf(d[1]).name) : esc(d[1])) + '</span><div class="sub2">' + (d[0] ? '#' + d[0] + ' · ' : '') + (p ? num(p.gp) + (p.gp === 1 ? ' game · ' : ' games · ') + num(p.score) + ' pts' : pOf(d[1]) ? 'no games in this tournament' : 'name not matched to a player') + (p && p.ti !== d[2] ? '<br>played for ' + tshort(t, p.ti) : '') + '</div>';
+        }).join('') + '</td>';
+      };
+      var h6 = '<section class="panel">' + K.hgo('Draft', K.vgo('adraft', 'All-time draft')) + '<p class="sub">Each team\'s picks by round, from the team tabs, with each pick\'s overall pick number, games and personal points. ' + (t.n >= 14 ? 'Pick numbers are from the team tabs.' : 'The pick number assumes a snake draft in the sheet\'s team order (the first team picks first in round 1, last in round 2, and so on).') + ' Captains were not drafted.</p><div class="scroll"><table class="dt draft"><thead><tr><th>Round</th>' + t.teams.map(function (_, i) { return '<th>' + tnm(t, i) + '</th>'; }).join('') + '</tr></thead><tbody>';
+      for (var r = 0; r <= mxr; r++) if (rows[r]) h6 += '<tr><th scope="row">' + (r === 0 ? 'Captain' : r) + '</th>' + t.teams.map(function (_, i) { return cell(rows[r][i]); }).join('') + '</tr>';
+      h6 += '</tbody></table></div>';
+      var drafted = {}; dl.forEach(function (d) { drafted[lc(d[1])] = 1; });
+      var later = M.P.filter(function (p) { return !drafted[p.k]; });
+      if (later.length) h6 += '<h3>Not in the draft</h3><ul class="plain"><li>Played without a pick (added later or a sub): ' + later.map(function (p) { return chipS(t, p.ti) + pl(p.name); }).join(', ') + '</li></ul>';
+      h6 += '</section><section class="panel"><h2>Pick order</h2><p class="sub">Every pick in order: games played, win rate, personal score, dark horse (pick minus rank on the score order) and how early the pick was (100% is first).</p><div class="scroll"><table class="dt"><thead><tr><th class="r">Pick</th><th class="r">Round</th><th>Player</th><th>Team</th><th class="r">Games</th><th class="r">Win rate</th><th class="r">Score</th><th class="r">Dark horse</th><th class="r">Pick percentile</th></tr></thead><tbody>' +
+        dl.map(function (d) { var q = M.by[lc(d[1])]; return '<tr' + trS(t, d[2]) + '><td class="r sub2">' + (d[0] || 'C') + '</td><td class="r">' + (d[3] || '') + '</td><td>' + (pOf(d[1]) ? plF(pOf(d[1]).name) : esc(d[1]) + ' <span class="sub">(name not matched to a player)</span>') + '</td><td class="tname">' + tnm(t, d[2]) + '</td><td class="r">' + (q ? num(q.gp) : '') + '</td><td class="r">' + (q && q.gp ? pc(q.w / q.gp) : '') + '</td><td class="r">' + (q ? num(q.score) : '') + '</td><td class="r">' + (q && d[0] ? dhCell(q.dh) : '-') + '</td><td class="r">' + (d[0] ? pc(mxp > 1 ? 1 - (d[0] - 1) / (mxp - 1) : 1) : '') + '</td></tr>'; }).join('') + '</tbody></table></div></section>';
+      body.innerHTML = h6;
     } else if (view === 'scoring') {
       var SC = {}, parts = {};
       t.games.forEach(function (g) { if (counted(g)) parts[baseG(g.g)] = (parts[baseG(g.g)] || []).concat([g]); });
@@ -199,12 +358,7 @@
         Object.keys(SC).sort(function (a, b) { return SC[b].n - SC[a].n; }).map(function (k) { var x = SC[k];
           return '<tr><td>' + esc(modeName(x.mode)) + (x.m > 1 ? ' <span class="sub">(' + x.m + ' parts)</span>' : '') + '</td><td class="n">' + (x.m > 1 ? x.tbl.slice(1).map(function (v, c) { return (c + 1) + ' won: ' + num(v); }).join(', ') : num(x.tbl[0])) + '</td><td class="n">' + x.n + '</td></tr>'; }).join('') +
         '</tbody></table></div><p class="sub"><a href="https://docs.google.com/spreadsheets/d/' + esc(t.sheet) + '/edit">Open the sheet</a></p></section>';
-    } else if (view === 'draft') {
-      var dl = t.draft, C4 = tcalc(t), byp = {}, mx = 0;
-      C4.players.forEach(function (q) { byp[lc(q.name)] = q; });
-      dl.forEach(function (d) { mx = Math.max(mx, d[0]); });
-      body.innerHTML = '<section class="panel">' + K.hgo('Draft order', K.vgo('adraft', 'All-time draft')) + '<p class="sub">' + (t.n >= 14 ? 'Pick numbers from each team\'s tab.' : 'Draft rounds from each team\'s tab; the pick number assumes a snake draft in the sheet\'s team order (the first team picks first in round 1, last in round 2, and so on).') + ' Captains (C) were not drafted. Pick percentile is how early the pick was (100% is first).</p><div class="scroll"><table class="dt"><thead><tr><th class="n">Pick</th><th class="n">Round</th><th>Player</th><th>Team</th><th class="n">Games</th><th class="n">Win rate</th><th class="n">Points</th><th class="n">Pick percentile</th></tr></thead><tbody>' +
-        dl.map(function (d) { var q = byp[lc(d[1])], tm = t.teams[d[2]]; return '<tr><td class="n">' + (d[0] || 'C') + '</td><td class="n">' + (d[3] || '') + '</td><td>' + (pOf(d[1]) ? plF(pOf(d[1]).name) : esc(d[1]) + ' <span class="sub">(name not matched to a player)</span>') + '</td><td>' + sw(tcol(t, d[2])) + ' ' + esc(tm.name) + '</td><td class="n">' + (q ? num(q.gp) : '') + '</td><td class="n">' + (q && q.gp ? pc(q.w / q.gp) : '') + '</td><td class="n">' + (q ? num(q.pts) : '') + '</td><td class="n">' + (d[0] ? pc(mx > 1 ? 1 - (d[0] - 1) / (mx - 1) : 1) : '') + '</td></tr>'; }).join('') + '</tbody></table></div></section>';
+
     }
   }
 
@@ -665,15 +819,17 @@
     ids: function () { return IDS; },
     title: function (id) { var t = T[id]; return (t && t.title) || 'Secret Hitler Tournament #' + String(id).slice(2); },
     tabs: function (id) {
-      var t = T[id] || {}, l = [['standings', 'Standings and odds'], ['games', 'Results'], ['tstats', 'Team statistics'], ['players', 'Player statistics']];
+      /* the same tabs, in the same order, as an Avalon tournament (and the live Avalon #14 page) */
+      var t = T[id] || {}, l = [['standings', 'Standings'], ['odds', 'Finishing odds'], ['tstats', 'Team statistics'], ['players', 'Player statistics'], ['games', 'Results']];
       if (t.fantasy && t.fantasy.rows.length) l.push(['fantasy', 'Fantasy standings']);
-      if (t.draft && t.draft.length) l.splice(4, 0, ['draft', 'Draft']);
+      if (t.draft && t.draft.length) l.push(['draft', 'Draft']);
       if (t.gs) l.push(['scoring', 'Scoring']);
       return l;
     },
     tourn: function (id, view) { if (T[id]) tourn(id, view); },
     /* Secret Hitler on its own: every all-time tab */
     allTime: function (view) {
+      PLC = null;
       if (view === 'profile') return profileSH();
       if (view === 'h2h') { K.body.innerHTML = h2hHtml(K.h2h()); K.h2h(h2hS); h2hWire(function (v) { K.h2h(v); }); return; }
       K.body.innerHTML = (VIEWS[view] || hofHtml)();
@@ -688,6 +844,7 @@
     },
     /* Both: add Secret Hitler to the Avalon view just drawn */
     both: function (view) {
+      PLC = null;
       var b = K.body;
       if (view === 'profile') return profileBoth();
       if (view === 'lead') { b.insertAdjacentHTML('afterbegin', bothLead()); b.insertAdjacentHTML('beforeend', '<h2 class="shg-h">Secret Hitler</h2>' + leadHtml()); return; }
