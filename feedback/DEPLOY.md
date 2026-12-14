@@ -21,7 +21,26 @@ private/incognito window signed in to only that account: otherwise "Extensions >
    `"feedback_url": "https://script.google.com/macros/s/.../exec"`. The button appears on the next rebuild
    (Actions > sync > Run workflow, tick "force").
 
-If you later change `Code.gs`: Deploy > Manage deployments > edit (pencil) > Version: New version > Deploy.
-The URL stays the same.
+If you later change `Code.gs`: open the "Avalon feedback" project at https://script.google.com/home, select all of
+`Code.gs`, paste the new [`feedback/Code.gs`](Code.gs), click save, then **Deploy > Manage deployments** > pencil
+(edit) > Version: **New version** > **Deploy**. The URL stays the same. (If Google asks to authorize again, allow it.)
+
+## Blocking a visitor
+Each inbox row has a **Visitor id** (column G, like `v-k3j9x2ab1f0q`).
+1. Open the feedback sheet. A **Blocked** tab is created automatically the first time anyone sends feedback after
+   the redeploy. To make it right away instead: in the Apps Script editor pick **setup** in the function menu at the
+   top (next to "Debug") and click **Run**. Or add a tab yourself named exactly `Blocked`.
+2. In the Blocked tab, put the Visitor id in column A (header row: `Visitor id`, `Note`), anything you like in column B.
+   Case and stray spaces don't matter. Delete the row to unblock. It takes effect on their next send; no redeploy.
+
+What the blocked visitor sees: the same "Connection error" box the page shows when the network really fails, with
+"Please let Starkrush know if this page appears." and a small code that ends in their Visitor id, so if someone
+mentions it you can look the id up. Their message is **not** saved to the inbox; it goes to a hidden tab
+**Blocked log** (When, Visitor id, Message, Page), at most 20 entries per 10 minutes. To read it: the sheet's
+menu at the bottom-left (☰ All sheets) or View > Hidden sheets > Blocked log. Blocked sends don't count toward the
+40-per-10-minutes cap, so a blocked flood can't lock out everyone else.
+
+Limitation: the Visitor id is a random value kept in the visitor's browser (no IP). Clearing site data, a private
+window, or another browser or device gives a new id, so this stops casual repeat senders, not a determined one.
 
 To turn the button off, remove `feedback_url` from `sync/config.json` and rebuild.

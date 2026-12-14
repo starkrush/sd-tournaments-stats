@@ -50,6 +50,10 @@ The page's "Feedback" button (shown once `feedback_url` is set in `sync/config.j
 web app (`feedback/Code.gs`) owned by the site owner, which appends rows to the "Avalon odds page - feedback inbox"
 Google Sheet (id `1tvL6K2gHAV2sPjLKsXz2XnKVGa4i1YDZ2PKuz9h30e4`). No login for viewers. Honeypot field, 2000-character cap,
 3 sends per 10 minutes per browser, 40 per 10 minutes overall. One-time setup: `feedback/DEPLOY.md`.
+Blocking: Visitor ids listed in the sheet's "Blocked" tab (column A) are not saved; the script returns
+`unavailable`, which the page shows as a generic "Connection error" (same as a real network failure) asking them
+to tell Starkrush. Their attempts go to the hidden "Blocked log" tab. Ids are client-side, so easily reset.
+Steps: `feedback/DEPLOY.md` > Blocking a visitor.
 
 Reading the feedback (for a future Claude thread): open the sheet with the Google Drive connector
 (`read_file_content` on the id above); do not make it public. Columns: When, Type (blank now), Message,
