@@ -48,6 +48,7 @@ if deploy:
     if subprocess.call(['git', '-C', REPO, 'diff', '--cached', '--quiet']):
         g('-c', 'user.name=github-actions[bot]', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com',
           'commit', '-q', '-m', 'Sync: ' + ', '.join('%s game %s' % (n or 'page', o['lastDone']) for n, o in res.items() if o and o['action'] == 'publish'))
+        g('pull', '-q', '--rebase', '-X', 'theirs')
         g('push', '-q')
     out('deploy', 'true')
     if again: out('again', 'true')
