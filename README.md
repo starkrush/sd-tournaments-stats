@@ -51,8 +51,8 @@ The Secret Hitler work is built on the `sh-dev` branch and served at https://sta
   `sync/pages_merge.py --own dev` copies the live root files (listed in the live `files.json`) into the upload unchanged;
 - `sync.yml` runs `sync/pages_merge.py --own root` before it uploads, which copies the live `/dev/` files into the upload.
 So neither deploy wipes the other. If the live Avalon page can't be fetched, `pages.yml` stops without deploying.
-Rebuild /dev/ by hand: Actions > dev preview > Run workflow. Without a live `/dev/files.json` nothing is kept, so to drop the
-preview, delete `site/dev/files.json` handling or the live preview's `files.json` (the next main deploy then leaves /dev/ out).
+Rebuild /dev/ by hand: Actions > dev preview > Run workflow. To drop the preview later, stop deploying it and remove the
+`--own root` step from sync.yml (or delete live `dev/files.json`); the next main deploy then leaves /dev/ out.
 
 ## Rebuild by hand
 Actions > sync > Run workflow, tick "force".
