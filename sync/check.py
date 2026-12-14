@@ -61,6 +61,10 @@ if new or force:
         # the test copy shares the site's origin, so keep its saved state apart from the real page's
         for k in ("'werewolf-odds-v4'", "'werewolf-odds-hist-v1'", "'werewolf-odds-cmp'", "'avalon-games-v1'"):
             h = h.replace(k, k[:1] + 'test-' + k[1:])
+    else:
+        # GoatCounter visit counter on the real page only; skip the page's own auto-reloads (they carry ?v=) so an open tab is not recounted
+        poll += ("<script>window.goatcounter={no_onload:/[?&]v=/.test(location.search)}</script>\n"
+                 '<script data-goatcounter="https://starkrush.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n')
     assert h.count('\n</body>') == 1
     open(pub, 'w', encoding='utf-8').write(h.replace('\n</body>', '\n' + poll + '</body>'))
     json.dump({'v': ver, 'g': json.load(open(os.path.join(T, 'last.json')))['g']}, open(p('site', 'ver.json'), 'w'))
