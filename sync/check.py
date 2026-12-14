@@ -41,6 +41,9 @@ if new or force:
         poll += ("<div style='position:fixed;left:0;right:0;top:0;z-index:9998;background:#b91c1c;color:#fff;text-align:center;"
                  "font:700 13px system-ui,sans-serif;padding:4px'>TEST COPY: fed from a test copy of the sheet, not the real page</div>\n")
         h = h.replace('<head>', '<head>\n<meta name="robots" content="noindex">', 1)
+        # the test copy shares the site's origin, so keep its saved state apart from the real page's
+        for k in ("'werewolf-odds-v4'", "'werewolf-odds-hist-v1'", "'werewolf-odds-cmp'", "'avalon-games-v1'"):
+            h = h.replace(k, k[:1] + 'test-' + k[1:])
     assert h.count('\n</body>') == 1
     open(pub, 'w', encoding='utf-8').write(h.replace('\n</body>', '\n' + poll + '</body>'))
     json.dump({'v': ver, 'g': json.load(open(os.path.join(T, 'last.json')))['g']}, open(p('site', 'ver.json'), 'w'))

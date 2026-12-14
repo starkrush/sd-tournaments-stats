@@ -1278,7 +1278,11 @@ function createSim(cfg) {
   function adoptLatest() {
     if (S.preset !== 'avalon' || N() !== 6) return false;
     var hs = histList(), q = hs[hs.length - 1];
-    if (!q || !q.wins || !(q.g > curGame())) return false;
+    if (!q || !q.wins) return false;
+    /* the newest published snapshot wins, also when it is behind what this browser saved (a result taken back or corrected) */
+    var cur = curGame();
+    if (q.g === cur && S.teams.every(function (t, i) { return t.pts === q.pts[i] && t.wins === q.wins[i]; })) return false;
+    if (q.g < cur) S.games = avalonState().games;
     for (var i = 0; i < 6; i++) { S.teams[i].pts = q.pts[i]; S.teams[i].wins = q.wins[i]; }
     S.games = S.games.filter(function (g) { var k = parseInt(g.label, 10); return !(k <= q.g); });
     S.sync = S.sync || { at: 0, played: 0, spies: 0, last: '', rem: null };
@@ -1287,7 +1291,7 @@ function createSim(cfg) {
     return true;
   }
   function histWritten() { histReady = true; if (!adoptLatest()) { renderHist(); drawResults(); } maybeSnap(); }
-  loadLocalHist();
+  /* the baked HIST_SEED is the record on the public page: no browser-cached snapshots, so a corrected or taken-back result never lingers */
   getDb().then(function (db) {
     if (!db) { histMode = 'local'; histWritten(); return; }
     var answered = false, tm = setTimeout(function () { if (!answered) { answered = true; histMode = 'local'; histWritten(); } }, 10000);
