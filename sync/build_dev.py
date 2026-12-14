@@ -22,7 +22,7 @@ poll = ('<script>\n' + js + '</script>\n'
         "font:700 13px system-ui,sans-serif;padding:4px;pointer-events:none'>DEV PREVIEW (sh-dev %s): not the live page</div>\n" % br)
 h = h.replace('<head>', '<head>\n<meta name="robots" content="noindex">', 1)
 # the preview shares the site's origin, so keep its saved state apart from the real page's
-for k in ("'werewolf-odds-v4'", "'werewolf-odds-hist-v1'", "'werewolf-odds-cmp'", "'avalon-games-v1'"):
+for k in ("'werewolf-odds-v4'", "'werewolf-odds-hist-v1'", "'werewolf-odds-cmp'", "'avalon-games-v1'", "'sd-game'"):
     h = h.replace(k, k[:1] + 'dev-' + k[1:])
 assert h.count('\n</body>') == 1
 open(pub, 'w', encoding='utf-8').write(h.replace('\n</body>', '\n' + poll + '</body>'))
