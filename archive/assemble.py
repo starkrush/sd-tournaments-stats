@@ -1,0 +1,42 @@
+# Builds page/index.html: the live page copy (page/base.html) plus the archive add-on.
+# usage: python3 -I assemble.py <workdir> [base.html] [out.html] [--keep-title]
+#   with --keep-title the live page's own <title> and description are kept (use this for the public page)
+import sys
+args = [a for a in sys.argv[1:] if not a.startswith('--')]
+W = args[0] if args else '.'
+BASE = args[1] if len(args) > 1 else W + '/page/base.html'
+OUT = args[2] if len(args) > 2 else W + '/page/index.html'
+b = open(BASE).read()
+a = open(W + '/addon.html').read()
+data = open(W + '/archive.json').read()
+hl = open(W + '/head_lines.txt').read()
+if '--keep-title' not in sys.argv:
+    lines = b.split('\n'); lines[5:7] = hl.rstrip('\n').split('\n'); b = '\n'.join(lines)
+hook_from = "    T = d; srcNote = note;\n"
+assert b.count(hook_from) == 1
+b = b.replace(hook_from, hook_from + "    window.__live14 = d; try { window.dispatchEvent(new Event('live14')); } catch (e) {}\n")
+# reference lines on the #14 odds history (drawn by the add-on when the chart shows the chance of 1st)
+h1 = "    xTicks(svg, hs, X, w, h - 8, iw);\n    var ends = [], gap"
+assert b.count(h1) == 1
+b = b.replace(h1, "    if (key === 'p1' && window.__refLines) window.__refLines(svg, hs, X, Y, m, iw, svgEl, true);\n" + h1)
+h2 = "      xTicks(svg, hs, X, pw, ph - 6, iw);\n      if (!own) {"
+assert b.count(h2) == 1
+b = b.replace(h2, "      if (key === 'p1' && window.__refLines) window.__refLines(svg, hs, X, Y, m, iw, svgEl, false, ymax);\n" + h2)
+# the #14 odds history and its line colours, for the add-on's comparison with past champions
+h4 = "  HIST_SEED.forEach(function (x) { addSnap(x, true); });\n"
+assert b.count(h4) == 1
+b = b.replace(h4, h4 + "  window.__hist14 = function () { return { h: histList(), col: HCOL.slice(), dash: TDASH.slice() }; };\n")
+# #14 draft rounds (the drafter sheet baked into the live page), for the player profile
+h5 = "  var GKEY = 'avalon-games-v1'"
+assert b.count(h5) == 1
+b = b.replace(h5, "  window.__draft14 = DRAFT;\n" + h5)
+h3 = "    tw.appendChild(meth);\n  }"
+assert b.count(h3) == 1
+b = b.replace(h3, "    tw.appendChild(meth);\n    if (window.__refNote && hMetric === 'p1') { var rn = document.createElement('p'); rn.className = 'hint'; rn.textContent = window.__refNote(); tw.insertBefore(rn, tb); }\n  }")
+st, rest = a.split('</style>', 1); st += '</style>\n'
+mk, sc = rest.split('<script>', 1); sc = '<script>' + sc
+sc = sc.replace('__ARCHIVE__', data)
+assert b.count('</head>') == 1 and b.count('</header>') == 1 and b.count('\n</body>') == 1
+b = b.replace('</head>', st + '</head>').replace('</header>', '</header>\n' + mk.strip() + '\n', 1).replace('\n</body>', '\n' + sc + '\n</body>')
+open(OUT, 'w').write(b)
+print(len(b))

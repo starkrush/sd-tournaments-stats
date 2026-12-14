@@ -1,0 +1,6 @@
+node_modules/
+site/
+sync/state.json
+sync/snap.json
+sync/parsed.json
+*.xlsx

@@ -1,0 +1,2 @@
+<title>Avalon Tournaments archive (preview)</title>
+<meta name="claude:search" content="A tournament hub for a six-team Avalon league with a selector for every past tournament. Each past tournament shows final standings, an interactive chart of every team's rebuilt win odds after each game, results, player scores, fantasy standings and scoring, and an all-time records view with a spy-win heatmap, a calibration chart, champions' odds, near misses and players.">
