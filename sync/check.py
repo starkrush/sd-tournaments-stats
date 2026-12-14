@@ -31,16 +31,10 @@ if new or force:
     # so viewers are not held back by GitHub Pages' 10-minute cache
     h = open(pub, encoding='utf-8').read()
     ver = hashlib.sha1(h.encode()).hexdigest()[:12]
-    poll = ("<script>(function(){var V='%s';function c(){fetch('ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()})"
-            ".then(function(j){if(j.v&&j.v!==V&&new URL(location.href).searchParams.get('v')!==j.v){var u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.toString())}}).catch(function(){})}"
-            "setInterval(function(){if(!document.hidden)c()},60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)c()})})();</script>\n" % ver)
-    # "Refresh now" button: asks for the newest version and reloads it, skipping any cached copy
-    poll += ("<button id='refreshNow' type='button' title='Load the newest results' style='position:fixed;right:14px;bottom:14px;z-index:9999;"
-             "padding:8px 14px;border-radius:999px;border:1px solid #c9ced8;background:#fff;color:#111827;font:600 14px system-ui,sans-serif;"
-             "box-shadow:0 2px 8px rgba(0,0,0,.15);cursor:pointer'>&#x21bb; Refresh now</button>\n"
-             "<script>document.getElementById('refreshNow').onclick=function(){var b=this;b.disabled=true;b.textContent='Refreshing\u2026';"
-             "fetch('ver.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var u=new URL(location.href);"
-             "u.searchParams.set('v',j.v||Date.now());location.replace(u.toString())}).catch(function(){location.reload()})};</script>\n")
+    cfg = json.load(open(os.path.join(REPO, 'sync', 'config.json')))
+    auto = not (test and cfg.get('test_autoreload') is False)
+    js = open(os.path.join(S, 'refresh.js'), encoding='utf-8').read().replace('__VER__', ver).replace('__AUTO__', 'true' if auto else 'false')
+    poll = '<script>\n' + js + '</script>\n'
     if test:
         poll += ("<div style='position:fixed;left:0;right:0;top:0;z-index:9998;background:#b91c1c;color:#fff;text-align:center;"
                  "font:700 13px system-ui,sans-serif;padding:4px'>TEST COPY: fed from a test copy of the sheet, not the real page</div>\n")
