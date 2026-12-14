@@ -10,7 +10,8 @@
   ic.textContent = '↻'; ic.style.cssText = 'display:inline-block;font-size:15px;line-height:1';
   b.appendChild(ic); b.appendChild(tx); document.body.appendChild(b);
   var st = document.createElement('style'); st.textContent = '@keyframes rfspin{to{transform:rotate(360deg)}}'; document.head.appendChild(st);
-  function hm(t) { return new Date(t).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); }
+  // in the viewer's own time zone, or UTC when they picked UTC in Settings (the page's __fmtTime knows which)
+  function hm(t) { return window.__fmtTime ? window.__fmtTime(new Date(t)) : new Date(t).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); }
   var next = null, publishing = false, apiAt = 0, reloading = false;
   function show() {
     ic.style.animation = publishing || reloading ? 'rfspin 1s linear infinite' : '';
@@ -59,5 +60,6 @@
   }
   b.onclick = function () { apiAt = 0; tick(); };
   document.addEventListener('visibilitychange', tick);
+  window.addEventListener('avalon-tz', show);
   setInterval(tick, 15000); show(); tick();
 })();
