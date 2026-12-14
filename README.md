@@ -34,6 +34,7 @@ Google Sheet (id `1tvL6K2gHAV2sPjLKsXz2XnKVGa4i1YDZ2PKuz9h30e4`). No login for v
 3 sends per 10 minutes per browser, 40 per 10 minutes overall. One-time setup: `feedback/DEPLOY.md`.
 
 Reading the feedback (for a future Claude thread): open the sheet with the Google Drive connector
-(`read_file_content` on the id above); do not make it public. Columns: When, Type (bug/feature/other), Message,
-Name, Page, Status. Summarise rows with Status `new`, grouped by type, merging duplicates, and propose which to build.
+(`read_file_content` on the id above); do not make it public. Columns: When, Type (blank now), Message,
+Name (blank now), Page, Status, then anonymous context: Visitor id (random, kept in the viewer's browser), Device,
+Language, Time zone, Screen, Section in view, View settings, URL, Browser. No IP addresses. Summarise rows with Status `new`, grouped by type, merging duplicates, and propose which to build.
 The owner marks rows `done` or `skip` in the Status column; only the owner edits the sheet.

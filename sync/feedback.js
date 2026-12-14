@@ -1,7 +1,46 @@
 // Injected by check.py when sync/config.json has "feedback_url". No login: posts to the owner's Apps Script web app.
 // Uses the page's theme variables (--surface, --ink, --line, --muted, --accent), so it follows light and dark mode.
 (function () {
-  var URL_ = '__FEEDBACK_URL__', KEY = 'avalonFeedbackTimes', MAX = 2000;
+  var URL_ = '__FEEDBACK_URL__', KEY = 'avalonFeedbackTimes', VKEY = 'avalonFeedbackVisitor', MAX = 2000;
+  // Anonymous context sent with each message (no IP, nothing personal): a random id kept in this browser,
+  // device, language, time zone, screen size, the page URL, the section in view and the page's view settings.
+  function visitor() {
+    var v = '';
+    try { v = localStorage.getItem(VKEY) || ''; } catch (e) {}
+    if (!v) {
+      v = 'v-' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+      try { localStorage.setItem(VKEY, v); } catch (e) {}
+    }
+    return v;
+  }
+  function context() {
+    var ua = navigator.userAgent || '', mid = innerHeight / 3, sec = '', vis = '', view = [];
+    var device = /iPad|Tablet|Android(?!.*Mobile)/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'tablet'
+      : /Mobi|iPhone|Android/i.test(ua) ? 'mobile' : 'desktop';
+    var hs = document.querySelectorAll('main h2, section h2, h2');
+    for (var i = 0; i < hs.length; i++) {
+      if (dl.contains(hs[i])) continue;
+      var r = hs[i].getBoundingClientRect();
+      if (!r.height) continue;
+      if (r.top < mid) sec = hs[i].textContent.trim();
+      else if (!sec && !vis && r.top < innerHeight) vis = hs[i].textContent.trim();
+    }
+    sec = sec || vis;
+    var gs = document.querySelectorAll('[role=group][aria-label]');
+    for (var j = 0; j < gs.length; j++) {
+      var on = gs[j].querySelector('[aria-pressed=true]');
+      if (on) view.push(gs[j].getAttribute('aria-label') + ': ' + on.textContent.trim());
+    }
+    var sel = document.querySelectorAll('select');
+    for (var k = 0; k < sel.length; k++) {
+      var o = sel[k].options[sel[k].selectedIndex], lab = sel[k].getAttribute('aria-label') || (sel[k].labels && sel[k].labels[0] && sel[k].labels[0].textContent.trim()) || 'select';
+      if (o && sel[k].offsetParent) view.push(lab + ': ' + o.text.trim());
+    }
+    var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    return { visitor: visitor(), device: device, ua: ua, lang: navigator.language || '', tz: tz,
+      screen: screen.width + 'x' + screen.height + ' (window ' + innerWidth + 'x' + innerHeight + ')',
+      url: location.href, section: sec, view: view.join('; ') };
+  }
   var css = document.createElement('style');
   css.textContent =
     '.fb-btn{position:fixed;left:14px;bottom:14px;z-index:9999;display:flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;' +
@@ -79,7 +118,7 @@
     if (times.length >= 3) { msg.textContent = 'You\'ve sent a few already. Try again in a few minutes.'; return; }
     send.disabled = true; msg.textContent = 'Sending…';
     fetch(URL_, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ message: text, website: f.website.value, page: location.pathname }) })
+      body: JSON.stringify(Object.assign({ message: text, website: f.website.value, page: location.pathname }, context())) })
       .then(function () {
         times.push(t); try { localStorage.setItem(KEY, JSON.stringify(times)); } catch (e) {}
         ta.value = ''; dl.classList.add('fb-sent'); timer = setTimeout(close, 2200);
