@@ -47,7 +47,7 @@ if deploy:
     g('add', 'sync/last.json', 'page', 'archive'); os.path.isdir(os.path.join(REPO, 'test')) and g('add', 'test/sync/last.json', 'test/page')
     if subprocess.call(['git', '-C', REPO, 'diff', '--cached', '--quiet']):
         g('-c', 'user.name=github-actions[bot]', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com',
-          'commit', '-q', '-m', 'Sync: ' + ', '.join('%s game %s' % (n or 'page', o['lastDone']) for n, o in res.items() if o and o['action'] == 'publish'))
+          'commit', '-q', '-m', 'Sync: ' + (', '.join('%s game %s' % (n or 'page', o['lastDone']) for n, o in res.items() if o and o['action'] == 'publish') or 'rebuild (page and archive)'))
         g('-c', 'rebase.autoStash=true', 'pull', '-q', '--rebase', '-X', 'theirs')
         g('push', '-q')
     out('deploy', 'true')

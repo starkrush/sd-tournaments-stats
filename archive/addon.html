@@ -1268,10 +1268,21 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
         var ng = Object.keys(ns).length;
         if (mx) d14.teams.forEach(function (x, i) { tl.push({ team: x.name, score: x.pts, wins: x.wins, place: LDt.place[i], n: CURN, avgMax: mx, games: ng, pctMax: x.pts / mx, wr: ng ? x.wins / ng : null, live: true }); });
       }
+      /* a finished tournament the global sheet's Team Comparison tab does not have yet: worked out from its own sheet, against the most a team could have scored (each game's points for a win) */
+      var inCmp = {}, est = []; S.teamCmp.forEach(function (c) { inCmp[c.n] = 1; });
+      X.tournaments.forEach(function (tt) {
+        var t = ARCH.t[String(tt.n)], h = t && t.hist; if (!tt.complete || inCmp[tt.n] || !h || !h.length) return;
+        var sc = t.scoring || {}, by = {}, mx = 0;
+        t.games.forEach(function (g) { var k = parseInt(g[0], 10); (by[k] = by[k] || []).push(g); });
+        Object.keys(by).forEach(function (k) { var ty = by[k][0][1], b = sc[ty + ' x' + by[k].length]; mx += b && b.table ? b.table[b.table.length - 1] : sc[ty] ? Math.max(sc[ty].res || 0, sc[ty].spy || 0) : 3; });
+        var ng = Object.keys(by).length, fin = h[h.length - 1], P = fin[3], Wn = fin[4];
+        if (mx) t.teams.forEach(function (x, i) { var pl = 1; P.forEach(function (v, j) { if (v > P[i] || (v === P[i] && Wn[j] > Wn[i])) pl++; }); tl.push({ team: x.name, score: P[i], wins: Wn[i], place: pl, n: tt.n, avgMax: mx, games: ng, pctMax: P[i] / mx, wr: ng ? Wn[i] / ng : null, est: true }); });
+        est.push(tt.n);
+      });
       tl.sort(function (a, b) { return b.pctMax - a.pctMax; }); var colr = {};
       X.tournaments.forEach(function (t) { t.teams.forEach(function (x) { colr[t.n + '|' + x.name.trim()] = x.color; }); });
-      body.innerHTML = '<section class="panel"><h2>Every team, compared</h2><p class="sub">From the global sheet\'s Team Comparison tab: each team\'s points as a share of its tournament\'s average maximum score, so teams from tournaments with different scoring can be compared.' + (LDt ? ' ' + tlab(CUR) + ' is included so far, against the most a team could have scored in its games.' : '') + '</p><div class="scroll"><table class="dt"><thead><tr><th class="n">Rank</th><th>Team</th><th class="n">#</th><th class="n">Place</th><th class="n">Points</th><th class="n">% of max</th><th class="n">Win rate</th></tr></thead><tbody>' +
-        tl.map(function (c, i) { var cc = colr[c.n + '|' + c.team.trim()]; return '<tr' + (c.place === 1 ? ' class="champ"' : '') + '><td class="n">' + (i + 1) + '</td><td>' + (cc ? sw(cc) + ' ' : '') + esc(c.team) + (c.live ? soFar() : '') + '</td><td class="n">' + tgo(c.n, 'tstats') + '</td><td class="n">' + num(c.place) + '</td><td class="n">' + num(c.score) + '</td><td class="n">' + pc(c.pctMax) + '</td><td class="n">' + pc(c.wr) + '</td></tr>'; }).join('') + '</tbody></table></div></section>';
+      body.innerHTML = '<section class="panel"><h2>Every team, compared</h2><p class="sub">From the global sheet\'s Team Comparison tab: each team\'s points as a share of its tournament\'s average maximum score, so teams from tournaments with different scoring can be compared.' + (LDt ? ' ' + tlab(CUR) + ' is included so far, against the most a team could have scored in its games.' : '') + (est.length ? ' ' + est.map(tlab).join(', ') + (est.length > 1 ? ' are' : ' is') + ' not in that tab yet, so ' + (est.length > 1 ? 'they are' : 'it is') + ' worked out from ' + (est.length > 1 ? 'their own sheets' : 'its own sheet') + ' against the most a team could have scored (marked *).' : '') + '</p><div class="scroll"><table class="dt"><thead><tr><th class="n">Rank</th><th>Team</th><th class="n">#</th><th class="n">Place</th><th class="n">Points</th><th class="n">% of max</th><th class="n">Win rate</th></tr></thead><tbody>' +
+        tl.map(function (c, i) { var cc = colr[c.n + '|' + c.team.trim()]; return '<tr' + (c.place === 1 ? ' class="champ"' : '') + '><td class="n">' + (i + 1) + '</td><td>' + (cc ? sw(cc) + ' ' : '') + esc(c.team) + (c.live ? soFar() : '') + (c.est ? ' <span class="sub">*</span>' : '') + '</td><td class="n">' + tgo(c.n, 'tstats') + '</td><td class="n">' + num(c.place) + '</td><td class="n">' + num(c.score) + '</td><td class="n">' + pc(c.pctMax) + '</td><td class="n">' + pc(c.wr) + '</td></tr>'; }).join('') + '</tbody></table></div></section>';
     } else if (view === 'afantasy') {
       fzView(body);
     } else if (view === 'coach') {
