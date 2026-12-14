@@ -34,16 +34,20 @@ jobs:
       - name: Download the sheet
         if: steps.cfg.outputs.active == 'true' || inputs.force
         run: curl -fsSL --retry 2 -o /tmp/s.xlsx "https://docs.google.com/spreadsheets/d/${{ steps.cfg.outputs.sheet }}/export?format=xlsx"
+      - uses: actions/setup-python@v7
+        if: steps.cfg.outputs.active == 'true' || inputs.force
+        with:
+          python-version: '3.12'
       - name: Install readers
         if: steps.cfg.outputs.active == 'true' || inputs.force
         run: |
-          pip install --quiet openpyxl
+          python -m pip install --quiet openpyxl
           npm ci --prefix tools --silent
       - name: Check and rebuild
         id: check
         if: steps.cfg.outputs.active == 'true' || inputs.force
         run: |
-          out=$(python3 -I sync/check.py /tmp/s.xlsx ${{ inputs.force && '--force' || '' }})
+          out=$(python -I sync/check.py /tmp/s.xlsx ${{ inputs.force && '--force' || '' }})
           echo "$out"
           act=$(echo "$out" | python3 -c "import sys,json;print(json.load(sys.stdin)['action'])")
           if [ "$act" = publish ] || [ "$act" = rebuild ]; then echo deploy=true >> "$GITHUB_OUTPUT"; fi
