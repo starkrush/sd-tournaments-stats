@@ -25,13 +25,25 @@ if new:
     json.dump({'g': st['lastDone'], 'pts': pts}, open(os.path.join(T, 'last.json'), 'w'))
     out.update(action='publish', g=snap['g'])
 if new or force:
+    cfg = json.load(open(os.path.join(REPO, 'sync', 'config.json')))
+    cur = int(cfg.get('tournament') or 0)
+    # the live page's tournament is "in progress" until every game on its sheet is played
+    live = bool(cfg.get('active')) and not st.get('complete')
+    if not test and cur:
+        # bring the past-tournaments archive up to date with this tournament (never from the test copy's sheet)
+        try:
+            subprocess.check_call([sys.executable, '-I', os.path.join(REPO, 'archive', 'build', 'update.py'), x, '--n', str(cur), '--sheet-id', cfg['sheet_id']]
+                                  + (['--global-id', cfg['global_sheet_id']] if cfg.get('global_sheet_id') else []) + (['--live'] if live else []),
+                                  stdout=sys.stderr, timeout=600)
+        except Exception as e:
+            print('archive update failed: %s' % e, file=sys.stderr)
     os.makedirs(p('site'), exist_ok=True); pub = p('site', 'index.html')
-    subprocess.check_call([sys.executable, '-I', os.path.join(REPO, 'archive', 'assemble.py'), os.path.join(REPO, 'archive'), p('page', 'index.html'), pub, '--keep-title'], stdout=subprocess.DEVNULL)
+    subprocess.check_call([sys.executable, '-I', os.path.join(REPO, 'archive', 'assemble.py'), os.path.join(REPO, 'archive'), p('page', 'index.html'), pub, '--keep-title',
+                           '--cur', str(cur), *(['--live'] if live else [])], stdout=subprocess.DEVNULL)
     # version stamp: an open page polls site/ver.json (cache-busted) and reloads itself when this changes,
     # so viewers are not held back by GitHub Pages' 10-minute cache
     h = open(pub, encoding='utf-8').read()
     ver = hashlib.sha1(h.encode()).hexdigest()[:12]
-    cfg = json.load(open(os.path.join(REPO, 'sync', 'config.json')))
     auto = not (test and cfg.get('test_autoreload') is False)
     import re
     m = re.search(r'"updated":(\d{12,})', h)

@@ -196,6 +196,10 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
 <script>
 {
   var ARCH = __ARCHIVE__;
+  /* the live page's own tournament (sync/config.json "tournament") and whether it is still being played. While it is played
+     its numbers come from the page's live data (window.__live14 and friends: the hook names are historical) and it is flagged
+     as in progress; once it is finished it is in the archive like every other tournament. */
+  var CURN = ARCH.cur || 14, CUR = String(CURN), LIVE = !!ARCH.live;
   var sel = document.getElementById('tsel-s'), arch = document.getElementById('arch'), body = document.getElementById('arch-body'), tabs = document.getElementById('arch-tabs');
   var h1 = document.querySelector('.top h1'), h1Text = h1 ? h1.textContent : '';
   /* 6-player, 8-player or both: which tournaments the all-time records and the tournament list cover */
@@ -209,12 +213,12 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
   function hgo(title, btn) { return '<div class="hgo"><h2>' + title + '</h2>' + btn + '</div>'; }
   function FX() { return fmt === '8' ? ARCH.x8 : fmt === 'all' ? ARCH.xall : ARCH.x; }
   function FS() { return fmt === '8' ? ARCH.s8 : fmt === 'all' ? ARCH.sall : ARCH.s; }
-  function lv() { return fmt === '8' ? null : live14(); }
-  /* #14 while it is played: the current points leader counts as its champion everywhere in the all-time records, flagged as in progress */
+  function lv() { return fmt === '8' || !LIVE ? null : live14(); }
+  /* the page's tournament while it is played: the current points leader counts as its champion everywhere in the all-time records, flagged as in progress */
   function lead14() {
     var L = lv(), d = window.__live14; if (!L || !d || !d.teams || !L.games) return null;
     var o = L.order, place = {}; o.forEach(function (ti, k) { var a = d.teams[ti], p = k + 1; for (var j = k - 1; j >= 0; j--) { var b = d.teams[o[j]]; if (b.pts === a.pts && b.wins === a.wins) p = place[o[j]]; else break; } place[ti] = p; });
-    var x14 = (ARCH.xall.tournaments || []).filter(function (t) { return t.n === 14; })[0];
+    var x14 = (ARCH.xall.tournaments || []).filter(function (t) { return t.n === CURN; })[0];
     return { i: o[0], team: d.teams[o[0]], color: x14 && x14.teams[o[0]] ? x14.teams[o[0]].color : null, colors: x14 ? x14.teams.map(function (t) { return t.color; }) : [], place: place, order: o, L: L };
   }
   /* #14's leader as a champion entry for the Champions tab, from the page's saved odds after each game */
@@ -231,13 +235,19 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
       if (k >= 1) { var r = 1; q.pts.forEach(function (v, j) { if (j !== i && v > q.pts[i]) r++; }); worst = Math.max(worst, r); }
     });
     var srt = d.teams.map(function (x) { return x.pts; }).sort(function (a, b) { return b - a; });
-    return { n: 14, np: 6, live: true, team: LD.team.name, color: LD.color || (H.col && H.col[i]) || '#888888', idx: i, games: Object.keys(ns).length, p1: p1, low: low, lowAfterStart: la || low,
+    return { n: CURN, np: 6, live: true, team: LD.team.name, color: LD.color || (H.col && H.col[i]) || '#888888', idx: i, games: Object.keys(ns).length, p1: p1, low: low, lowAfterStart: la || low,
       favFrom: fav === null ? null : { k: fav, g: h[fav].g, frac: Math.round(fav / (h.length - 1) * 1000) / 1000 }, worstRank: worst, pts: LD.team.pts, margin: srt[0] - srt[1], tiebreak: srt[0] === srt[1] };
   }
   function soFar() { return ''; }
-  function rng() { return fmt === '8' ? '8p #1 to #4' : fmt === 'all' ? '#1 to #13 and 8p #1 to #4' : '#1 to #13'; }
+  /* the finished tournaments in the all-time records: '#1 to #14', '8p #1 to #4' */
+  function rngOf(fm) { var n = 0; (fm === '8' ? ARCH.x8 : ARCH.x).tournaments.forEach(function (t) { if (t.complete) n = Math.max(n, parseInt(String(t.n).replace('e', ''), 10)); }); return n ? (fm === '8' ? '8p ' : '') + '#1 to #' + n : ''; }
+  /* ['1','2','3','5'] -> '#1 to #3, #5' */
+  function idsText(ids) { var o = [], i = 0; while (i < ids.length) { var j = i; while (j + 1 < ids.length && +ids[j + 1] === +ids[j] + 1) j++; o.push(j > i ? '#' + ids[i] + ' to #' + ids[j] : '#' + ids[i]); i = j + 1; } return o.join(', '); }
+  function rng() { return fmt === '8' ? rngOf('8') : fmt === 'all' ? rngOf('6') + ' and ' + rngOf('8') : rngOf('6'); }
+  /* while the page's tournament is played: ' plus #15 so far' (empty once it is finished) */
+  function plusLive(pre) { return LIVE && fmt !== '8' ? (pre || ' plus ') + tlab(CUR) + ' so far' : ''; }
   function fmtName() { return fmt === '8' ? 'eight-player' : fmt === 'all' ? 'six- and eight-player' : 'six-player'; }
-  var lastT = '14', cur = '14', view = 'standings', mode = 'p1', ro = null, hideT = {}, hideC = {}, cx = 'share', cl = 'grid';
+  var lastT = CUR, cur = CUR, view = 'standings', mode = 'p1', ro = null, hideT = {}, hideC = {}, cx = 'share', cl = 'grid';
   function esc(s) { return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function num(x) { return x === null || x === undefined ? '' : String(Math.round(x * 100) / 100); }
   function pc(x) { return x === null || x === undefined ? '' : (x < 0.001 && x > 0 ? '<0.1' : String(Math.round(x * 1000) / 10)) + '%'; }
@@ -251,7 +261,7 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
   function live14() {
     var d = window.__live14; if (!d || !d.games) return null;
     var k = (d.updated || 0) + ':' + d.games.length; if (k === L14k) return L14;
-    var M = ARCH.x.names14 || {}, MI = {}; Object.keys(M).forEach(function (a) { MI[a.toLowerCase()] = M[a]; });
+    var M = ARCH.x.namesCur || {}, MI = {}; Object.keys(M).forEach(function (a) { MI[a.toLowerCase()] = M[a]; });
     var o = { games: 0, spyWins: 0, byType: {}, players: {}, unmatched: {}, teams: d.teams, updated: d.updated };
     var byN = {};
     d.games.forEach(function (g) {
@@ -284,10 +294,10 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
     o.order = d.teams.map(function (_, i) { return i; }).sort(function (a, b) { return (d.teams[b].pts - d.teams[a].pts) || (d.teams[b].wins - d.teams[a].wins); });
     L14 = o; L14k = k; return o;
   }
-  function liveNote(o) { return '<span class="sub">#14: ' + o.games + ' games' + (o.updated ? ', data from ' + (window.__fmtWhen ? window.__fmtWhen(o.updated) : new Date(o.updated).toLocaleString(undefined, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })) : '') + '</span>'; }
+  function liveNote(o) { return '<span class="sub">' + tlab(CUR) + ': ' + o.games + ' games' + (o.updated ? ', data from ' + (window.__fmtWhen ? window.__fmtWhen(o.updated) : new Date(o.updated).toLocaleString(undefined, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })) : '') + '</span>'; }
   /* ---- reference lines for the #14 odds chart: the lowest win chance any champion came back from, and the average champion's chance at the same point ---- */
   (function () {
-    var C = ARCH.x.champions, low = C.reduce(function (a, c) { return c.low.p < a.low.p ? c : a; }, C[0]);
+    var C = ARCH.x.champions.filter(function (c) { return c.n !== CURN; }), low = C.reduce(function (a, c) { return c.low.p < a.low.p ? c : a; }, C[0]);
     function champAt(f) { var s = 0; C.forEach(function (c) { var x = f * (c.p1.length - 1), i = Math.floor(x), r = x - i; s += i + 1 < c.p1.length ? c.p1[i] * (1 - r) + c.p1[i + 1] * r : c.p1[c.p1.length - 1]; }); return s / C.length; }
     function total() { var d = window.__live14, ns = {}; (d && d.games || []).forEach(function (g) { ns[g.n] = 1; }); return Object.keys(ns).length || 1; }
     window.__refLines = function (svg, hs, X, Y, m, iw, mk, labels, ymax) {
@@ -302,17 +312,18 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
         if (labels) { var v1 = champAt(Math.min(1, hs[n - 1].g / G)); mk('text', { x: X(n - 1) - 4, y: Y(v1) - 6, 'text-anchor': 'end', 'font-size': 11, fill: 'var(--muted)' }, svg).textContent = 'Average champion: ' + pc(v1); }
       }
     };
-    window.__refNote = function () { return 'Dashed grey lines: the average win chance past champions (#1 to #13) had at the same share of their tournament (#14 has ' + total() + ' games), and the lowest chance any champion came back from (' + pc(low.low.p) + ', ' + low.team + ' in #' + low.n + ').'; };
+    window.__refNote = function () { return 'Dashed grey lines: the average win chance past champions (#' + C[0].n + ' to #' + C[C.length - 1].n + ') had at the same share of their tournament (' + tlab(CUR) + ' has ' + total() + ' games), and the lowest chance any champion came back from (' + pc(low.low.p) + ', ' + low.team + ' in #' + low.n + ').'; };
     try { window.dispatchEvent(new Event('resize')); } catch (e) {}
   })();
   window.addEventListener('live14', function () { if (cur === 'all' && view !== 'champs') show(); });
 
   function fillSel() {
-    var opts = '<option value="14">#14</option>';
-    if (fmt !== '8') for (var n = 13; n >= 1; n--) opts += '<option value="' + n + '">#' + n + (n === 10 ? ' (All Stars)' : '') + '</option>';
-    if (fmt !== '6') for (var k = 4; k >= 1; k--) opts += '<option value="e' + k + '">8-player #' + k + '</option>';
+    /* the page's own tournament first, then every archived one, newest first */
+    var opts = '<option value="' + CUR + '">#' + CUR + '</option>', ks = Object.keys(ARCH.t);
+    if (fmt !== '8') ks.filter(function (k) { return !is8(k) && k !== CUR; }).sort(function (a, b) { return b - a; }).forEach(function (n) { opts += '<option value="' + n + '">#' + n + (n === '10' ? ' (All Stars)' : '') + '</option>'; });
+    if (fmt !== '6') ks.filter(is8).sort(function (a, b) { return b.slice(1) - a.slice(1); }).forEach(function (k) { opts += '<option value="' + k + '">8-player #' + k.slice(1) + '</option>'; });
     sel.innerHTML = opts;
-    if (cur !== 'all' && !sel.querySelector('option[value="' + cur + '"]')) cur = '14';
+    if (cur !== 'all' && !sel.querySelector('option[value="' + cur + '"]')) cur = CUR;
     if (cur !== 'all') { sel.value = cur; lastT = cur; } else if (sel.querySelector('option[value="' + lastT + '"]')) sel.value = lastT;
     document.querySelectorAll('#fmt-s button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-f') === fmt)); });
   }
@@ -330,7 +341,7 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
   })();
   document.querySelectorAll('#fmt-s button').forEach(function (b) { b.addEventListener('click', function () {
     var was = cur; fmt = b.getAttribute('data-f'); try { localStorage.setItem('avalon-fmt', fmt); } catch (e) {}
-    fillSel(); if (cur !== '14' || was !== '14') show();
+    fillSel(); if (cur !== CUR || was !== CUR) show();
     if (document.getElementById('c14') && typeof cmp14 === 'function') cmp14();
   }); });
 
@@ -349,9 +360,9 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
   }
   document.querySelectorAll('#mode-s button').forEach(function (b) { b.addEventListener('click', function () {
     var m = b.getAttribute('data-m'); back = null; hideT = {};
-    if (m === 't') { if (cur !== 'all') return; cur = lastT || '14'; fillSel(); view = 'standings'; }
+    if (m === 't') { if (cur !== 'all') return; cur = lastT || CUR; fillSel(); view = 'standings'; }
     else { cur = 'all'; fillSel(); view = lastV[m] || GRP[m][0][0]; }
-    show(); if (cur === '14') q14();
+    show(); if (cur === CUR) q14();
   }); });
   setTimeout(modeUI, 0);
   function setTabs(list) {
@@ -589,7 +600,7 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
     var X = FX(), T = [], P = {};
     X.tournaments.forEach(function (tt) {
       var n = String(tt.n), t = ARCH.t[n];
-      if (!t || n === '14' || !(t.fantasy || []).length) return;
+      if (!t || (n === CUR && LIVE) || !(t.fantasy || []).length) return;
       var rows = fzRows(t.fantasy.map(function (f) { return { rank: f[0], drafter: f[1], team: f[2], games: f[3], pts: f[4] }; }));
       var opt = t.fantasy.filter(function (f) { return f[2] === 'Optimal Fantasy'; })[0];
       T.push({ n: n, rows: rows, N: rows.length, opt: opt ? opt[4] : null });
@@ -613,8 +624,8 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
     return { T: T, L: L };
   }
   function fzLive(me) {
-    var d = window.__live14; if (!d || !d.fantasy || fmt === '8') return null;
-    var rows = fzRows(d.fantasy), M = ARCH.x.names14 || {}, ml = me.toLowerCase();
+    var d = window.__live14; if (!LIVE || !d || !d.fantasy || fmt === '8') return null;
+    var rows = fzRows(d.fantasy), M = ARCH.x.namesCur || {}, ml = me.toLowerCase();
     return rows.filter(function (r) { return fzSplit(r.drafter).some(function (dr) { var g = M[dr] || FZG[dr.toLowerCase()] || dr; return String(g).toLowerCase() === ml || dr.toLowerCase() === ml; }); })[0] || null;
   }
   function pctCell(v) { if (v === null || v === undefined) return '<td></td>'; return '<td class="n fzc" style="--p:' + Math.round(v * 100) + '%">' + pc(v) + '</td>'; }
@@ -622,7 +633,7 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
     var D = fzData(), T = D.T, L = D.L.filter(function (q) { return q.n >= fzMin; });
     if (!T.length) { body.innerHTML = '<section class="panel"><h2>Fantasy</h2><p class="sub">No fantasy leagues in ' + fmtName() + ' tournaments.</p></section>'; return; }
     var R = rankBoard({ v: function (q) { return q.avg; }, tb: function (q) { return q.n; } }, L);
-    var h = '<section class="panel"><h2>Combined fantasy</h2><p class="sub">Every finished fantasy league in ' + fmtName() + ' tournaments (' + T.map(function (t) { return tlab(t.n); }).join(', ') + (fmt !== '8' ? '; #14 joins when it ends' : '') + '). Each finish is scored by how many drafters it beat: (entries − place) ÷ (entries − 1), so 1st is 100% and last is 0%. The combined score is the average over a drafter\'s leagues, so leagues of different sizes count the same. Places are the fantasy sheets\' own. Drafters are matched through the tournament sheets\' name tabs, the global sheet\'s Names Correspondance and the nicknames in the Combined fantasy sheet (e.g. ratters and tomriddle. as FeelsRiddle); that sheet leaves ratters\' 8p #2 entry out, and so does this.</p>' +
+    var h = '<section class="panel"><h2>Combined fantasy</h2><p class="sub">Every finished fantasy league in ' + fmtName() + ' tournaments (' + T.map(function (t) { return tlab(t.n); }).join(', ') + (LIVE && fmt !== '8' ? '; ' + tlab(CUR) + ' joins when it ends' : '') + '). Each finish is scored by how many drafters it beat: (entries − place) ÷ (entries − 1), so 1st is 100% and last is 0%. The combined score is the average over a drafter\'s leagues, so leagues of different sizes count the same. Places are the fantasy sheets\' own. Drafters are matched through the tournament sheets\' name tabs, the global sheet\'s Names Correspondance and the nicknames in the Combined fantasy sheet (e.g. ratters and tomriddle. as FeelsRiddle); that sheet leaves ratters\' 8p #2 entry out, and so does this.</p>' +
       '<div class="seg2" role="group" aria-label="Minimum leagues">' + [1, 3, 5].map(function (k) { return '<button type="button" data-fm="' + k + '" aria-pressed="' + (fzMin === k) + '">' + k + '+ leagues</button>'; }).join('') + '</div>' + tieSeg() +
       '<div class="scroll"><table class="dt fzt"><thead><tr><th class="n">#</th><th>Drafter</th><th class="n">Combined</th><th class="n">Leagues</th><th class="n">Wins</th><th class="n">Top 3</th><th class="n">Best</th>' + T.map(function (t) { return '<th class="n">' + tlab(t.n) + '<br><span class="sub">' + t.N + '</span></th>'; }).join('') + '</tr></thead><tbody>' +
       R.list.map(function (q, i) {
@@ -649,9 +660,9 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
     }
     var rows = (q ? q.e.slice() : []).sort(function (a, b) { return (is8(b.n) - is8(a.n)) || (parseInt(b.n.replace('e', ''), 10) - parseInt(a.n.replace('e', ''), 10)); });
     h += '<div class="scroll"><table class="dt"><thead><tr><th>Tournament</th><th>Team</th><th>Place</th><th class="n">Score</th><th class="n">Games</th><th class="n">Points</th></tr></thead><tbody>' +
-      (lv14 ? '<tr><td>' + tgo('14', '', '#14') + '</td><td>' + esc(lv14.team) + '</td><td><span class="sub">now ' + ord(lv14.place) + ' of ' + lv14.N + '</span></td><td class="n sub">' + pc(lv14.pct) + '</td><td class="n">' + num(lv14.games) + '</td><td class="n">' + num(lv14.pts) + '</td></tr>' : '') +
+      (lv14 ? '<tr><td>' + tgo(CUR, '', tlab(CUR)) + '</td><td>' + esc(lv14.team) + '</td><td><span class="sub">now ' + ord(lv14.place) + ' of ' + lv14.N + '</span></td><td class="n sub">' + pc(lv14.pct) + '</td><td class="n">' + num(lv14.games) + '</td><td class="n">' + num(lv14.pts) + '</td></tr>' : '') +
       rows.map(function (r) { return '<tr><td>' + tgo(r.n, 'fantasy') + '</td><td>' + esc(r.team) + '</td><td><span class="pbad' + (r.place === 1 ? ' g1' : r.place === 2 ? ' g2' : r.place === 3 ? ' g3' : '') + '">' + ord(r.place) + '</span> <span class="sub">of ' + r.N + '</span></td>' + pctCell(r.pct) + '<td class="n">' + num(r.games) + '</td><td class="n">' + num(r.pts) + '</td></tr>'; }).join('') +
-      '</tbody></table></div><p class="sub">Score is (entries − place) ÷ (entries − 1): 100% for 1st, 0% for last. #14 is not included.</p></section>';
+      '</tbody></table></div><p class="sub">Score is (entries − place) ÷ (entries − 1): 100% for 1st, 0% for last.' + (LIVE && fmt !== '8' ? ' ' + tlab(CUR) + ' counts once it ends; its row shows the current place.' : '') + '</p></section>';
     return h;
   }
   /* ---- Miscellaneous: rare streaks and lopsided splits (pure functions) ---- */
@@ -749,7 +760,7 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
     return '<section class="panel"><h2>' + who + '</h2><p class="mo-head">' + hl + '</p><div class="scroll"><table class="dt"><thead><tr><th>Situation</th><th class="n">Games</th><th class="n">Lost next</th><th class="n" title="If every player were equal: the side\'s overall loss rate">Expected, all equal</th><th class="n" title="From this one\'s own loss rate on that side, leaving out the game itself and the run before it">Expected, own record</th><th class="n">Difference (points)</th><th>Verdict</th></tr></thead><tbody>' + rows + '</tbody></table></div></section>';
   }
   function momView() {
-    return '<section class="panel"><h2>Momentum: does a loss make the next loss likelier?</h2><p class="sub">Every game in ' + rng() + ', plus #14' + (fmt === '8' ? ' (not in the 8-player view)' : '') + ', in order. A run only counts within one tournament; each bullet part counts as a game. <b>Lost next</b> is how often the following game was lost. It is compared with what we would expect anyway: <b>all equal</b> uses only the side (spies win ' + pc(ARCH.xall.aggregate.pEvilBy['6']) + ' of 6-player games), and <b>own record</b> also allows for the player or team being better or worse than average, from their own loss rate on that side (leaving out the games being compared, and pulled slightly towards the side\'s rate). A positive difference means losses cluster more than chance; the verdict says how likely a gap that size is by chance alone.</p>' +
+    return '<section class="panel"><h2>Momentum: does a loss make the next loss likelier?</h2><p class="sub">Every game in ' + rng() + plusLive(', plus ') + ', in order. A run only counts within one tournament; each bullet part counts as a game. <b>Lost next</b> is how often the following game was lost. It is compared with what we would expect anyway: <b>all equal</b> uses only the side (spies win ' + pc(ARCH.xall.aggregate.pEvilBy['6']) + ' of 6-player games), and <b>own record</b> also allows for the player or team being better or worse than average, from their own loss rate on that side (leaving out the games being compared, and pulled slightly towards the side\'s rate). A positive difference means losses cluster more than chance; the verdict says how likely a gap that size is by chance alone.</p>' +
       '<div class="seg2" role="group" aria-label="Side in the next game"><button type="button" data-mo="all" aria-pressed="' + (moSide === 'all') + '">Either side next</button><button type="button" data-mo="spy" aria-pressed="' + (moSide === 'spy') + '">Spy next</button><button type="button" data-mo="res" aria-pressed="' + (moSide === 'res') + '">Resistance next</button></div></section>' +
       momTable(false) + momTable(true);
   }
@@ -760,7 +771,7 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
     Object.keys(ARCH.t).forEach(function (id) {
       if (fmt !== 'all' && (fmt === '8') !== is8(id)) return;
       var t = ARCH.t[id], pe = PE[t.np === 8 ? '8' : '6'], HB = {}, games;
-      if (id === '14') {
+      if (id === CUR && LIVE) {
         var d = window.__live14, H = window.__hist14 ? window.__hist14() : null; if (!d || !d.games || !H || !H.h) return;
         H.h.forEach(function (q) { if (q && q.p1) HB[q.g] = q.p1; });
         games = d.games.filter(function (g) { return g.winner; }).map(function (g) { return [String(g.n), g.winner === 'Spies' ? 'S' : 'R', g.slots.map(function (x) { return SPY.test(x.role || '') ? 's' : x.role ? 'r' : '-'; }).join('')]; });
@@ -800,21 +811,21 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
     var top = R.filter(function (x) { return x.rank === 1; }), bot = R.filter(function (x) { return x.rank >= x.nt - 1; });
     var rate = function (S) { var w = 0, e = 0; S.forEach(function (x) { w += x.w ? 1 : 0; e += x.e; }); return [(w / S.length), (e / S.length)]; };
     var a = rate(top), b = rate(bot);
-    return '<section class="panel"><h2>Odds vs results: is a team\'s tournament win chance a sign it will win its next game?</h2><p class="mo-head">The odds favourite won ' + pc(a[0]) + ' of its next games (' + pc(a[1]) + ' expected from the sides it played); the two least-fancied teams won ' + pc(b[0]) + ' (' + pc(b[1]) + ' expected).</p><p class="sub">For every game in ' + rng() + (fmt === '8' ? '' : ' and #14') + ', each team\'s chance of winning the tournament just before the game, against whether that team then won the game. The odds model treats every game as a coin weighted only by side (spies win ' + pc(ARCH.xall.aggregate.pEvilBy['6']) + ' with six players, ' + pc(ARCH.xall.aggregate.pEvilBy['8']) + ' with eight), so <b>Expected from side</b> is what the model itself assumes. If teams with high odds beat that, they are winning because they are stronger, not only because they banked points early, and the model understates their lead. A team-game is one team\'s part in one game (a bullet part counts on its own).</p></section>' +
+    return '<section class="panel"><h2>Odds vs results: is a team\'s tournament win chance a sign it will win its next game?</h2><p class="mo-head">The odds favourite won ' + pc(a[0]) + ' of its next games (' + pc(a[1]) + ' expected from the sides it played); the two least-fancied teams won ' + pc(b[0]) + ' (' + pc(b[1]) + ' expected).</p><p class="sub">For every game in ' + rng() + plusLive(' and ') + ', each team\'s chance of winning the tournament just before the game, against whether that team then won the game. The odds model treats every game as a coin weighted only by side (spies win ' + pc(ARCH.xall.aggregate.pEvilBy['6']) + ' with six players, ' + pc(ARCH.xall.aggregate.pEvilBy['8']) + ' with eight), so <b>Expected from side</b> is what the model itself assumes. If teams with high odds beat that, they are winning because they are stronger, not only because they banked points early, and the model understates their lead. A team-game is one team\'s part in one game (a bullet part counts on its own).</p></section>' +
       '<section class="panel"><h2>By the team\'s win chance before the game</h2>' + goTable(R, bins, 'Tournament win chance') + '</section>' +
       '<section class="panel"><h2>By the team\'s place in the odds</h2>' + goTable(R, rk, 'Place in the odds') + '</section>' +
       '<section class="panel"><h2>Favourites only, by stage</h2>' + goTable(top, late, 'Stage') + '<p class="sub">Early in a tournament the favourite is often only slightly ahead, so later stages say more about whether a strong position carries on.</p></section>';
   }
   function msData() {
-    var d14 = fmt !== '8' ? window.__live14 : null, key = fmt + '|' + (d14 && d14.games ? (d14.updated || 0) + ':' + d14.games.length : '-');
+    var d14 = fmt !== '8' && LIVE ? window.__live14 : null, key = fmt + '|' + (d14 && d14.games ? (d14.updated || 0) + ':' + d14.games.length : '-');
     if (MSC.key === key) return MSC.v;
     var PE = ARCH.xall.aggregate.pEvilBy, P = {}, TM = [];
     function dk(id) { var l = ARCH.s.links[id], m = l && /(\d+)\/(\d+)\/(\d{4})/.exec(l.dates || ''); return m ? +m[3] * 10000 + +m[1] * 100 + +m[2] : 0; }
     var ids = Object.keys(ARCH.t).filter(function (k) { return fmt === 'all' || (fmt === '8') === is8(k); }).sort(function (a, b) { return dk(a) - dk(b); });
-    var M14 = ARCH.x.names14 || {}, M14i = {}; Object.keys(M14).forEach(function (a) { M14i[a.toLowerCase()] = M14[a]; });
+    var M14 = ARCH.x.namesCur || {}, M14i = {}; Object.keys(M14).forEach(function (a) { M14i[a.toLowerCase()] = M14[a]; });
     ids.forEach(function (id) {
       var t = ARCH.t[id], games = t.games, nm = t.nm || {}, teams = t.teams;
-      if (id === '14' && d14 && d14.games) {
+      if (id === CUR && d14 && d14.games) {
         nm = M14i; teams = d14.teams.map(function (x) { return { name: x.name, color: null }; });
         var SPY = /^(morgana|assassin|mordred|oberon|minion|spy)/i;
         games = d14.games.filter(function (g) { return g.winner; }).map(function (g) {
@@ -889,7 +900,7 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
       '</tbody></table></div><p class="sub">' +
       (isRole ? 'Chance is how likely a fair random deal gives at least that many spy (or resistance) roles in that many games (2 of 6 seats are spies in 6-player games, 3 of 8 in 8-player). ' : 'Chance is how likely that many wins (or losses) would be if every ' + who + ' were equally good: each game is won at the side\'s overall rate (spies ' + pc(pe6) + ' in 6-player, ' + pc(pe8) + ' in 8-player). ') +
       (mode === 'win' ? 'A stretch starts and ends on the streak. ' : 'Unbroken runs of 2 or more. ') +
-      (team ? 'Games are in the tournament\'s order, each bullet part counted' + (fmt === '8' ? '' : '; #14 is included as it is played') + '. ' : 'Games run in date order across tournaments' + (fmt === '8' ? '' : ', #14 included as it is played') + '; each bullet part counts as a game. ') +
+      (team ? 'Games are in the tournament\'s order, each bullet part counted' + (LIVE && fmt !== '8' ? '; ' + tlab(CUR) + ' is included as it is played' : '') + '. ' : 'Games run in date order across tournaments' + (LIVE && fmt !== '8' ? ', ' + tlab(CUR) + ' included as it is played' : '') + '; each bullet part counts as a game. ') +
       'With this many ' + who + 's and stretches, some rare-looking streaks happen by luck alone: in simulated fair histories, the top of this list is typically about ' + msOdds(1 / typ) + '.' +
       (R[0] ? (1 / R[0].pr > typ * 3 ? ' The top one here is rarer than that, so it stands out.' : ' The top one here is ' + (1 / R[0].pr > typ ? 'about that' : 'less rare than that') + ', so it fits luck.') : '') + '</p></section>';
     var Lp = msLopsided(lop, team).filter(function (b) { return dir === 'any' || (dir === 'up') === b.up; }).slice(0, 25), tl = MC[lop + (dir === 'any' ? '' : '_' + dir)];
@@ -901,21 +912,21 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
       '<p class="ms-cap">Showing the ' + who + 's whose <b>' + (lop === 'side' ? 'spy vs resistance split' : lop === 'win' ? 'win vs loss record' : 'count for one role') + '</b> is furthest from expected' + (dir === 'any' ? '' : ', only those with <b>' + (lop === 'role' ? (dir === 'up' ? 'a role more often than expected' : 'a role less often than expected') : DL.filter(function (d) { return d[0] === dir; })[0][1].toLowerCase()) + '</b>') + '.</p>' +
       '<div class="scroll"><table class="dt"><thead><tr><th class="n">#</th><th>' + Who + '</th><th>Leaning</th><th class="n">Games</th><th class="n">' + (lop === 'side' ? 'As spy' : lop === 'win' ? 'Won' : 'In that role') + '</th><th class="n">Expected</th><th class="n">Chance</th></tr></thead><tbody>' +
       Lp.map(function (b, i) { return '<tr><td class="n">' + (i + 1) + '</td><td>' + msWho(b, team) + '</td><td>' + lean(b) + '</td><td class="n">' + b.n + '</td><td class="n">' + b.k + ' <span class="sub">(' + pc(b.k / b.n) + ')</span></td><td class="n">' + num(Math.round(b.ex * 10) / 10) + '</td><td class="n"><b>' + msOdds(b.pr) + '</b></td></tr>'; }).join('') +
-      '</tbody></table></div><p class="sub">' + (team ? 'Every team\'s whole tournament' + (fmt === '8' ? '' : ' (#14 included)') : 'Players with 20 or more games, across every tournament in view') + '. Chance is how likely a record at least this far from expected is, in the direction it went' +
+      '</tbody></table></div><p class="sub">' + (team ? 'Every team\'s whole tournament' + (LIVE && fmt !== '8' ? ' (' + tlab(CUR) + ' so far included)' : '') : 'Players with 20 or more games, across every tournament in view') + '. Chance is how likely a record at least this far from expected is, in the direction it went' +
       (lop === 'role' ? ', for the ' + who + '\'s most lopsided role (Merlin, Percival, Assassin and Morgana are 1 seat in 6 in 6-player and 1 in 8 in 8-player; Vanilla Resistance 2 in 6 and 3 in 8; Vanilla spy 1 in 8, 8-player only)' : lop === 'win' ? ', if every ' + who + ' were equally good (each game won at the side\'s overall rate), so a lopsided record here is more about skill than luck' : '') +
       '. In simulated fair histories the top of this list is typically about ' + msOdds(1 / tl) + '.' +
       (Lp[0] ? (1 / Lp[0].pr > tl * 3 ? ' The top one here is rarer than that' + (lop === 'win' ? ', which points to skill.' : '.') : ' The top one here fits luck.') : '') + '</p></section>';
     return h;
   }
   function miscView() { return msSec(true) + msSec(false); }
-  /* ---- Draft analysis: points and games by draft position (6p #1-#13: the global sheet's Draft Orders for picks, its Teams tab for captains; #14 left out until it ends) ---- */
-  var DFCAP = {"1":["hermione","meir","Ba3henov","Bassem","tofy","Tyrrox"],"2":["sidewalkill","enokii","Luc","imbapingu","Ba3henov","stern"],"3":["Maximovic96","Armthur","AveHunter","Meir","Bassem","Bremen"],"4":["AveHunter","Delta","Crouton","Bremen","ManuAvalon","imbapingu"],"5":["enokii","pat","Bassem","wanglebangle","secretwoa","Maximovic96"],"6":["euphoria","bumfuzzle28","Meir","Stern","AveHunter","pingy"],"7":["fashdusaRETURNS","AveHunter","ratters","Maximovic96","ingenue","Armthur"],"8":["bumfuzzle28","enokii","imbapingu","secretwoa","eevee","meir"],"9":["Crouton","eevee","jsm","Lemarcus","Maximovic96","SadNixon"],"10":["euphoria","enokii","imbapingu","Maximovic96","AveHunter","olong"],"11":["Ref-Rain","saltypotato","Autoprick","themeeman","RadiantCowbells","420LlamaPerci"],"12":["bluekittycat","eevee","FeelsRiddle","RonnieBravo","morgenstern","Maximovic96"],"13":["SadNixon","olong","Sensei","xanderhawk","BasicNerd","darkpsyduck"]};
+  /* ---- Draft analysis: points and games by draft position (every finished 6p tournament with a draft: the global sheet's Draft Orders for picks, its Teams tab for captains; a tournament being played is left out until it ends) ---- */
+  var DFCAP = {"1":["hermione","meir","Ba3henov","Bassem","tofy","Tyrrox"],"2":["sidewalkill","enokii","Luc","imbapingu","Ba3henov","stern"],"3":["Maximovic96","Armthur","AveHunter","Meir","Bassem","Bremen"],"4":["AveHunter","Delta","Crouton","Bremen","ManuAvalon","imbapingu"],"5":["enokii","pat","Bassem","wanglebangle","secretwoa","Maximovic96"],"6":["euphoria","bumfuzzle28","Meir","Stern","AveHunter","pingy"],"7":["fashdusaRETURNS","AveHunter","ratters","Maximovic96","ingenue","Armthur"],"8":["bumfuzzle28","enokii","imbapingu","secretwoa","eevee","meir"],"9":["Crouton","eevee","jsm","Lemarcus","Maximovic96","SadNixon"],"10":["euphoria","enokii","imbapingu","Maximovic96","AveHunter","olong"],"11":["Ref-Rain","saltypotato","Autoprick","themeeman","RadiantCowbells","420LlamaPerci"],"12":["bluekittycat","eevee","FeelsRiddle","RonnieBravo","morgenstern","Maximovic96"],"13":["SadNixon","olong","Sensei","xanderhawk","BasicNerd","darkpsyduck"],"14":["devers","killer","Queen00","Iconic","Destroyerofworlds","Mick78910"]};
   /* #14 scoring, used to put every tournament on one scale: points for a win by game type; bullet by part wins (0 to 3). Type T (#9 only) counts as Regular. */
   var DFV = { R: 3, T: 3, S: 5, 'S+': 6, V: 4, 'V+': 5, A: 4, 'A+': 5, D: 3, 'D+': 4, N: 2, C: 4 }, DFB = { B: [0, 1, 3, 5], 'B+': [0, 2, 4, 7] };
   var dfY = 'ppg', dfX = 'share', dfStd = true, dfCap = true, dfOff = {};
   try { var df0 = JSON.parse(localStorage.getItem('avalon-dfa2') || 'null'); if (df0) { dfY = df0.y || dfY; dfX = df0.x || dfX; dfStd = df0.std !== undefined ? !!df0.std : dfStd; dfCap = df0.cap !== undefined ? !!df0.cap : dfCap; dfOff = df0.off || {}; } } catch (e) {}
   function dfSave() { try { localStorage.setItem('avalon-dfa2', JSON.stringify({ y: dfY, x: dfX, std: dfStd, cap: dfCap, off: dfOff })); } catch (e) {} }
-  function dfIds() { return Object.keys(ARCH.s.draft || {}).filter(function (id) { return id !== '14' && ARCH.t[id] && (ARCH.s.draft[id] || []).length; }).sort(function (a, b) { return a - b; }); }
+  function dfIds() { return Object.keys(ARCH.s.draft || {}).filter(function (id) { return !(id === CUR && LIVE) && ARCH.t[id] && (ARCH.s.draft[id] || []).length; }).sort(function (a, b) { return a - b; }); }
   function dfTab(tb, w) { if (w <= 0) return tb[0]; if (w >= 3) return tb[3]; var i = Math.floor(w); return tb[i] + (tb[i + 1] - tb[i]) * (w - i); }
   /* Each player's games, points and expected points in one tournament, worked out from the game rows. Expected = what an average player gets from the same games: each game's points times the chance their side wins. */
   function dfGames(id) {
@@ -964,7 +975,9 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
         if (r.y !== null && isFinite(r.y)) rows.push(r);
       }
       d.forEach(function (x, k) { add(cleanName(x[0]), k + 1, false); });
-      if (dfCap) (DFCAP[id] || []).forEach(function (c) { add(c, 0, true); });
+      /* captains: hardcoded from the global sheet's Teams tab; for the page's own tournament, its drafter sheet's round 0 */
+      var cps = DFCAP[id] || (id === CUR && window.__draft14 && window.__draft14.round ? Object.keys(window.__draft14.round).filter(function (k) { return window.__draft14.round[k] === 0; }) : []);
+      if (dfCap) cps.forEach(function (c) { add(c, 0, true); });
     });
     var CX = dfX === 'share' ? -0.08 : -3;
     rows.forEach(function (r) { r.x = r.cap ? CX : dfX === 'share' ? r.share : r.pick; });
@@ -987,7 +1000,7 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
   function dfView() {
     var ids = dfIds();
     var seg = function (lab, attr, cur, list, info) { return '<div class="ms-f"><span class="sub">' + lab + '</span><div class="seg2" role="group" aria-label="' + esc(lab) + '">' + list.map(function (o) { return '<button type="button" ' + attr + '="' + o[0] + '" aria-pressed="' + (cur === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div>' + (info ? '<details class="dfa-i"><summary aria-label="About ' + esc(lab.toLowerCase()) + '">i</summary><div>' + info + '</div></details>' : '') + '</div>'; };
-    var h = '<section class="panel"><h2>Draft: points and games by draft position</h2><p class="sub">Every drafted player in every 6-player tournament with a draft in the global sheet\'s Draft Orders tab (#1 to #13), against where they were picked; captains (from its Teams tab) sit in their own column. Only the 6-player tournaments have draft data; #14 joins when it ends.</p>';
+    var h = '<section class="panel"><h2>Draft: points and games by draft position</h2><p class="sub">Every drafted player in every 6-player tournament with a draft in the global sheet\'s Draft Orders tab (' + idsText(dfIds()) + '), against where they were picked; captains (from its Teams tab) sit in their own column. Only the 6-player tournaments have draft data' + (LIVE ? '; ' + tlab(CUR) + ' joins when it ends' : '') + '.</p>';
     if (fmt === '8') return h + '<p class="empty">The 8-player tournaments have no draft data, so there is nothing to show here. Choose 6-player or Both.</p></section>';
     var All = dfData(), R = All.filter(function (r) { return !r.cap; }), C = All.filter(function (r) { return r.cap; }), n = R.length;
     dfR = All;
@@ -1082,9 +1095,9 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
       var A = X.aggregate, TN = TYPES, LV = lv();
       var h0 = '<section class="panel"><h2>Across all tournaments</h2><div class="scroll"><table class="dt"><tbody>' +
         '<tr><th>Games played, ' + rng() + ' (each bullet part counted)</th><td class="n">' + A.games + '</td></tr>' +
-        '<tr><th>Spy win rate, ' + rng() + (fmt === '6' ? ' (used for every 6-player tournament\'s odds, #14 included)' : fmt === '8' ? ' (used for every 8-player tournament\'s odds)' : '') + '</th><td class="n">' + pc(A.spyRate) + '</td></tr>' +
+        '<tr><th>Spy win rate, ' + rng() + (fmt === '6' ? ' (used for every 6-player tournament\'s odds, ' + tlab(CUR) + '\'s included)' : fmt === '8' ? ' (used for every 8-player tournament\'s odds)' : '') + '</th><td class="n">' + pc(A.spyRate) + '</td></tr>' +
         (fmt === 'all' ? '<tr><th>Spy win rate used for the odds: 6-player (2 spies) and 8-player (3 spies)</th><td class="n">' + pc(A.pEvilBy['6']) + ' and ' + pc(A.pEvilBy['8']) + '</td></tr>' : '') +
-        (LV ? '<tr><th>Games played including #14 ' + liveNote(LV) + '</th><td class="n">' + (A.games + LV.games) + '</td></tr><tr><th>Spy win rate including #14</th><td class="n">' + pc((A.spyWins + LV.spyWins) / (A.games + LV.games)) + '</td></tr>' : '') +
+        (LV ? '<tr><th>Games played including ' + tlab(CUR) + ' so far ' + liveNote(LV) + '</th><td class="n">' + (A.games + LV.games) + '</td></tr><tr><th>Spy win rate including ' + tlab(CUR) + ' so far</th><td class="n">' + pc((A.spyWins + LV.spyWins) / (A.games + LV.games)) + '</td></tr>' : '') +
         '<tr><th>Average winning margin</th><td class="n">' + num(A.avgMargin) + ' points</td></tr>' +
         '<tr><th>Champions\' average lowest win chance</th><td class="n">' + pc(A.avgLowest) + '</td></tr>' +
         '</tbody></table></div></section>';
@@ -1102,7 +1115,7 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
       var TB = {}, tk = function (ty) { ty = String(ty).trim().toUpperCase(); return ty === 'VC' ? 'V' : ty === 'VC+' ? 'V+' : ty; };
       var tadd = function (ty, n, x) { var b = TB[tk(ty)] = TB[tk(ty)] || {}, o = b[n] = b[n] || [0, 0]; o[0] += x[0]; o[1] += x[1]; };
       Object.keys(A.typeByT).forEach(function (ty) { Object.keys(A.typeByT[ty]).forEach(function (n) { tadd(ty, n, A.typeByT[ty][n]); }); });
-      if (LV) { ts.push('14'); Object.keys(LV.byType).forEach(function (ty) { tadd(ty, '14', LV.byType[ty]); }); }
+      if (LV) { ts.push(CUR); Object.keys(LV.byType).forEach(function (ty) { tadd(ty, CUR, LV.byType[ty]); }); }
       var tys = Object.keys(TB).map(function (ty) { var g = 0, sp = 0; ts.forEach(function (n) { var x = TB[ty][n]; if (x) { g += x[0]; sp += x[1]; } }); return { type: ty, games: g, spy: sp }; }).sort(function (a, b) { return b.games - a.games; });
       function heat(g, sp) {
         if (!g) return '<td class="h"><span class="sub">–</span></td>';
@@ -1201,7 +1214,7 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
     } else if (view === 'tourns') {
       body.innerHTML = '<section class="panel"><h2>Tournaments</h2><div class="scroll"><table class="dt"><thead><tr><th>#</th><th>Champion</th><th class="n">Games</th><th class="n">Spy wins</th><th>Scoring</th></tr></thead><tbody>' +
         X.tournaments.map(function (t) {
-          var LV = t.n === 14 ? lv() : null, LD0 = LV ? lead14() : null;
+          var LV = t.n === CURN ? lv() : null, LD0 = LV ? lead14() : null;
           if (LV) { var ld = LV.teams[LV.order[0]]; t = Object.assign({}, t, { games: LV.games, spyRate: LV.games ? LV.spyWins / LV.games : null, lead: ld }); }
           var w = t.winner !== null && t.winner !== undefined ? t.teams[t.winner] : null, sc = t.scoring || {};
           var r = sc.R ? 'Regular ' + (t.symmetric ? num(sc.R.res) : num(sc.R.res) + ' res / ' + num(sc.R.spy) + ' spy') + (sc.S ? ', Special ' + (t.symmetric ? num(sc.S.res) : num(sc.S.res) + ' / ' + num(sc.S.spy)) : '') : '';
@@ -1211,16 +1224,16 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
       var all = allPlayers(S), LP = lv();
       if (view === 'aplayers') {
         var ps = all.filter(function (p) { return p.gp >= 10; }).sort(function (a, b) { return b.titles.length - a.titles.length || b.gp - a.gp; });
-        body.innerHTML = '<section class="panel"><h2>Players across tournaments</h2><p class="sub">Players with 10 or more games, by titles then games. Counted the way the global sheet counts: a bullet game counts once with its parts as fractions, and each duo partner gets the whole game. Names are matched through the Names Correspondance tab. A title means playing for the winning team.</p>' + (LP ? '<p>' + liveNote(LP) + ' <span class="sub">#14 games are included as they are played.</span></p>' : '') + '<div class="scroll"><table class="dt"><thead><tr><th>Player</th><th class="n">Tournaments</th><th class="n">Titles</th><th class="n">Avg place</th><th class="n">Games</th><th class="n">Win rate</th><th class="n">Res win rate</th><th class="n">Spy win rate</th><th class="n">Score</th></tr></thead><tbody>' +
+        body.innerHTML = '<section class="panel"><h2>Players across tournaments</h2><p class="sub">Players with 10 or more games, by titles then games. Counted the way the global sheet counts: a bullet game counts once with its parts as fractions, and each duo partner gets the whole game. Names are matched through the Names Correspondance tab. A title means playing for the winning team.</p>' + (LP ? '<p>' + liveNote(LP) + ' <span class="sub">' + tlab(CUR) + ' games are included as they are played.</span></p>' : '') + '<div class="scroll"><table class="dt"><thead><tr><th>Player</th><th class="n">Tournaments</th><th class="n">Titles</th><th class="n">Avg place</th><th class="n">Games</th><th class="n">Win rate</th><th class="n">Res win rate</th><th class="n">Spy win rate</th><th class="n">Score</th></tr></thead><tbody>' +
           ps.map(function (p) { return '<tr><td><button type="button" class="pl" data-pl="' + esc(p.name) + '">' + esc(p.name) + '</button></td><td class="n">' + p.tournaments.length + '</td><td class="n">' + (p.titles.length ? p.titles.length + ' <span class="sub">(' + p.titles.map(tlab).join(', ') + ')</span>' : '') + '</td><td class="n">' + (p.avgPlace ? num(p.avgPlace) : '') + '</td><td class="n">' + num(p.gp) + '</td><td class="n">' + pc(p.gp ? p.w / p.gp : null) + '</td><td class="n">' + pc(p.res ? p.resW / p.res : null) + '</td><td class="n">' + pc(p.spy ? p.spyW / p.spy : null) + '</td><td class="n">' + num(p.pts) + '</td></tr>'; }).join('') + '</tbody></table></div>' +
-          (function () { var um = X.unmatched.map(function (u) { return esc(u.name) + ' (' + tlab(u.n) + ')'; }); if (LP) Object.keys(LP.unmatched).forEach(function (u) { um.push(esc(u) + ' (#14)'); }); return um.length ? '<p class="sub">Not in the correspondence tab, so kept as written: ' + um.join(', ') + '.</p>' : ''; })() + '</section>';
+          (function () { var um = X.unmatched.map(function (u) { return esc(u.name) + ' (' + tlab(u.n) + ')'; }); if (LP) Object.keys(LP.unmatched).forEach(function (u) { um.push(esc(u) + ' (' + tlab(CUR) + ')'); }); return um.length ? '<p class="sub">Not in the correspondence tab, so kept as written: ' + um.join(', ') + '.</p>' : ''; })() + '</section>';
         return;
       }
       var lbBoard = function (b) {
         var R = rankBoard(b, all), top = R.list.slice(0, 10);
         return '<div class="lb"><h3>' + b.t + (b.min ? ' (' + b.min + ')' : '') + '</h3><table class="dt"><tbody>' + top.map(function (p, i) { return '<tr><td class="n">' + rankCell(R, i) + '</td><td>' + plg(p.name) + '</td><td class="n"><b>' + b.f(b.v(p)) + '</b></td><td class="n sub">' + (b.x ? b.x(p) : '') + '</td></tr>'; }).join('') + '</tbody></table>' + (tieMode === 'break' && b.tbl ? '<p class="sub" style="margin:4px 0 0">Ties broken by ' + b.tbl + '.</p>' : '') + '</div>';
       };
-      body.innerHTML = '<section class="panel"><h2>Leaderboards</h2><p class="sub">' + fmtName().charAt(0).toUpperCase() + fmtName().slice(1) + ' tournaments ' + rng() + (LP ? ' plus #14' : '') + ', with the global sheet\'s minimum games for each board. ' + (tieMode === 'share' ? 'Players level on a board share a rank, shown with =.' : 'Ties are broken by the rule under each board; players still level after that share a rank, shown with =.') + '</p>' + tieSeg() + '<div class="lbs">' +
+      body.innerHTML = '<section class="panel"><h2>Leaderboards</h2><p class="sub">' + fmtName().charAt(0).toUpperCase() + fmtName().slice(1) + ' tournaments ' + rng() + (LP ? plusLive() : '') + ', with the global sheet\'s minimum games for each board. ' + (tieMode === 'share' ? 'Players level on a board share a rank, shown with =.' : 'Ties are broken by the rule under each board; players still level after that share a rank, shown with =.') + '</p>' + tieSeg() + '<div class="lbs">' +
         boards().map(lbBoard).join('') +
         '</div></section>';
       tieWire();
@@ -1230,7 +1243,7 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
       var lk = S.links, hf = S.hof;
       body.innerHTML = '<section class="panel"><h2>Hall of Fame</h2><p class="sub">Champions from the sheets; MVP and Dark Horse, organisers and dates from the global sheet.</p><div class="scroll"><table class="dt"><thead><tr><th>#</th><th>Dates</th><th>Champion</th><th>MVP</th><th>Dark Horse</th><th>Organised by</th></tr></thead><tbody>' +
         X.tournaments.slice().sort(function (a, b) { return (is8(a.n) - is8(b.n)) || (parseInt(String(b.n).replace('e', ''), 10) - parseInt(String(a.n).replace('e', ''), 10)); }).map(function (t) {
-          var w = t.winner !== null && t.winner !== undefined ? t.teams[t.winner] : null, h = hf[t.n] || {}, l = lk[t.n] || {}, LDh = t.n === 14 && !w ? lead14() : null;
+          var w = t.winner !== null && t.winner !== undefined ? t.teams[t.winner] : null, h = hf[t.n] || {}, l = lk[t.n] || {}, LDh = t.n === CURN && !w ? lead14() : null;
           return '<tr><td>' + tgo(t.n) + '</td><td class="sub">' + esc(l.dates || '') + '</td><td>' + (w ? sw(w.color) + ' ' + esc(w.name) : LDh ? (LDh.color ? sw(LDh.color) + ' ' : '') + esc(LDh.team.name) + soFar() : '<span class="sub">in progress</span>') + '</td><td>' + plList(h.mvp || '') + '</td><td>' + plList(h.darkHorse || '') + '</td><td>' + esc(l.org || '') + '</td></tr>';
         }).join('') + '</tbody></table></div></section>';
     } else if (view === 'h2h') {
@@ -1253,11 +1266,11 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
         var d14 = window.__live14, tv = {}, ns = {}, mx = 0; (d14.types || []).forEach(function (x) { tv[x.code] = x.pts; });
         d14.games.forEach(function (g) { if (g.winner && !ns[g.n]) { ns[g.n] = 1; mx += g.type === 'B' ? 5 : g.type === 'B+' ? 7 : (tv[g.type] || 3); } });
         var ng = Object.keys(ns).length;
-        if (mx) d14.teams.forEach(function (x, i) { tl.push({ team: x.name, score: x.pts, wins: x.wins, place: LDt.place[i], n: 14, avgMax: mx, games: ng, pctMax: x.pts / mx, wr: ng ? x.wins / ng : null, live: true }); });
+        if (mx) d14.teams.forEach(function (x, i) { tl.push({ team: x.name, score: x.pts, wins: x.wins, place: LDt.place[i], n: CURN, avgMax: mx, games: ng, pctMax: x.pts / mx, wr: ng ? x.wins / ng : null, live: true }); });
       }
       tl.sort(function (a, b) { return b.pctMax - a.pctMax; }); var colr = {};
       X.tournaments.forEach(function (t) { t.teams.forEach(function (x) { colr[t.n + '|' + x.name.trim()] = x.color; }); });
-      body.innerHTML = '<section class="panel"><h2>Every team, compared</h2><p class="sub">From the global sheet\'s Team Comparison tab: each team\'s points as a share of its tournament\'s average maximum score, so teams from tournaments with different scoring can be compared.' + (LDt ? ' #14 is included, against the most a team could have scored in its games.' : '') + '</p><div class="scroll"><table class="dt"><thead><tr><th class="n">Rank</th><th>Team</th><th class="n">#</th><th class="n">Place</th><th class="n">Points</th><th class="n">% of max</th><th class="n">Win rate</th></tr></thead><tbody>' +
+      body.innerHTML = '<section class="panel"><h2>Every team, compared</h2><p class="sub">From the global sheet\'s Team Comparison tab: each team\'s points as a share of its tournament\'s average maximum score, so teams from tournaments with different scoring can be compared.' + (LDt ? ' ' + tlab(CUR) + ' is included so far, against the most a team could have scored in its games.' : '') + '</p><div class="scroll"><table class="dt"><thead><tr><th class="n">Rank</th><th>Team</th><th class="n">#</th><th class="n">Place</th><th class="n">Points</th><th class="n">% of max</th><th class="n">Win rate</th></tr></thead><tbody>' +
         tl.map(function (c, i) { var cc = colr[c.n + '|' + c.team.trim()]; return '<tr' + (c.place === 1 ? ' class="champ"' : '') + '><td class="n">' + (i + 1) + '</td><td>' + (cc ? sw(cc) + ' ' : '') + esc(c.team) + (c.live ? soFar() : '') + '</td><td class="n">' + tgo(c.n, 'tstats') + '</td><td class="n">' + num(c.place) + '</td><td class="n">' + num(c.score) + '</td><td class="n">' + pc(c.pctMax) + '</td><td class="n">' + pc(c.wr) + '</td></tr>'; }).join('') + '</tbody></table></div></section>';
     } else if (view === 'afantasy') {
       fzView(body);
@@ -1313,7 +1326,7 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
   function rankCell(R, i) { return (R.cnt[R.pos[i]] > 1 ? '=' : '') + R.pos[i]; }
   function tieSeg() { return '<div class="seg2 ties" role="group" aria-label="Ties"><button type="button" data-tie="share" aria-pressed="' + (tieMode === 'share') + '">Ties share a rank</button><button type="button" data-tie="break" aria-pressed="' + (tieMode === 'break') + '">Break ties</button></div>'; }
   function tieWire() { body.querySelectorAll('button[data-tie]').forEach(function (b) { b.addEventListener('click', function () { tieMode = b.getAttribute('data-tie'); try { localStorage.setItem('avalon-ties', tieMode); } catch (e) {} var y = window.scrollY; show(); window.scrollTo(0, y); }); }); }
-  /* all players: the global sheet's way of counting for #1 to #13, plus #14 from the page's data */
+  /* all players: the global sheet's way of counting for every finished tournament, plus the one being played from the page's data */
   function allPlayers(S) {
     var LP = lv(), byN = {}, out = S.players.map(function (p) { var pl = Object.keys(p.byT).length; var q = { name: p.name, gp: p.gp, w: p.w, res: p.res, resW: p.resW, spy: p.spy, spyW: p.spyW, pts: p.pts, roles: JSON.parse(JSON.stringify(p.roles)), tournaments: Object.keys(p.byT).map(function (k) { return is8(k) ? k : +k; }), titles: p.titles.slice(), avgPlace: p.avgPlace, placed: pl }; byN[p.name.toLowerCase()] = q; return q; });
     if (LP) Object.keys(LP.players).forEach(function (k) {
@@ -1321,17 +1334,17 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
       if (!q) { q = byN[y.name.toLowerCase()] = { name: y.name, gp: 0, w: 0, res: 0, resW: 0, spy: 0, spyW: 0, pts: 0, roles: {}, tournaments: [], titles: [], avgPlace: null, placed: 0 }; out.push(q); }
       ['gp', 'w', 'res', 'resW', 'spy', 'spyW', 'pts'].forEach(function (f) { q[f] += y[f]; });
       Object.keys(y.roles).forEach(function (r) { var a = q.roles[r] = q.roles[r] || [0, 0]; a[0] += y.roles[r][0]; a[1] += y.roles[r][1]; });
-      if (q.tournaments.indexOf(14) < 0) q.tournaments.push(14);
+      if (q.tournaments.indexOf(CURN) < 0) q.tournaments.push(CURN);
     });
     var LD = lead14();
     if (LD) {
-      var M = ARCH.x.names14 || {}, MI = {}; Object.keys(M).forEach(function (a) { MI[a.toLowerCase()] = M[a]; });
+      var M = ARCH.x.namesCur || {}, MI = {}; Object.keys(M).forEach(function (a) { MI[a.toLowerCase()] = M[a]; });
       window.__live14.teams.forEach(function (tm, ti) { (tm.roster || []).forEach(function (r) {
         if (!(r.gp > 0)) return;
         var c = cleanName(r.player), gn = M[c] || MI[c.toLowerCase()] || c, q = byN[gn.toLowerCase()];
         if (!q || q.live14) return; var pl = LD.place[ti]; q.live14 = pl;
         q.avgPlace = q.placed && q.avgPlace ? (q.avgPlace * q.placed + pl) / (q.placed + 1) : pl; q.placed = (q.placed || 0) + 1;
-        if (pl === 1) q.titles.push(14);
+        if (pl === 1) q.titles.push(CURN);
       }); });
     }
     return out;
@@ -1359,18 +1372,18 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
     var backB = back ? '<button type="button" class="pf-back">← Back to ' + esc(back.lab) + '</button>' : '';
     var sp = S.players.filter(function (p) { return p.name === me; })[0] || null;
     /* the tournaments in this view, oldest first, #14 last */
-    var ids = X.tournaments.map(function (t) { return String(t.n); }).filter(function (n) { return n !== '14' || LP; });
+    var ids = X.tournaments.map(function (t) { return String(t.n); }).filter(function (n) { return n !== CUR || !LIVE || LP; });
     ids.sort(function (a, b) { return (is8(a) - is8(b)) || (parseInt(a.replace('e', ''), 10) - parseInt(b.replace('e', ''), 10)); });
-    var M14 = ARCH.x.names14 || {}, M14i = {}; Object.keys(M14).forEach(function (a) { M14i[a.toLowerCase()] = M14[a]; });
+    var M14 = ARCH.x.namesCur || {}, M14i = {}; Object.keys(M14).forEach(function (a) { M14i[a.toLowerCase()] = M14[a]; });
     var rows = [], seenT = {};
     /* other names this player went by: sheet spellings, #14 aliases and fantasy nicknames (shown under the picker) */
     var AKA = {}; Object.keys(M14).forEach(function (a) { if (String(M14[a]).toLowerCase() === ml && a.toLowerCase() !== ml && !/no-show/i.test(a)) AKA[a.toLowerCase()] = a; });
     try { var fq = fzData().L.filter(function (x) { return x.name.toLowerCase() === ml; })[0]; if (fq) fq.also.forEach(function (a) { if (a.toLowerCase() !== ml) AKA[a.toLowerCase()] = AKA[a.toLowerCase()] || a; }); } catch (e) {}
     ids.forEach(function (id) {
       var t, games;
-      if (id === '14') {
+      if (id === CUR && LIVE) {
         var d = window.__live14; if (!d || !d.games) return;
-        t = { n: 14, np: 6, teams: d.teams.map(function (x) { return { name: x.name, color: null }; }), nm: {} };
+        t = { n: CURN, np: 6, teams: d.teams.map(function (x) { return { name: x.name, color: null }; }), nm: {} };
         Object.keys(M14i).forEach(function (k) { t.nm[k] = M14i[k]; });
         games = d.games.filter(function (g) { return g.winner; }).map(function (g) {
           var SPY = /^(morgana|assassin|mordred|oberon|minion|spy)/i, sd = g.slots.map(function (x) { return SPY.test(x.role || '') ? 's' : x.role ? 'r' : '-'; });
@@ -1396,15 +1409,15 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
       seenT[id] = 1;
       var cnt = {}; mine.forEach(function (m) { if (!m.coach) cnt[m.i] = (cnt[m.i] || 0) + 1; });
       var ti = +Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; })[0];
-      var bt = sp && sp.byT[id] ? sp.byT[id] : null, champ = t.winner !== undefined && t.winner !== null && t.winner === ti, LD14 = id === '14' ? lead14() : null;
+      var bt = sp && sp.byT[id] ? sp.byT[id] : null, champ = t.winner !== undefined && t.winner !== null && t.winner === ti, LD14 = id === CUR ? lead14() : null;
       var livePl = LD14 && !isNaN(ti) ? LD14.place[ti] : null; if (livePl) champ = livePl === 1;
       var draft = null, NTm = t.teams.length; (ARCH.s.draft[id] || []).forEach(function (d, k) { if (gname(t, d[0]).toLowerCase() === ml) draft = { round: Math.ceil((k + 1) / NTm), pct: d[2], cap: d[3] }; });
-      if (id === '14' && window.__draft14) { var D14 = window.__draft14.round || {}; Object.keys(D14).forEach(function (k) { if (gname(t, k).toLowerCase() === ml) draft = { round: D14[k], cap: D14[k] === 0 }; }); }
+      if (id === CUR && LIVE && window.__draft14) { var D14 = window.__draft14.round || {}; Object.keys(D14).forEach(function (k) { if (gname(t, k).toLowerCase() === ml) draft = { round: D14[k], cap: D14[k] === 0 }; }); }
       var pl = mine.filter(function (m) { return !m.coach; });
       rows.push({ id: id, t: t, team: isNaN(ti) ? null : t.teams[ti], place: livePl || (bt ? bt[1] : null), pts: bt ? bt[2] : pl.reduce(function (s2, m) { return s2 + (m.pts || 0); }, 0),
-        gp: pl.reduce(function (s2, m) { return s2 + m.f; }, 0), w: pl.reduce(function (s2, m) { return s2 + (m.won ? m.f : 0); }, 0), coached: mine.length - pl.length, champ: champ, draft: draft, mine: mine, live: id === '14' });
+        gp: pl.reduce(function (s2, m) { return s2 + m.f; }, 0), w: pl.reduce(function (s2, m) { return s2 + (m.won ? m.f : 0); }, 0), coached: mine.length - pl.length, champ: champ, draft: draft, mine: mine, live: id === CUR && LIVE });
     });
-    /* matchups from the shared pairs table (#1 to #13 and 8p; #14 not included) */
+    /* matchups from the shared pairs table (finished tournaments; one being played is not included) */
     var pi = -1; S.players.forEach(function (p, i) { if (p.name === me) pi = i; });
     var mt = [], op = [];
     S.pairs.mates.forEach(function (x) { if (x[0] === pi) mt.push([x[1], x[2], x[3]]); else if (x[1] === pi) mt.push([x[0], x[2], x[3]]); });
@@ -1429,7 +1442,7 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
     function dkey(id) { var l = ARCH.s.links[id], m = l && /(\d+)\/(\d+)\/(\d{4})/.exec(l.dates || ''); return m ? +m[3] * 10000 + +m[1] * 100 + +m[2] : 0; }
     var h = '<section class="panel">' + backB + '<h2>Player profile</h2><div class="tsel"><label for="pf-s">Player</label><input id="pf-s" list="pf-l" value="' + esc(me) + '" autocomplete="off" style="font:inherit;font-size:16px;min-height:44px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);min-width:220px"><datalist id="pf-l">' + names.map(function (n) { return '<option value="' + esc(n) + '">'; }).join('') + '</datalist></div>' +
       (function () { var L = Object.keys(AKA).map(function (k) { return AKA[k]; }).sort(function (a, b) { return a.toLowerCase() < b.toLowerCase() ? -1 : 1; }); return L.length ? '<p class="sub pf-aka">Also ' + L.map(esc).join(', ') + '</p>' : ''; })() +
-      (LP && rows.some(function (r) { return r.live; }) ? '<p>' + liveNote(LP) + ' <span class="sub">#14 games are included.</span></p>' : '') +
+      (LP && rows.some(function (r) { return r.live; }) ? '<p>' + liveNote(LP) + ' <span class="sub">' + tlab(CUR) + ' games so far are included.</span></p>' : '') +
       (function () {
         var bx = [], n6 = rows.filter(function (r) { return !is8(r.id); }).length;
         function rb(k, what) { var x = RK[k]; if (!x) return ''; var b = BD.filter(function (q) { return q.k === k; })[0];
@@ -1464,7 +1477,7 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
     };
     var ranked = BD.filter(function (b) { return RK[b.k].at >= 0; });
     h += '<section class="panel">' + hgo('On the leaderboards', vgo('lead', 'See all leaderboards')) + '<p class="sub">Where ' + esc(me) + ' stands on each board of the Leaderboards tab: the top 3, then the player with the one above and below. ' + (BD.length - ranked.length ? (BD.length - ranked.length) + (BD.length - ranked.length === 1 ? ' board is' : ' boards are') + ' left out because ' + esc(me) + ' hasn\'t reached their minimum yet.' : '') + '</p>' + tieSeg() + '<div class="lbs">' + ranked.map(rk).join('') + '</div></section>';
-    h += '<section class="panel">' + hgo('Tournaments', vgo('tourns', 'See all tournaments')) + '<p class="sub">Open a tournament to see every game: role, side, result, points, and who was with and against. A bullet game\'s parts are listed one by one.' + (fmt !== '8' ? ' Draft rounds are from the global sheet\'s pick order (#1 to #13) and the #14 drafter sheet.' : '') + '</p>' +
+    h += '<section class="panel">' + hgo('Tournaments', vgo('tourns', 'See all tournaments')) + '<p class="sub">Open a tournament to see every game: role, side, result, points, and who was with and against. A bullet game\'s parts are listed one by one.' + (fmt !== '8' ? ' Draft rounds are from the global sheet\'s pick order' + (LIVE ? ' and the ' + tlab(CUR) + ' drafter sheet' : '') + '.' : '') + '</p>' +
       rows.slice().sort(function (a, b) { return dkey(b.id) - dkey(a.id); }).map(function (r) {
         var tm = r.team || {};
         var pl = r.champ ? 1 : r.place, pcl = pl === 1 ? ' g1' : pl === 2 ? ' g2' : pl === 3 ? ' g3' : '';
@@ -1472,7 +1485,7 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
           '<span class="plc">' + (pl ? '<span class="pbad' + pcl + '">' + ord(pl) + '</span><span class="sub">of ' + r.t.teams.length + '' + '</span>' : (r.live ? '<span class="sub">in progress</span>' : '')) + '</span>' +
           '<span class="pst"><span>' + num(r.gp) + ' games</span><span>' + pc(r.gp ? r.w / r.gp : null) + ' won</span><span>' + num(r.pts) + ' pts</span>' + (r.coached ? '<span>coached ' + r.coached + '</span>' : '') + '</span>' +
           '<span class="pdr">' + (r.draft ? '<span class="chip">' + (r.draft.round === 0 ? 'captain' : 'draft round ' + r.draft.round + (r.draft.cap ? ' (VC)' : '')) + '</span>' : '') + '</span><span class="more">games ▾</span></summary>' +
-          '<p class="pf-go">' + (r.live ? tgo('14', '', 'Open #14 →') : tgo(r.id, 'standings', 'Open ' + esc(tlab(r.id)) + ' standings →') + tgo(r.id, 'games', 'Results') + tgo(r.id, 'players', 'Player statistics')) + '</p>' +
+          '<p class="pf-go">' + (r.live ? tgo(CUR, '', 'Open ' + tlab(CUR) + ' →') : tgo(r.id, 'standings', 'Open ' + esc(tlab(r.id)) + ' standings →') + tgo(r.id, 'games', 'Results') + tgo(r.id, 'players', 'Player statistics')) + '</p>' +
           '<div class="scroll"><table class="dt pf-m"><thead><tr><th>Game</th><th>Type</th><th>Role</th><th>Result</th><th class="n">Pts</th><th>With</th><th>Against</th></tr></thead><tbody>' +
           r.mine.map(function (m) { var g = m.g; return '<tr><td>' + esc(g[0]) + '</td><td>' + esc(TYPES[g[1]] || g[1]) + '</td><td>' + (m.coach ? '<span class="sub">coached</span> ' + plList(m.coachedP) + ' <span class="sub">as</span> ' : '') + esc(m.role) + (m.coachName ? '<br><span class="sub">coach ' + esc(m.coachName) + '</span>' : '') + '</td><td class="' + (m.won ? (m.side === 's' ? 'spy' : 'res') : 'sub') + '">' + (m.won ? 'Won' : 'Lost') + ' as ' + (m.side === 's' ? 'spy' : 'Resistance') + '</td><td class="n">' + num(m.pts) + '</td><td>' + m.withP.map(plList).join(', ') + '</td><td>' + m.vsP.map(plList).join(', ') + '</td></tr>'; }).join('') +
           '</tbody></table></div></details>';
@@ -1481,7 +1494,7 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
     h += '<section class="panel">' + hgo('Win rate by role', vgo('aplayers', 'All players')) + '<div class="scroll"><table class="dt"><thead><tr><th>Role</th><th class="n">Games</th><th class="n">Won</th><th class="n">Win rate</th></tr></thead><tbody>' +
       RL.map(function (k) { var x = R[k] || [0, 0]; return '<tr><td>' + (k === 'VT' ? 'Vanilla Resistance' : k === 'VS' ? 'Vanilla spy (8-player)' : k) + '</td><td class="n">' + num(x[0]) + '</td><td class="n">' + num(x[1]) + '</td><td class="n">' + pc(x[0] ? x[1] / x[0] : null) + '</td></tr>'; }).join('') + '</tbody></table></div>' +
       (sp && sp.types ? '<h3>Games by type</h3><p>' + Object.keys(sp.types).sort(function (a, b) { return sp.types[b] - sp.types[a]; }).map(function (k) { return esc(k) + ' ' + sp.types[k]; }).join(' · ') + '</p>' : '') + '</section>';
-    h += '<section class="panel">' + hgo('Matchups', vgo('h2h', 'Head to head for ' + me, me)) + '<p class="sub">From ' + rng() + ' (not #14). Win rates need at least 4 games together; a bullet part counts as a fraction of a game. Click a name to open their profile.</p><div class="lbs">' +
+    h += '<section class="panel">' + hgo('Matchups', vgo('h2h', 'Head to head for ' + me, me)) + '<p class="sub">From ' + rng() + (LIVE && fmt !== '8' ? ' (not ' + tlab(CUR) + ' yet)' : '') + '. Win rates need at least 4 games together; a bullet part counts as a fraction of a game. Click a name to open their profile.</p><div class="lbs">' +
       mtab('Most games on the same side', mostW, 'won') + mtab('Best teammates', bestW, 'won') + mtab('Toughest opponents', tough, 'won') + mtab('Easiest opponents', easy, 'won') + '</div></section>';
     body.innerHTML = h;
     var inp = body.querySelector('#pf-s');
@@ -1496,7 +1509,7 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
   function encName(n) { if (/^[A-Za-z0-9-]+$/.test(n)) return { x: '', v: n }; var b = unescape(encodeURIComponent(n)), h = ''; for (var i = 0; i < b.length; i++) h += ('0' + b.charCodeAt(i).toString(16)).slice(-2); return { x: 'x', v: h }; }
   function decName(x, v) { if (!x) return v; try { var b = ''; for (var i = 0; i + 1 < v.length; i += 2) b += String.fromCharCode(parseInt(v.substr(i, 2), 16)); return decodeURIComponent(escape(b)); } catch (e) { return ''; } }
   function stateHash() {
-    if (cur === '14') { var a = document.querySelector('nav.tabs:not(#arch-tabs) a[aria-current]'); return a ? a.id.replace(/^tab-/, '') : ''; }
+    if (cur === CUR) { var a = document.querySelector('nav.tabs:not(#arch-tabs) a[aria-current]'); return a ? a.id.replace(/^tab-/, '') : ''; }
     var h = cur === 'all' ? 'all' + (fmt === '6' ? '6' : fmt === '8' ? '8' : '') : (is8(cur) ? cur : 't' + cur);
     h += '-' + view;
     var who = view === 'profile' ? profP : view === 'h2h' ? h2hP : null;
@@ -1524,7 +1537,7 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
   window.addEventListener('hashchange', function () { var h = location.hash.replace('#', ''); if (h && h !== lastHash && applyHash(h)) window.scrollTo(0, arch.getBoundingClientRect().top + window.scrollY - 10); });
   function show() { show0(); syncHash(); }
   function show0() {
-    var past = cur !== '14';
+    var past = cur !== CUR;
     document.body.classList.toggle('arch-on', past);
     arch.hidden = !past;
     if (ro && !past) { ro.disconnect(); ro = null; }
@@ -1559,16 +1572,16 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
     cur = 'all'; fillSel(); cur = 'all'; sel.value = 'all'; view = 'profile'; show(); toTop();
   }
   function goTo(gt, gv, gp, from) {
-    if (gt !== 'all' && gt !== '14') { if (is8(gt) && fmt === '6') fmt = 'all'; else if (!is8(gt) && fmt === '8') fmt = 'all'; try { localStorage.setItem('avalon-fmt', fmt); } catch (e) {} }
+    if (gt !== 'all' && gt !== CUR) { if (is8(gt) && fmt === '6') fmt = 'all'; else if (!is8(gt) && fmt === '8') fmt = 'all'; try { localStorage.setItem('avalon-fmt', fmt); } catch (e) {} }
     if (gp && gv === 'h2h') h2hP = gp; if (gp && gv === 'profile') profP = gp;
-    back = gt === '14' ? null : from; hideT = {};
+    back = gt === CUR ? null : from; hideT = {};
     cur = gt; fillSel(); if (sel.querySelector('option[value="' + gt + '"]')) { cur = gt; sel.value = gt; }
-    if (gv) view = gv; show(); if (cur === '14') q14(); toTop();
+    if (gv) view = gv; show(); if (cur === CUR) q14(); toTop();
   }
   /* #14 tabs: wrap every #14 player name in a profile link, whenever those tabs re-render */
   var RX14 = null, RX14k = '', MAP14 = {};
   function rx14() {
-    var d = window.__live14, M = ARCH.x.names14 || {}, K = known(), raw = {};
+    var d = window.__live14, M = ARCH.x.namesCur || {}, K = known(), raw = {};
     Object.keys(M).forEach(function (a) { raw[a] = M[a]; });
     var L = live14(); if (L) Object.keys(L.players).forEach(function (k) { var y = L.players[k]; raw[y.name] = y.name; });
     if (d && d.fantasy && d.fantasy.forEach) d.fantasy.forEach(function (f) { var dn0 = f && f.drafter; if (dn0 && typeof dn0 === 'string') fzSplit(dn0).forEach(function (dn) { if (FZG[dn.toLowerCase()] && !raw[dn]) raw[dn] = FZG[dn.toLowerCase()]; }); });
@@ -1614,16 +1627,16 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
   }
   var l14q = 0;
   function q14() { if (l14q) return; l14q = requestAnimationFrame(function () { l14q = 0; try { link14(); } catch (e) {} }); }
-  new MutationObserver(function (ms) { if (cur === '14' && ms.some(function (m) { return !(m.target.closest && m.target.closest('#arch')); })) q14(); }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  new MutationObserver(function (ms) { if (cur === CUR && ms.some(function (m) { return !(m.target.closest && m.target.closest('#arch')); })) q14(); }).observe(document.body, { childList: true, subtree: true, characterData: true });
   q14();
   document.addEventListener('click', function (e) {
     var b = e.target.closest('button.pl'); if (!b || e.target.closest('#arch')) return;
     e.preventDefault(); e.stopPropagation();
-    openProf(b.getAttribute('data-pl'), { cur: '14', view: view, y: window.scrollY, lab: '#14, ' + (((document.querySelector('nav.tabs:not(#arch-tabs) [aria-current], nav.tabs:not(#arch-tabs) [aria-selected="true"]') || {}).textContent) || 'live').trim() });
+    openProf(b.getAttribute('data-pl'), { cur: CUR, view: view, y: window.scrollY, lab: tlab(CUR) + ', ' + (((document.querySelector('nav.tabs:not(#arch-tabs) [aria-current], nav.tabs:not(#arch-tabs) [aria-selected="true"]') || {}).textContent) || 'live').trim() });
   }, true);
   body.addEventListener('click', function (e) {
     var bk = e.target.closest('button.pf-back');
-    if (bk && back) { var b0 = back; back = null; cur = b0.cur; fillSel(); if (sel.querySelector('option[value="' + b0.cur + '"]')) { cur = b0.cur; sel.value = cur; } view = b0.view; show(); if (cur === '14') q14(); setTimeout(function () { window.scrollTo(0, b0.y); }, 0); return; }
+    if (bk && back) { var b0 = back; back = null; cur = b0.cur; fillSel(); if (sel.querySelector('option[value="' + b0.cur + '"]')) { cur = b0.cur; sel.value = cur; } view = b0.view; show(); if (cur === CUR) q14(); setTimeout(function () { window.scrollTo(0, b0.y); }, 0); return; }
     var g = e.target.closest('button.go');
     if (g) { e.preventDefault(); goTo(g.getAttribute('data-gt'), g.getAttribute('data-gv'), g.getAttribute('data-gp'), { cur: cur, view: view, y: window.scrollY, lab: (cur === 'all' ? 'All-time' : tlab(cur)) + ', ' + ((tabs.querySelector('a[aria-current]') || {}).textContent || '') + (cur === 'all' && view === 'profile' ? ' (' + profP + ')' : '') }); return; }
     var b = e.target.closest('button.pl'); if (!b) return;
@@ -1640,12 +1653,12 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
     var H = window.__hist14 ? window.__hist14() : null, d14 = window.__live14, ns = {};
     (d14 && d14.games || []).forEach(function (g) { ns[g.n] = 1; });
     var G14 = Object.keys(ns).length || 1, hs = H ? H.h.filter(function (q) { return q && q.p1; }) : [];
-    var C = ARCH.x.champions, C8 = (ARCH.x8 && ARCH.x8.champions) || [], P = G14 + 1, k, xs = [], mx = 0;
+    var C = ARCH.x.champions.filter(function (c) { return c.n !== CURN; }), C8 = (ARCH.x8 && ARCH.x8.champions) || [], P = G14 + 1, k, xs = [], mx = 0;
     var lastG = hs.length ? hs[hs.length - 1].g : 0;
-    sec.innerHTML = '<h2 id="c14-h">#14 against past champions</h2><p class="sub">Each #14 team\'s chance of 1st, in colour, over ' + (fmt === '8' ? 'the four 8-player champions\' chances through their own tournaments in tan' : fmt === '6' ? 'the 13 six-player champions\' chances through their own tournaments in grey' : 'the 13 six-player champions\' chances through their own tournaments in grey and the four 8-player champions\' in tan') + '. The dashed line is the average of ' + (fmt === 'all' ? 'all those champions' : 'those champions') + '; the Show setting above picks 6-player, 8-player or both.' + (fmt !== '6' ? ' Eight-player teams start at 12.5%.' : '') + '</p>' +
+    sec.innerHTML = '<h2 id="c14-h">' + tlab(CUR) + ' against past champions</h2><p class="sub">Each ' + tlab(CUR) + ' team\'s chance of 1st, in colour, over ' + (fmt === '8' ? 'the ' + C8.length + ' 8-player champions\' chances through their own tournaments in tan' : fmt === '6' ? 'the ' + C.length + ' six-player champions\' chances through their own tournaments in grey' : 'the ' + C.length + ' six-player champions\' chances through their own tournaments in grey and the ' + C8.length + ' 8-player champions\' in tan') + '. The dashed line is the average of ' + (fmt === 'all' ? 'all those champions' : 'those champions') + '; the Show setting above picks 6-player, 8-player or both.' + (fmt !== '6' ? ' Eight-player teams start at 12.5%.' : '') + '</p>' +
       '<div class="seg2" role="group" aria-label="Across"><button type="button" data-x="share" aria-pressed="' + (c14x === 'share') + '">Share of tournament</button><button type="button" data-x="game" aria-pressed="' + (c14x === 'game') + '">Game number</button></div>' +
-      '<div class="fig tall"><div class="tip" hidden></div><svg role="img" aria-label="Each #14 team\'s win chance so far, over every past champion\'s in grey"></svg></div><ul class="lg"></ul>' +
-      '<p class="sub">Hover over a line to name it; click a name to hide or show it. The dotted line is the 16.7% every team starts at.' + (c14x === 'share' ? ' Across is the share of each tournament\'s games played; #14 has ' + G14 + '.' : '') + '</p>';
+      '<div class="fig tall"><div class="tip" hidden></div><svg role="img" aria-label="Each ' + tlab(CUR) + ' team\'s win chance so far, over every past champion\'s in grey"></svg></div><ul class="lg"></ul>' +
+      '<p class="sub">Hover over a line to name it; click a name to hide or show it. The dotted line is the 16.7% every team starts at.' + (c14x === 'share' ? ' Across is the share of each tournament\'s games played; ' + tlab(CUR) + ' has ' + G14 + '.' : '') + '</p>';
     sec.querySelectorAll('button[data-x]').forEach(function (bt) { bt.addEventListener('click', function () { c14x = bt.getAttribute('data-x'); cmp14(); }); });
     if (c14fmt !== fmt) { c14fmt = fmt; c14hide = {}; }
     var gs = (fmt === '8' ? [] : C).map(function (c) {
@@ -1677,11 +1690,11 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
     var all = cur14.concat(gs);
     all.forEach(function (se) { mx = Math.max(mx, se.v.length); });
     if (c14x === 'share') for (k = 0; k < P; k++) xs.push(Math.round(k / (P - 1) * 100) + '%'); else for (k = 0; k < mx; k++) xs.push(String(k));
-    var head = function (i) { return c14x === 'share' ? xs[i] + ' of the tournament played' + (i <= lastG ? ' (#14: ' + (i ? 'after game ' + i : 'start') + ')' : '') : (i ? 'After game ' + i : 'Before game 1'); };
+    var head = function (i) { return c14x === 'share' ? xs[i] + ' of the tournament played' + (i <= lastG ? ' (' + tlab(CUR) + ': ' + (i ? 'after game ' + i : 'start') + ')' : '') : (i ? 'After game ' + i : 'Before game 1'); };
     var draws = [];
     chart(sec.querySelector('.fig'), all, xs, c14x === 'share' ? 'Share of the tournament played' : 'After game', { xt: c14x === 'share' ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (q) { return [q / 10, q * 10 + '%']; }) : null, legend: sec.querySelector('.lg'), hidden: c14hide, ref: 1 / 6, tipHead: head, shared: draws });
     if (c14ro) c14ro.disconnect(); c14ro = new ResizeObserver(function () { draws.forEach(function (d) { d(); }); }); c14ro.observe(sec.querySelector('svg'));
-    if (!hs.length) sec.querySelector('.fig').insertAdjacentHTML('afterend', '<p class="sub">#14\'s odds history has not loaded yet.</p>');
+    if (!hs.length) sec.querySelector('.fig').insertAdjacentHTML('afterend', '<p class="sub">' + tlab(CUR) + '\'s odds history has not loaded yet.</p>');
   }
   var c14k = '';
   function cmp14Maybe() { var H = window.__hist14 ? window.__hist14() : null, d = window.__live14, kk = JSON.stringify([fmt, H && H.h.length, H && H.h.length && H.h[H.h.length - 1].g, H && H.col, d && d.updated]); if (kk === c14k && document.getElementById('c14')) return; c14k = kk; cmp14(); }

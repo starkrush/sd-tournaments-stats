@@ -1,0 +1,786 @@
+{
+ "champions": [
+  [
+   "e1",
+   "🌧️ Merlin's Tears",
+   "🌧️ Merlin's Tears",
+   true
+  ],
+  [
+   "e2",
+   "💁‍♀️ joeganas",
+   "💁‍♀️ joeganas",
+   true
+  ],
+  [
+   "e3",
+   "🍒 Concerning Lack of Titties",
+   "🍒 Concerning Lack of Titties",
+   true
+  ],
+  [
+   "e4",
+   "🧑‍🦲 The Sims 4",
+   "🧑‍🦲 The Sims 4",
+   true
+  ]
+ ],
+ "teams": [],
+ "byT": {
+  "e1": {
+   "players": 42,
+   "gp": [],
+   "w": [],
+   "pts": []
+  },
+  "e2": {
+   "players": 64,
+   "gp": [],
+   "w": [],
+   "pts": []
+  },
+  "e3": {
+   "players": 52,
+   "gp": [],
+   "w": [],
+   "pts": []
+  },
+  "e4": {
+   "players": 56,
+   "gp": [],
+   "w": [],
+   "pts": []
+  }
+ },
+ "summary": {
+  "differ": 35,
+  "match": 77
+ },
+ "onlyInSheet": [],
+ "diffs": [
+  {
+   "player": "imbapingu",
+   "diffs": [
+    [
+     "Coach games/wins/points",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      4,
+      2,
+      7
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "FeelsRiddle",
+   "diffs": [
+    [
+     "Coach games/wins/points",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      5,
+      2,
+      6
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "Ref-Rain",
+   "diffs": [
+    [
+     "Coach games/wins/points",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      6,
+      2,
+      9
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "Sensei",
+   "diffs": [
+    [
+     "Coach games/wins/points",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      4,
+      2,
+      7
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "Maximovic96",
+   "diffs": [
+    [
+     "Coach games/wins/points",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      2,
+      1,
+      6
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "wanglebangle",
+   "diffs": [
+    [
+     "Coach games/wins/points",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      3,
+      3,
+      9
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "Crouton",
+   "diffs": [
+    [
+     "Coach games/wins/points",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      4,
+      2,
+      6
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "Avehunter",
+   "diffs": [
+    [
+     "Coach games/wins/points",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "DestroyerofWorlds",
+   "diffs": [
+    [
+     "Tourneys played",
+     4,
+     3
+    ],
+    [
+     "Coach games/wins/points",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      4,
+      3,
+      10
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "jsm",
+   "diffs": [
+    [
+     "Coach games/wins/points",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      3,
+      1,
+      6
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "ingenue",
+   "diffs": [
+    [
+     "Coach games/wins/points",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      4,
+      0,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "not.me",
+   "diffs": [
+    [
+     "Coach games/wins/points",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      2,
+      2,
+      9
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "sidewalkill",
+   "diffs": [
+    [
+     "Coach games/wins/points",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      4,
+      2,
+      9
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "Mick78910",
+   "diffs": [
+    [
+     "Tourneys played",
+     4,
+     3
+    ]
+   ]
+  },
+  {
+   "player": "darkpsyduck",
+   "diffs": [
+    [
+     "Coach games/wins/points",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      3,
+      0,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "dev",
+   "diffs": [
+    [
+     "Coach games/wins/points",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      5,
+      3,
+      13
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "muteevader16",
+   "diffs": [
+    [
+     "Res Games",
+     13.0,
+     9
+    ],
+    [
+     "Res Wins",
+     7.0,
+     3
+    ],
+    [
+     "Spy Games",
+     5.0,
+     3
+    ],
+    [
+     "Spy Wins",
+     3.0,
+     1
+    ],
+    [
+     "VT games/wins",
+     [
+      9.0,
+      6.0
+     ],
+     [
+      6,
+      3
+     ]
+    ],
+    [
+     "Percival games/wins",
+     [
+      2.0,
+      1.0
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    [
+     "VS games/wins",
+     [
+      1.0,
+      1.0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     "Assassin games/wins",
+     [
+      3.0,
+      1.0
+     ],
+     [
+      2,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "hermione",
+   "diffs": [
+    [
+     "Coach games/wins/points",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "hakha3",
+   "diffs": [
+    [
+     "Coach games/wins/points",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      3,
+      1,
+      3
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "Autoprick",
+   "diffs": [
+    [
+     "Coach games/wins/points",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      2,
+      0,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "morgenstern",
+   "diffs": [
+    [
+     "Tourneys played",
+     3,
+     2
+    ]
+   ]
+  },
+  {
+   "player": "Spellblade",
+   "diffs": [
+    [
+     "Coach games/wins/points",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "indexandthumbcrossedemoji",
+   "diffs": [
+    [
+     "Coach games/wins/points",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      2,
+      1,
+      6
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "OhBabyATripleOhhhhYeahhhh",
+   "diffs": [
+    [
+     "Coach games/wins/points",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "QuinnWuest",
+   "diffs": [
+    [
+     "Coach games/wins/points",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "Kexhiluz",
+   "diffs": [
+    [
+     "Coach games/wins/points",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      3,
+      1,
+      3
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "zakoncrack",
+   "diffs": [
+    [
+     "Res Games",
+     6.0,
+     0
+    ],
+    [
+     "Res Wins",
+     2.0,
+     0
+    ],
+    [
+     "Spy Games",
+     1.0,
+     0
+    ],
+    [
+     "VT games/wins",
+     [
+      2.0,
+      2.0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     "Percival games/wins",
+     [
+      2.0,
+      0.0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     "Merlin games/wins",
+     [
+      2.0,
+      0.0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     "Assassin games/wins",
+     [
+      1.0,
+      0.0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "meir",
+   "diffs": [
+    [
+     "Coach games/wins/points",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      6
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "Iconic",
+   "diffs": [
+    [
+     "Coach games/wins/points",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      2,
+      1,
+      3
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "Queen00",
+   "diffs": [
+    [
+     "Coach games/wins/points",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      3,
+      1,
+      3
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "Cild",
+   "diffs": [
+    [
+     "Coach games/wins/points",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "Bassem",
+   "diffs": [
+    [
+     "Coach games/wins/points",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      2,
+      0,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "eg06",
+   "diffs": [
+    [
+     "Coach games/wins/points",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "BasicNerd",
+   "diffs": [
+    [
+     "Coach games/wins/points",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "Strahd",
+   "diffs": [
+    [
+     "Res Games",
+     4.0,
+     0
+    ],
+    [
+     "Res Wins",
+     2.0,
+     0
+    ],
+    [
+     "VT games/wins",
+     [
+      4.0,
+      2.0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   ]
+  }
+ ]
+}

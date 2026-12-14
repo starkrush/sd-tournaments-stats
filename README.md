@@ -6,10 +6,12 @@ and when a new game is finished it reruns the odds simulation, commits the rebak
 When nothing is new, it commits and deploys nothing. Everything here runs on GitHub's free tier for public repos.
 
 ## Layout
-- `sync/config.json`: `active` and `sheet_id` for the current tournament.
+- `sync/config.json`: `active`, `tournament` (its number) and `sheet_id` for the current tournament; `global_sheet_id` is the organisers' ProAvalon Tourney Global Sheet.
 - `sync/check.py`: one check (reads the sheet, runs `sim.js`, rebakes `page/index.html`, builds `site/`).
 - `sync/last.json`: last game synced. `page/index.html` + `page/tabs.js`: the live page with its data baked in.
-- `archive/`: the past-tournaments add-on, wrapped around the page by `assemble.py`.
+- `archive/`: the past-tournaments add-on (`addon.html`), wrapped around the page by `assemble.py` with its data `archive.json`.
+  - `archive/build/`: the pipeline that makes `archive.json` from `archive/data/` (parsed sheets `out/`, `out8/`, odds histories `hist/`, `hist8/`,
+    names, and the per-player/cross-tournament numbers `stats*.json`, `cross*.json`, `verify*.json`). `update.py` runs it for one tournament.
 - `site/` (not committed): what Pages serves. It includes `ver.json`; an open page polls it and reloads itself when it changes.
 
 ## How the sync runs
@@ -17,12 +19,28 @@ An hourly run (GitHub's schedule, free on public repos) stays up for about 55 mi
 When a new game is in, it rebuilds, commits and deploys, then starts a fresh run to keep watching. It stops early when
 no game is due and the next one is over an hour away, or when every game is done. The page has a "Refresh now" button.
 
+## Archive and all-time stats
+After each synced game (and on a forced rebuild) `check.py` runs `archive/build/update.py` for the config's `tournament`:
+`norm.py` reads its sheet into `archive/data/out/tN.json`; the global sheet is downloaded and `gsheet.py`, `cross.py` and
+`build_data.py` rebuild the numbers and `archive/archive.json`, which the watcher commits with the page.
+- While the tournament is being played (`active` and games still to play) it is "live": the add-on takes its numbers from the
+  page's own live data and flags them "so far"/"in progress"; the archive lists it but leaves it out of champions, near misses,
+  calibration, fantasy and draft until it ends.
+- Once every game on the sheet is played, `hist.js` rebuilds its odds after every game (1M runs, about a minute) and it joins
+  every all-time view like the past tournaments. The page's tournament picker lists the config's tournament first (its own
+  live views) and every archived one under it.
+- If the archive step fails (say a new sheet layout `norm.py` can't read), the sync still publishes the page with the last archive.
+
 ## New tournament
-1. Edit `sync/config.json`: `"active": true`, new `sheet_id`. Reset `sync/last.json` to `{"g": 0, "pts": null}`.
+1. Edit `sync/config.json`: `"active": true`, new `tournament` number and `sheet_id`. Reset `sync/last.json` to `{"g": 0, "pts": null}`.
 2. Check `sync/read_sheet.py` and `sync/sim.js` (game list `AV`) still match the new sheet.
+3. Add the new tournament's raw name -> global name map as `T<n>_name` in `archive/data/names.json` (from the global sheet's
+   Names Correspondance tab) so its players join up with their past records; until then names are kept as written.
+4. Add its captains to `DFCAP` in `archive/addon.html` once it ends (the add-on falls back to the drafter sheet's round 0 meanwhile).
 
 ## End of a tournament
-Set `"active": false` in `sync/config.json`. Paused runs exit in seconds.
+Set `"active": false` in `sync/config.json`. Paused runs exit in seconds. The last synced game already rebuilt the archive
+with the tournament as finished; "Run workflow" with "force" redoes it (for example after the global sheet catches up).
 
 ## Rebuild by hand
 Actions > sync > Run workflow, tick "force".

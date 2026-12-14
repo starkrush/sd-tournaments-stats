@@ -37,4 +37,4 @@ upcoming = [n for n in nums if not done[n] and n in sched and sched[n] + 1200 > 
 print(json.dumps({'teams': teams, 'played': sorted(played, key=lambda l: (int(re.match(r'\d+', l).group()), l)),
   'labels': labels, 'partial': partial, 'lastDone': last_done, 'due': due,
   'nextGame': upcoming[0] if upcoming else None, 'nextAt': sched[upcoming[0]] if upcoming else None,
-  'sched': sched, 'spies': sum(1 for v in played.values() if v['win'] == 'Spies')}))
+  'complete': bool(nums) and all(done.values()), 'sched': sched, 'spies': sum(1 for v in played.values() if v['win'] == 'Spies')}))

@@ -1,14 +1,20 @@
 # Builds page/index.html: the live page copy (page/base.html) plus the archive add-on.
-# usage: python3 -I assemble.py <workdir> [base.html] [out.html] [--keep-title]
+# usage: python3 -I assemble.py <workdir> [base.html] [out.html] [--keep-title] [--cur N] [--live]
 #   with --keep-title the live page's own <title> and description are kept (use this for the public page)
-import sys
-args = [a for a in sys.argv[1:] if not a.startswith('--')]
+#   --cur N: the live page's tournament (sync/config.json "tournament"); --live: it is still being played.
+#   They override archive.json's own "cur"/"live", so the add-on always matches the page it is wrapped around.
+import sys, json
+def opt(name): return sys.argv[sys.argv.index(name) + 1] if name in sys.argv else None
+args = [a for i, a in enumerate(sys.argv[1:], 1) if not a.startswith('--') and sys.argv[i - 1] != '--cur']
 W = args[0] if args else '.'
 BASE = args[1] if len(args) > 1 else W + '/page/base.html'
 OUT = args[2] if len(args) > 2 else W + '/page/index.html'
 b = open(BASE).read()
 a = open(W + '/addon.html').read()
 data = open(W + '/archive.json').read()
+if opt('--cur'):
+    dj = json.loads(data); dj['cur'] = int(opt('--cur')); dj['live'] = '--live' in sys.argv
+    data = json.dumps(dj, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
 hl = open(W + '/head_lines.txt').read()
 if '--keep-title' not in sys.argv:
     lines = b.split('\n'); lines[5:7] = hl.rstrip('\n').split('\n'); b = '\n'.join(lines)

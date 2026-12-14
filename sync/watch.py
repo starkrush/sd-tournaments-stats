@@ -44,7 +44,7 @@ if deploy:
         if not os.path.exists(os.path.join(REPO, 'test', 'site', 'index.html')): check('test', cfg['test_sheet_id'], '--force')
         shutil.copytree(os.path.join(REPO, 'test', 'site'), os.path.join(REPO, 'site', 'test'), dirs_exist_ok=True)
     g = lambda *a: subprocess.check_call(['git', '-C', REPO, *a])
-    g('add', 'sync/last.json', 'page'); os.path.isdir(os.path.join(REPO, 'test')) and g('add', 'test/sync/last.json', 'test/page')
+    g('add', 'sync/last.json', 'page', 'archive'); os.path.isdir(os.path.join(REPO, 'test')) and g('add', 'test/sync/last.json', 'test/page')
     if subprocess.call(['git', '-C', REPO, 'diff', '--cached', '--quiet']):
         g('-c', 'user.name=github-actions[bot]', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com',
           'commit', '-q', '-m', 'Sync: ' + ', '.join('%s game %s' % (n or 'page', o['lastDone']) for n, o in res.items() if o and o['action'] == 'publish'))

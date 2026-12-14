@@ -1,0 +1,1797 @@
+{
+ "champions": [
+  [
+   1,
+   "The Failures",
+   "The Failures",
+   true
+  ],
+  [
+   2,
+   "Powerful Monkey in the beach",
+   "Powerful Monkey in the beach",
+   true
+  ],
+  [
+   3,
+   "The 96ers 🏈",
+   "The 96ers 🏈",
+   true
+  ],
+  [
+   4,
+   "🐳 FatPack",
+   "🐳 FatPack",
+   true
+  ],
+  [
+   5,
+   "🐻 Minimovic",
+   "🐻 Minimovic",
+   true
+  ],
+  [
+   6,
+   "🔪 Devastating Assassins",
+   "🔪 Devastating Assassins",
+   true
+  ],
+  [
+   7,
+   "👻 The Ave-engers",
+   "👻 The Ave-engers",
+   true
+  ],
+  [
+   8,
+   "🚮 Overdrafts",
+   "🚮 Overdrafts",
+   true
+  ],
+  [
+   9,
+   "⛓ Bearly Legal",
+   "⛓ Bearly Legal",
+   true
+  ],
+  [
+   10,
+   "🚌 She Goes to a Different Social Deduction Site",
+   "🚌 She Goes to a Different Social Deduction Site",
+   true
+  ],
+  [
+   11,
+   "🐮 Bells to the Wall",
+   "🐮 Bells to the Wall",
+   true
+  ],
+  [
+   12,
+   "🔨 Off Fappers",
+   "🔨 Off Fappers",
+   true
+  ],
+  [
+   13,
+   "🤳 Hinge Heroes",
+   "🤳 Hinge Heroes",
+   true
+  ]
+ ],
+ "teams": [
+  [
+   1,
+   "COMЯADES",
+   [
+    81,
+    10,
+    6
+   ],
+   [
+    81,
+    10.0,
+    5
+   ]
+  ],
+  [
+   6,
+   "🐈‍⬛ The Kitty Cats",
+   [
+    82,
+    21,
+    5
+   ],
+   [
+    82,
+    21.0,
+    4
+   ]
+  ]
+ ],
+ "byT": {
+  "1": {
+   "players": 53,
+   "gp": [],
+   "w": [
+    [
+     "Hades",
+     5.0,
+     4.0
+    ]
+   ],
+   "pts": [
+    [
+     "imbapingu",
+     20.0,
+     21.0
+    ],
+    [
+     "meir",
+     34.0,
+     35.0
+    ],
+    [
+     "Armthur",
+     8.0,
+     7.0
+    ],
+    [
+     "morgenstern",
+     2.0,
+     6.0
+    ],
+    [
+     "Ba3henov",
+     11.0,
+     12.0
+    ],
+    [
+     "hermione",
+     17.0,
+     7.0
+    ],
+    [
+     "Yules",
+     16.0,
+     23.0
+    ],
+    [
+     "ognjen05",
+     12.0,
+     14.0
+    ],
+    [
+     "leaf",
+     4.0,
+     8.0
+    ],
+    [
+     "muse",
+     12.0,
+     19.0
+    ],
+    [
+     "Myhero",
+     7.0,
+     8.0
+    ],
+    [
+     "NyanCat",
+     24.0,
+     20.0
+    ],
+    [
+     "Besjbo",
+     49.0,
+     44.0
+    ],
+    [
+     "remy",
+     0,
+     -4.0
+    ],
+    [
+     "Hades",
+     34.0,
+     30.0
+    ],
+    [
+     "Lillyneth",
+     8.0,
+     3.0
+    ],
+    [
+     "seren",
+     6.0,
+     -6.0
+    ],
+    [
+     "DAlil",
+     -2.0,
+     14.0
+    ],
+    [
+     "InEdibleCake",
+     0,
+     -1.0
+    ]
+   ]
+  },
+  "2": {
+   "players": 48,
+   "gp": [],
+   "w": [],
+   "pts": []
+  },
+  "3": {
+   "players": 62,
+   "gp": [],
+   "w": [],
+   "pts": [
+    [
+     "ingenue",
+     24.0,
+     21.0
+    ],
+    [
+     "anders",
+     21.0,
+     20.0
+    ],
+    [
+     "themeeman",
+     6.0,
+     4.0
+    ],
+    [
+     "slogival",
+     10.0,
+     7.0
+    ],
+    [
+     "Antaria",
+     10.0,
+     9.0
+    ],
+    [
+     "paro",
+     10.0,
+     9.0
+    ],
+    [
+     "Delta",
+     16.0,
+     13.0
+    ],
+    [
+     "eigen",
+     8.0,
+     6.0
+    ],
+    [
+     "roryl",
+     24.0,
+     23.0
+    ],
+    [
+     "fairyboots",
+     19.0,
+     18.0
+    ]
+   ]
+  },
+  "4": {
+   "players": 74,
+   "gp": [],
+   "w": [],
+   "pts": []
+  },
+  "5": {
+   "players": 78,
+   "gp": [],
+   "w": [],
+   "pts": []
+  },
+  "6": {
+   "players": 66,
+   "gp": [],
+   "w": [],
+   "pts": []
+  },
+  "7": {
+   "players": 61,
+   "gp": [],
+   "w": [],
+   "pts": []
+  },
+  "8": {
+   "players": 60,
+   "gp": [],
+   "w": [],
+   "pts": []
+  },
+  "9": {
+   "players": 60,
+   "gp": [],
+   "w": [],
+   "pts": []
+  },
+  "10": {
+   "players": 72,
+   "gp": [],
+   "w": [],
+   "pts": []
+  },
+  "11": {
+   "players": 64,
+   "gp": [],
+   "w": [],
+   "pts": []
+  },
+  "12": {
+   "players": 65,
+   "gp": [],
+   "w": [],
+   "pts": []
+  },
+  "13": {
+   "players": 60,
+   "gp": [],
+   "w": [],
+   "pts": []
+  }
+ },
+ "summary": {
+  "differ": 58,
+  "match": 170
+ },
+ "onlyInSheet": [],
+ "diffs": [
+  {
+   "player": "imbapingu",
+   "diffs": [
+    [
+     "Personal Score",
+     229.0,
+     230
+    ],
+    [
+     "Coach games/wins/points",
+     [
+      29,
+      16,
+      64
+     ],
+     [
+      29,
+      16,
+      58
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "Maximovic96",
+   "diffs": [
+    [
+     "Coach games/wins/points",
+     [
+      23,
+      11,
+      37
+     ],
+     [
+      24,
+      12,
+      41
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "Avehunter",
+   "diffs": [
+    [
+     "Res Games",
+     47.5,
+     48
+    ],
+    [
+     "Spy Games",
+     23.5,
+     24
+    ],
+    [
+     "Spy Wins",
+     12.5,
+     13
+    ],
+    [
+     "Percival games/wins",
+     [
+      12.5,
+      4.0
+     ],
+     [
+      13,
+      4
+     ]
+    ],
+    [
+     "Assassin games/wins",
+     [
+      12.5,
+      8.5
+     ],
+     [
+      13,
+      9
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "Ref-Rain",
+   "diffs": [
+    [
+     "Res Games",
+     37.0,
+     38
+    ],
+    [
+     "VT games/wins",
+     [
+      17.5,
+      6.0
+     ],
+     [
+      18,
+      6
+     ]
+    ],
+    [
+     "Merlin games/wins",
+     [
+      8.5,
+      4.0
+     ],
+     [
+      9,
+      4
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "FeelsRiddle",
+   "diffs": [
+    [
+     "Res Games",
+     43.0,
+     44
+    ],
+    [
+     "Res Wins",
+     21.5,
+     22
+    ],
+    [
+     "Spy Games",
+     20.0,
+     21
+    ],
+    [
+     "Spy Wins",
+     10.5,
+     11
+    ],
+    [
+     "VT games/wins",
+     [
+      24.0,
+      14.5
+     ],
+     [
+      25,
+      15
+     ]
+    ],
+    [
+     "Morgana games/wins",
+     [
+      11.0,
+      5.5
+     ],
+     [
+      12,
+      6
+     ]
+    ],
+    [
+     "Coach games/wins/points",
+     [
+      21,
+      8,
+      22
+     ],
+     [
+      21,
+      8,
+      24
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "Crouton",
+   "diffs": [
+    [
+     "Res Games",
+     38.5,
+     40
+    ],
+    [
+     "Res Wins",
+     16.0,
+     17
+    ],
+    [
+     "Spy Games",
+     19.5,
+     20
+    ],
+    [
+     "VT games/wins",
+     [
+      17.5,
+      6.5
+     ],
+     [
+      18,
+      7
+     ]
+    ],
+    [
+     "Percival games/wins",
+     [
+      9.5,
+      5.5
+     ],
+     [
+      10,
+      6
+     ]
+    ],
+    [
+     "Merlin games/wins",
+     [
+      11.5,
+      4.0
+     ],
+     [
+      12,
+      4
+     ]
+    ],
+    [
+     "Morgana games/wins",
+     [
+      9.5,
+      5.0
+     ],
+     [
+      10,
+      5
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "meir",
+   "diffs": [
+    [
+     "Personal Score",
+     195.0,
+     196
+    ],
+    [
+     "Res Games",
+     37.0,
+     38
+    ],
+    [
+     "Res Wins",
+     16.5,
+     17
+    ],
+    [
+     "VT games/wins",
+     [
+      16.5,
+      8.0
+     ],
+     [
+      17,
+      8
+     ]
+    ],
+    [
+     "Merlin games/wins",
+     [
+      12.5,
+      6.5
+     ],
+     [
+      13,
+      7
+     ]
+    ],
+    [
+     "Coach games/wins/points",
+     [
+      12,
+      5,
+      27
+     ],
+     [
+      12,
+      5,
+      29
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "eevee",
+   "diffs": [
+    [
+     "Res Games",
+     42.0,
+     44
+    ],
+    [
+     "Res Wins",
+     24.5,
+     25
+    ],
+    [
+     "VT games/wins",
+     [
+      17.0,
+      14.0
+     ],
+     [
+      18,
+      14
+     ]
+    ],
+    [
+     "Percival games/wins",
+     [
+      13.0,
+      5.5
+     ],
+     [
+      14,
+      6
+     ]
+    ],
+    [
+     "Coach games/wins/points",
+     [
+      16,
+      8,
+      26
+     ],
+     [
+      17,
+      8,
+      26
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "ingenue",
+   "diffs": [
+    [
+     "Personal Score",
+     166.0,
+     163
+    ],
+    [
+     "Coach games/wins/points",
+     [
+      11,
+      4,
+      12
+     ],
+     [
+      12,
+      5,
+      16
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "Armthur",
+   "diffs": [
+    [
+     "Personal Score",
+     194.0,
+     193
+    ]
+   ]
+  },
+  {
+   "player": "DestroyerofWorlds",
+   "diffs": [
+    [
+     "Res Games",
+     30.0,
+     31
+    ],
+    [
+     "Res Wins",
+     10.5,
+     11
+    ],
+    [
+     "Spy Games",
+     21.0,
+     22
+    ],
+    [
+     "Spy Wins",
+     9.0,
+     10
+    ],
+    [
+     "VT games/wins",
+     [
+      12.5,
+      5.5
+     ],
+     [
+      13,
+      6
+     ]
+    ],
+    [
+     "Percival games/wins",
+     [
+      4.5,
+      1.0
+     ],
+     [
+      5,
+      1
+     ]
+    ],
+    [
+     "Assassin games/wins",
+     [
+      11.5,
+      6.5
+     ],
+     [
+      12,
+      7
+     ]
+    ],
+    [
+     "Morgana games/wins",
+     [
+      9.5,
+      2.5
+     ],
+     [
+      10,
+      3
+     ]
+    ],
+    [
+     "Coach games/wins/points",
+     [
+      11,
+      4,
+      14
+     ],
+     [
+      12,
+      5,
+      18
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "zee123",
+   "diffs": [
+    [
+     "Res Games",
+     34.0,
+     35
+    ],
+    [
+     "VT games/wins",
+     [
+      16.0,
+      8.0
+     ],
+     [
+      17,
+      8
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "Sensei",
+   "diffs": [
+    [
+     "Coach games/wins/points",
+     [
+      8,
+      3,
+      9
+     ],
+     [
+      9,
+      4,
+      13
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "SadNixon",
+   "diffs": [
+    [
+     "Res Games",
+     30.0,
+     32
+    ],
+    [
+     "Res Wins",
+     15.5,
+     16
+    ],
+    [
+     "Percival games/wins",
+     [
+      12.0,
+      8.5
+     ],
+     [
+      14,
+      9
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "anders",
+   "diffs": [
+    [
+     "Personal Score",
+     105.0,
+     104
+    ]
+   ]
+  },
+  {
+   "player": "themeeman",
+   "diffs": [
+    [
+     "Personal Score",
+     69.0,
+     67
+    ]
+   ]
+  },
+  {
+   "player": "slogival",
+   "diffs": [
+    [
+     "Personal Score",
+     58.0,
+     55
+    ]
+   ]
+  },
+  {
+   "player": "Mick78910",
+   "diffs": [
+    [
+     "Res Games",
+     20.5,
+     21
+    ],
+    [
+     "Spy Games",
+     13.5,
+     14
+    ],
+    [
+     "Spy Wins",
+     8.5,
+     9
+    ],
+    [
+     "Merlin games/wins",
+     [
+      5.5,
+      2.0
+     ],
+     [
+      6,
+      2
+     ]
+    ],
+    [
+     "Assassin games/wins",
+     [
+      3.5,
+      1.5
+     ],
+     [
+      4,
+      2
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "morgenstern",
+   "diffs": [
+    [
+     "Personal Score",
+     56.0,
+     60
+    ]
+   ]
+  },
+  {
+   "player": "Ba3henov",
+   "diffs": [
+    [
+     "Personal Score",
+     58.0,
+     59
+    ]
+   ]
+  },
+  {
+   "player": "olong",
+   "diffs": [
+    [
+     "Spy Games",
+     11.0,
+     12
+    ],
+    [
+     "Spy Wins",
+     7.0,
+     8
+    ],
+    [
+     "Assassin games/wins",
+     [
+      8.5,
+      4.5
+     ],
+     [
+      9,
+      5
+     ]
+    ],
+    [
+     "Morgana games/wins",
+     [
+      2.5,
+      2.5
+     ],
+     [
+      3,
+      3
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "darkpsyduck",
+   "diffs": [
+    [
+     "Res Games",
+     24.0,
+     25
+    ],
+    [
+     "Spy Games",
+     6.0,
+     7
+    ],
+    [
+     "Spy Wins",
+     2.5,
+     3
+    ],
+    [
+     "Merlin games/wins",
+     [
+      11.0,
+      2.0
+     ],
+     [
+      12,
+      2
+     ]
+    ],
+    [
+     "Assassin games/wins",
+     [
+      5.5,
+      2.0
+     ],
+     [
+      6,
+      2
+     ]
+    ],
+    [
+     "Morgana games/wins",
+     [
+      0.5,
+      0.5
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "killer",
+   "diffs": [
+    [
+     "Res Games",
+     16.5,
+     17
+    ],
+    [
+     "Spy Games",
+     13.5,
+     14
+    ],
+    [
+     "Spy Wins",
+     13.5,
+     14
+    ],
+    [
+     "Merlin games/wins",
+     [
+      3.5,
+      1.0
+     ],
+     [
+      4,
+      1
+     ]
+    ],
+    [
+     "Morgana games/wins",
+     [
+      5.5,
+      5.5
+     ],
+     [
+      6,
+      6
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "muteevader16",
+   "diffs": [
+    [
+     "Res Games",
+     20.0,
+     21
+    ],
+    [
+     "Res Wins",
+     7.0,
+     8
+    ],
+    [
+     "Spy Games",
+     8.0,
+     9
+    ],
+    [
+     "Spy Wins",
+     0.5,
+     1
+    ],
+    [
+     "VT games/wins",
+     [
+      11.5,
+      4.5
+     ],
+     [
+      12,
+      5
+     ]
+    ],
+    [
+     "Merlin games/wins",
+     [
+      5.5,
+      0.5
+     ],
+     [
+      6,
+      1
+     ]
+    ],
+    [
+     "Assassin games/wins",
+     [
+      3.0,
+      0.5
+     ],
+     [
+      4,
+      1
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "xanderhawk",
+   "diffs": [
+    [
+     "Res Games",
+     17.0,
+     18
+    ],
+    [
+     "Res Wins",
+     7.5,
+     8
+    ],
+    [
+     "VT games/wins",
+     [
+      10.0,
+      4.5
+     ],
+     [
+      11,
+      5
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "Mysticsquire",
+   "diffs": [
+    [
+     "Coach games/wins/points",
+     [
+      3,
+      1,
+      8
+     ],
+     [
+      2,
+      1,
+      8
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "kbizzle",
+   "diffs": [
+    [
+     "Spy Games",
+     7.0,
+     8
+    ],
+    [
+     "Spy Wins",
+     2.5,
+     3
+    ],
+    [
+     "Assassin games/wins",
+     [
+      6.5,
+      2.5
+     ],
+     [
+      7,
+      3
+     ]
+    ],
+    [
+     "Morgana games/wins",
+     [
+      0.5,
+      0.0
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "hermione",
+   "diffs": [
+    [
+     "Personal Score",
+     76.0,
+     66
+    ]
+   ]
+  },
+  {
+   "player": "Yules",
+   "diffs": [
+    [
+     "Personal Score",
+     53.0,
+     60
+    ],
+    [
+     "Coach games/wins/points",
+     [
+      3,
+      2,
+      8
+     ],
+     [
+      4,
+      2,
+      8
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "ognjen05",
+   "diffs": [
+    [
+     "Personal Score",
+     67.0,
+     69
+    ]
+   ]
+  },
+  {
+   "player": "Stromblessed",
+   "diffs": [
+    [
+     "Res Games",
+     9.0,
+     10
+    ],
+    [
+     "Res Wins",
+     3.5,
+     4
+    ],
+    [
+     "VT games/wins",
+     [
+      4.0,
+      0.5
+     ],
+     [
+      5,
+      1
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "Antaria",
+   "diffs": [
+    [
+     "Personal Score",
+     41.0,
+     40
+    ]
+   ]
+  },
+  {
+   "player": "ninth",
+   "diffs": [
+    [
+     "Res Games",
+     9.5,
+     10
+    ],
+    [
+     "Res Wins",
+     1.5,
+     2
+    ],
+    [
+     "Spy Games",
+     7.5,
+     8
+    ],
+    [
+     "Merlin games/wins",
+     [
+      3.5,
+      0.5
+     ],
+     [
+      4,
+      1
+     ]
+    ],
+    [
+     "Morgana games/wins",
+     [
+      3.5,
+      1.0
+     ],
+     [
+      4,
+      1
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "leaf",
+   "diffs": [
+    [
+     "Personal Score",
+     20.0,
+     24
+    ]
+   ]
+  },
+  {
+   "player": "muse",
+   "diffs": [
+    [
+     "Personal Score",
+     52.0,
+     59
+    ],
+    [
+     "Coach games/wins/points",
+     [
+      2,
+      1,
+      6
+     ],
+     [
+      2,
+      1,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "Myhero",
+   "diffs": [
+    [
+     "Personal Score",
+     40.0,
+     41
+    ]
+   ]
+  },
+  {
+   "player": "NyanCat",
+   "diffs": [
+    [
+     "Personal Score",
+     60.0,
+     56
+    ]
+   ]
+  },
+  {
+   "player": "Besjbo",
+   "diffs": [
+    [
+     "Personal Score",
+     49.0,
+     44
+    ],
+    [
+     "Coach games/wins/points",
+     [
+      2,
+      1,
+      6
+     ],
+     [
+      2,
+      1,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "bb",
+   "diffs": [
+    [
+     "VT games/wins",
+     [
+      3.0,
+      1.0
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    [
+     "Percival games/wins",
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    [
+     "Coach games/wins/points",
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "paro",
+   "diffs": [
+    [
+     "Personal Score",
+     34.0,
+     33
+    ]
+   ]
+  },
+  {
+   "player": "Abe",
+   "diffs": [
+    [
+     "Spy Games",
+     7.0,
+     8
+    ],
+    [
+     "Assassin games/wins",
+     [
+      3.0,
+      0.0
+     ],
+     [
+      4,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "bubsidos",
+   "diffs": [
+    [
+     "Coach games/wins/points",
+     [
+      1,
+      1,
+      4
+     ],
+     [
+      2,
+      1,
+      4
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "Queen00",
+   "diffs": [
+    [
+     "Coach games/wins/points",
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      2,
+      0,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "remy",
+   "diffs": [
+    [
+     "Personal Score",
+     10.0,
+     6
+    ]
+   ]
+  },
+  {
+   "player": "d8nitemike",
+   "diffs": [
+    [
+     "Coach games/wins/points",
+     [
+      1,
+      1,
+      6
+     ],
+     [
+      1,
+      1,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "Delta",
+   "diffs": [
+    [
+     "Personal Score",
+     26.0,
+     23
+    ]
+   ]
+  },
+  {
+   "player": "FrenchResistance",
+   "diffs": [
+    [
+     "Res Games",
+     7.0,
+     8
+    ],
+    [
+     "Res Wins",
+     1.5,
+     2
+    ],
+    [
+     "VT games/wins",
+     [
+      2.5,
+      1.0
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    [
+     "Merlin games/wins",
+     [
+      3.5,
+      0.5
+     ],
+     [
+      4,
+      1
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "rahuljain2307",
+   "diffs": [
+    [
+     "Res Games",
+     5.0,
+     6
+    ],
+    [
+     "VT games/wins",
+     [
+      4.0,
+      2.0
+     ],
+     [
+      5,
+      2
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "Hades",
+   "diffs": [
+    [
+     "Games Won",
+     5.0,
+     4
+    ],
+    [
+     "Personal Score",
+     34.0,
+     30
+    ]
+   ]
+  },
+  {
+   "player": "Stevedog",
+   "diffs": [
+    [
+     "Personal Score",
+     16.0,
+     12
+    ],
+    [
+     "Tourneys played",
+     3,
+     4
+    ]
+   ]
+  },
+  {
+   "player": "eigen",
+   "diffs": [
+    [
+     "Personal Score",
+     8.0,
+     6
+    ]
+   ]
+  },
+  {
+   "player": "Lillyneth",
+   "diffs": [
+    [
+     "Personal Score",
+     8.0,
+     3
+    ]
+   ]
+  },
+  {
+   "player": "roryl",
+   "diffs": [
+    [
+     "Personal Score",
+     24.0,
+     23
+    ]
+   ]
+  },
+  {
+   "player": "Strahd",
+   "diffs": [
+    [
+     "Res Games",
+     3.5,
+     5
+    ],
+    [
+     "Res Wins",
+     1.5,
+     3
+    ],
+    [
+     "Spy Games",
+     1.5,
+     2
+    ],
+    [
+     "Spy Wins",
+     1.5,
+     2
+    ],
+    [
+     "VT games/wins",
+     [
+      2.0,
+      1.0
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    [
+     "Percival games/wins",
+     [
+      0.5,
+      0.5
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    [
+     "Morgana games/wins",
+     [
+      1.5,
+      1.5
+     ],
+     [
+      2,
+      2
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "seren",
+   "diffs": [
+    [
+     "Personal Score",
+     6.0,
+     -6
+    ]
+   ]
+  },
+  {
+   "player": "fairyboots",
+   "diffs": [
+    [
+     "Personal Score",
+     19.0,
+     18
+    ]
+   ]
+  },
+  {
+   "player": "DAlil",
+   "diffs": [
+    [
+     "Personal Score",
+     -2.0,
+     14
+    ]
+   ]
+  },
+  {
+   "player": "InEdibleCake",
+   "diffs": [
+    [
+     "Personal Score",
+     0,
+     -1
+    ]
+   ]
+  }
+ ]
+}
