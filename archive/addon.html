@@ -719,29 +719,28 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
 
   /* ---- Momentum: after losing (or winning) the last game or two, is a loss next likelier? ---- */
   var moSide = 'all';
-  function zNote(z) { var a = Math.abs(z); return a < 1.5 ? 'about as expected' : a < 2 ? 'a slight lean, could easily be chance' : a < 3 ? 'unlikely to be chance (about 1 in ' + Math.round(1 / (2 * (1 - ncdf(a)))) + ')' : 'very unlikely to be chance'; }
+  /* verdict on a graded scale: how many standard deviations the result sits from the expected, and how often chance alone gives a gap that big either way */
+  function zNote(z) {
+    var a = Math.abs(z), one = 1 / (2 * (1 - ncdf(a))), sd = a.toFixed(1) + ' SD ' + (z >= 0 ? 'above' : 'below') + ' expected';
+    if (a < 0.5) return 'Right on expectation (' + a.toFixed(1) + ' SD)';
+    var odds = ' (chance alone: about 1 in ' + (one < 10 ? one.toFixed(1).replace(/\.0$/, '') : one < 1000 ? Math.round(one) : Math.round(one / 100) * 100) + ')';
+    return '<b>' + sd + '</b>: ' + (a < 1 ? 'within normal noise' : a < 1.5 ? 'a slight hint, easily chance' : a < 2 ? 'indicative but not conclusive' : a < 3 ? 'a strong sign, unlikely to be chance' : 'a very strong sign, very unlikely to be chance') + odds;
+  }
   function ncdf(z) { var t = 1 / (1 + 0.2316419 * Math.abs(z)), d = 0.3989423 * Math.exp(-z * z / 2), p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - p : p; }
   function momStats(team) {
     var C = {}, KEYS = ['any', 'L1', 'L2', 'L3', 'W1', 'W2', 'W3'];
-    KEYS.forEach(function (k) { C[k] = { n: 0, l: 0, ef: 0, eo: 0, v: 0 }; });
+    KEYS.forEach(function (k) { C[k] = { n: 0, w: 0, e: 0, v: 0 }; });
     msData()[team ? 'T' : 'P'].forEach(function (pl) {
-      var G = pl.G.filter(function (x) { return moSide === 'all' || (moSide === 'spy') === x.s; }), cnt = { s: [0, 0], r: [0, 0] };
-      pl.G.forEach(function (x) { var q = cnt[x.s ? 's' : 'r']; q[0]++; if (!x.w) q[1]++; });
       pl.G.forEach(function (x, j) {
         if (moSide !== 'all' && (moSide === 'spy') !== x.s) return;
         var run = 0, res = null;
         for (var b = j - 1; b >= 0 && pl.G[b].t === x.t; b--) { if (res === null) res = pl.G[b].w; if (pl.G[b].w !== res) break; run++; }
         if (res === null) return;
-        var fair = x.s ? 1 - x.pe : x.pe;
-        var add = function (key, k) {
-          /* expected loss chance from this one's own record on this side, leaving out this game and the k games it follows */
-          var q = cnt[x.s ? 's' : 'r'], n0 = q[0] - 1, l0 = q[1] - (x.w ? 0 : 1);
-          for (var b2 = j - k; b2 < j; b2++) { var y = pl.G[b2]; if (y.s === x.s) { n0--; if (!y.w) l0--; } }
-          var own = n0 >= 5 ? (l0 + 2 * fair) / (n0 + 2) : fair, c = C[key];
-          c.n++; if (!x.w) c.l++; c.ef += fair; c.eo += own; c.v += own * (1 - own);
-        };
-        add('any', 1);
-        for (var k = 1; k <= Math.min(run, 3); k++) add((res ? 'W' : 'L') + k, k);
+        /* expected win chance if every player were equal: the side's overall win rate */
+        var fair = x.s ? x.pe : 1 - x.pe;
+        var add = function (key) { var c = C[key]; c.n++; if (x.w) c.w++; c.e += fair; c.v += fair * (1 - fair); };
+        add('any');
+        for (var k = 1; k <= Math.min(run, 3); k++) add((res ? 'W' : 'L') + k);
       });
     });
     return C;
@@ -752,17 +751,38 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
     var mx = 0.08;
     var rows = ['any', 'L1', 'L2', 'L3', 'W1', 'W2', 'W3'].map(function (k) {
       var c = C[k]; if (!c.n) return '';
-      var act = c.l / c.n, eo = c.eo / c.n, d = act - eo, z = c.v ? (c.l - c.eo) / Math.sqrt(c.v) : 0;
+      var act = c.w / c.n, ex = c.e / c.n, d = act - ex, z = c.v ? (c.w - c.e) / Math.sqrt(c.v) : 0;
       var bw = Math.min(1, Math.abs(d) / mx) * 60;
-      return '<tr><td>' + lab[k] + '</td><td class="n">' + c.n + '</td><td class="n"><span class="mo-v">' + pc(act) + '</span></td><td class="n">' + pc(c.ef / c.n) + '</td><td class="n">' + pc(eo) + '</td><td class="n"><span class="mo-v ' + (d > 0.005 ? 'hi' : d < -0.005 ? 'lo' : '') + '">' + (d >= 0 ? '+' : '−') + (Math.abs(d) * 100).toFixed(1) + '</span> <span class="mo-bar" style="width:' + bw.toFixed(0) + 'px;background:' + (d > 0 ? 'var(--evil)' : 'var(--good)') + '"></span></td><td class="sub">' + (k === 'any' ? '' : zNote(z)) + '</td></tr>';
+      return '<tr><td>' + lab[k] + '</td><td class="n">' + c.n + '</td><td class="n"><span class="mo-v">' + pc(act) + '</span></td><td class="n">' + pc(ex) + '</td><td class="n"><span class="mo-v ' + (d > 0.005 ? 'lo' : d < -0.005 ? 'hi' : '') + '">' + (d >= 0 ? '+' : '−') + (Math.abs(d) * 100).toFixed(1) + '</span> <span class="mo-bar" style="width:' + bw.toFixed(0) + 'px;background:' + (d > 0 ? 'var(--good)' : 'var(--evil)') + '"></span></td><td class="sub">' + (k === 'any' ? '' : zNote(z)) + '</td></tr>';
     }).join('');
-    var L2 = C.L2, hl = L2.n ? who + ' who had lost their last 2 games lost ' + pc(L2.l / L2.n) + ' of the next, against ' + pc(L2.eo / L2.n) + ' expected from their own records (' + zNote(L2.v ? (L2.l - L2.eo) / Math.sqrt(L2.v) : 0) + ').' : '';
-    return '<section class="panel"><h2>' + who + '</h2><p class="mo-head">' + hl + '</p><div class="scroll"><table class="dt"><thead><tr><th>Situation</th><th class="n">Games</th><th class="n">Lost next</th><th class="n" title="If every player were equal: the side\'s overall loss rate">Expected, all equal</th><th class="n" title="From this one\'s own loss rate on that side, leaving out the game itself and the run before it">Expected, own record</th><th class="n">Difference (points)</th><th>Verdict</th></tr></thead><tbody>' + rows + '</tbody></table></div></section>';
+    var L2 = C.L2, hl = L2.n ? who + ' who had lost their last 2 games won the next ' + pc(L2.w / L2.n) + ' of the time, against ' + pc(L2.e / L2.n) + ' expected from the side they played. ' + zNote(L2.v ? (L2.w - L2.e) / Math.sqrt(L2.v) : 0) + '.' : '';
+    return '<section class="panel"><h2>' + who + '</h2><p class="mo-head">' + hl + '</p><div class="scroll"><table class="dt"><thead><tr><th>Situation</th><th class="n">Games</th><th class="n">Won next</th><th class="n" title="If every player were equal: the side\'s overall win rate">Expected</th><th class="n">Difference (points)</th><th>Verdict</th></tr></thead><tbody>' + rows + '</tbody></table></div></section>';
+  }
+  /* the odds calibration chart (how often teams given each win chance went on to win), shown at the bottom of Momentum */
+  function calHtml(A) {
+    var h0 = '';
+    h0 += '<section class="panel"><h2>How well the odds predicted winners</h2><p class="sub">Every team\'s win chance after every game, grouped in tens. A dot on the diagonal means teams given that chance won that often; dot size is the number of cases.</p><div class="fig cal"><svg role="img" aria-label="Calibration of the win chances"></svg></div><div class="scroll"><table class="dt"><thead><tr><th>Win chance given</th><th class="n">Cases</th><th class="n">Average given</th><th class="n">Actually won</th></tr></thead><tbody>' +
+        A.calibration.filter(function (c) { return c.n; }).map(function (c) { return '<tr><td>' + Math.round(c.from * 100) + ' to ' + Math.round(c.to * 100) + '%</td><td class="n">' + c.n + '</td><td class="n">' + pc(c.avgPred) + '</td><td class="n">' + pc(c.actual) + '</td></tr>'; }).join('') + '</tbody></table></div></section>';
+    return h0;
+  }
+  function calWire(A) {
+      var cs = body.querySelector('.cal svg');
+      var drawCal = function () {
+        var W = cs.clientWidth, H = cs.clientHeight, L = 48, B = 34, T = 10, R = 14, sw = W - L - R, sh = H - T - B, sz = sh, x0 = L, y0 = T;
+        var X = function (v) { return x0 + v * sw; }, Y = function (v) { return y0 + (1 - v) * sh; }, mxn = 1, g = '';
+        A.calibration.forEach(function (c) { mxn = Math.max(mxn, c.n); });
+        [0, 0.25, 0.5, 0.75, 1].forEach(function (v) { g += '<line x1="' + X(0) + '" x2="' + X(1) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="var(--line)"/><text x="' + (x0 - 6) + '" y="' + (Y(v) + 4) + '" text-anchor="end" font-size="12" fill="var(--muted)">' + v * 100 + '%</text><text x="' + X(v) + '" y="' + (y0 + sh + 16) + '" text-anchor="middle" font-size="12" fill="var(--muted)">' + v * 100 + '%</text>'; });
+        g += '<line x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + X(1) + '" y2="' + Y(1) + '" stroke="var(--muted)" stroke-dasharray="4 4"/>';
+        A.calibration.forEach(function (c) { if (!c.n) return; g += '<circle cx="' + X(c.avgPred) + '" cy="' + Y(c.actual) + '" r="' + (4 + 12 * Math.sqrt(c.n / mxn)) + '" fill="var(--accent)" fill-opacity=".75" stroke="var(--ink)" stroke-width="1"><title>' + c.n + ' cases: given ' + pc(c.avgPred) + ', won ' + pc(c.actual) + '</title></circle>'; });
+        g += '<text x="' + (x0 + sw / 2) + '" y="' + (H - 2) + '" text-anchor="middle" font-size="12" fill="var(--muted)">Win chance given</text><text transform="translate(12,' + (y0 + sh / 2) + ') rotate(-90)" text-anchor="middle" font-size="12" fill="var(--muted)">Actually won</text>';
+        cs.innerHTML = g;
+      };
+      if (ro) ro.disconnect(); ro = new ResizeObserver(drawCal); ro.observe(cs);
   }
   function momView() {
-    return '<section class="panel"><h2>Momentum: does a loss make the next loss likelier?</h2><p class="sub">Every game in ' + rng() + plusLive(', plus ') + ', in order. A run only counts within one tournament; each bullet part counts as a game. <b>Lost next</b> is how often the following game was lost. It is compared with what we would expect anyway: <b>all equal</b> uses only the side (spies win ' + pc(ARCH.xall.aggregate.pEvilBy['6']) + ' of 6-player games), and <b>own record</b> also allows for the player or team being better or worse than average, from their own loss rate on that side (leaving out the games being compared, and pulled slightly towards the side\'s rate). A positive difference means losses cluster more than chance; the verdict says how likely a gap that size is by chance alone.</p>' +
+    return '<section class="panel"><h2>Momentum: does winning or losing carry over to the next game?</h2><p class="sub">Every game in ' + rng() + plusLive(', plus ') + ', in order. A run only counts within one tournament; each bullet part counts as a game. <b>Won next</b> is how often the following game was won. <b>Expected</b> is what we would see if every player were equal, from the side alone (spies win ' + pc(ARCH.xall.aggregate.pEvilBy['6']) + ' of 6-player games). This does not allow for some players and teams being stronger than others: on its own, that would push the \'after winning\' rows above expected and the \'after losing\' rows below, even with no momentum. The verdict gives how many standard deviations (SD) the result is from expected: under 1 SD is normal noise, 1 to 1.5 a slight hint, 1.5 to 2 indicative but not conclusive, 2 to 3 a strong sign, 3 or more very strong. With a dozen or so rows, one around 2 SD now and then is expected by chance.</p>' +
       '<div class="seg2" role="group" aria-label="Side in the next game"><button type="button" data-mo="all" aria-pressed="' + (moSide === 'all') + '">Either side next</button><button type="button" data-mo="spy" aria-pressed="' + (moSide === 'spy') + '">Spy next</button><button type="button" data-mo="res" aria-pressed="' + (moSide === 'res') + '">Resistance next</button></div></section>' +
-      momTable(false) + momTable(true);
+      momTable(false) + momTable(true) + calHtml(FX().aggregate);
   }
 
   /* ---- Odds vs results: do teams the odds rate highly win more of their games? ---- */
@@ -811,7 +831,7 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
     var top = R.filter(function (x) { return x.rank === 1; }), bot = R.filter(function (x) { return x.rank >= x.nt - 1; });
     var rate = function (S) { var w = 0, e = 0; S.forEach(function (x) { w += x.w ? 1 : 0; e += x.e; }); return [(w / S.length), (e / S.length)]; };
     var a = rate(top), b = rate(bot);
-    return '<section class="panel"><h2>Odds vs results: is a team\'s tournament win chance a sign it will win its next game?</h2><p class="mo-head">The odds favourite won ' + pc(a[0]) + ' of its next games (' + pc(a[1]) + ' expected from the sides it played); the two least-fancied teams won ' + pc(b[0]) + ' (' + pc(b[1]) + ' expected).</p><p class="sub">For every game in ' + rng() + plusLive(' and ') + ', each team\'s chance of winning the tournament just before the game, against whether that team then won the game. The odds model treats every game as a coin weighted only by side (spies win ' + pc(ARCH.xall.aggregate.pEvilBy['6']) + ' with six players, ' + pc(ARCH.xall.aggregate.pEvilBy['8']) + ' with eight), so <b>Expected from side</b> is what the model itself assumes. If teams with high odds beat that, they are winning because they are stronger, not only because they banked points early, and the model understates their lead. A team-game is one team\'s part in one game (a bullet part counts on its own).</p></section>' +
+    return '<section class="panel"><h2>Odds vs results: is a team\'s tournament win chance a sign it will win its next game?</h2><p class="mo-head">The odds favourite won its next game ' + pc(a[0]) + ' of the time (' + pc(a[1]) + ' expected from the sides it played); the two least-fancied teams won ' + pc(b[0]) + ' of the time (' + pc(b[1]) + ' expected).</p><p class="sub">For every game in ' + rng() + plusLive(' and ') + ', each team\'s chance of winning the tournament just before the game, against whether that team then won the game. The odds model treats every game as a coin weighted only by side (spies win ' + pc(ARCH.xall.aggregate.pEvilBy['6']) + ' with six players, ' + pc(ARCH.xall.aggregate.pEvilBy['8']) + ' with eight), so <b>Expected from side</b> is what the model itself assumes. If teams with high odds beat that, they are winning because they are stronger, not only because they banked points early, and the model understates their lead. A team-game is one team\'s part in one game (a bullet part counts on its own). The verdict gives how many standard deviations (SD) the result is from expected: under 1 SD is normal noise, 1 to 1.5 a slight hint, 1.5 to 2 indicative but not conclusive, 2 to 3 a strong sign, 3 or more very strong.</p></section>' +
       '<section class="panel"><h2>By the team\'s win chance before the game</h2>' + goTable(R, bins, 'Tournament win chance') + '</section>' +
       '<section class="panel"><h2>By the team\'s place in the odds</h2>' + goTable(R, rk, 'Place in the odds') + '</section>' +
       '<section class="panel"><h2>Favourites only, by stage</h2>' + goTable(top, late, 'Stage') + '<p class="sub">Early in a tournament the favourite is often only slightly ahead, so later stages say more about whether a strong position carries on.</p></section>';
@@ -1139,22 +1159,8 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
           }).join('');
         })() +
         '<tr><th>All types</th>' + ts.map(function (n) { return heat(tot[n][0], tot[n][1]); }).join('') + heat(A.games + (LV ? LV.games : 0), A.spyWins + (LV ? LV.spyWins : 0)) + '</tr></tbody></table></div></section>';
-      h0 += '<section class="panel"><h2>How well the odds predicted winners</h2><p class="sub">Every team\'s win chance after every game, grouped in tens. A dot on the diagonal means teams given that chance won that often; dot size is the number of cases.</p><div class="fig cal"><svg role="img" aria-label="Calibration of the win chances"></svg></div><div class="scroll"><table class="dt"><thead><tr><th>Win chance given</th><th class="n">Cases</th><th class="n">Average given</th><th class="n">Actually won</th></tr></thead><tbody>' +
-        A.calibration.filter(function (c) { return c.n; }).map(function (c) { return '<tr><td>' + Math.round(c.from * 100) + ' to ' + Math.round(c.to * 100) + '%</td><td class="n">' + c.n + '</td><td class="n">' + pc(c.avgPred) + '</td><td class="n">' + pc(c.actual) + '</td></tr>'; }).join('') + '</tbody></table></div></section>';
       h0 += chk;
       body.innerHTML = h0;
-      var cs = body.querySelector('.cal svg');
-      var drawCal = function () {
-        var W = cs.clientWidth, H = cs.clientHeight, L = 48, B = 34, T = 10, R = 14, sw = W - L - R, sh = H - T - B, sz = sh, x0 = L, y0 = T;
-        var X = function (v) { return x0 + v * sw; }, Y = function (v) { return y0 + (1 - v) * sh; }, mxn = 1, g = '';
-        A.calibration.forEach(function (c) { mxn = Math.max(mxn, c.n); });
-        [0, 0.25, 0.5, 0.75, 1].forEach(function (v) { g += '<line x1="' + X(0) + '" x2="' + X(1) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="var(--line)"/><text x="' + (x0 - 6) + '" y="' + (Y(v) + 4) + '" text-anchor="end" font-size="12" fill="var(--muted)">' + v * 100 + '%</text><text x="' + X(v) + '" y="' + (y0 + sh + 16) + '" text-anchor="middle" font-size="12" fill="var(--muted)">' + v * 100 + '%</text>'; });
-        g += '<line x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + X(1) + '" y2="' + Y(1) + '" stroke="var(--muted)" stroke-dasharray="4 4"/>';
-        A.calibration.forEach(function (c) { if (!c.n) return; g += '<circle cx="' + X(c.avgPred) + '" cy="' + Y(c.actual) + '" r="' + (4 + 12 * Math.sqrt(c.n / mxn)) + '" fill="var(--accent)" fill-opacity=".75" stroke="var(--ink)" stroke-width="1"><title>' + c.n + ' cases: given ' + pc(c.avgPred) + ', won ' + pc(c.actual) + '</title></circle>'; });
-        g += '<text x="' + (x0 + sw / 2) + '" y="' + (H - 2) + '" text-anchor="middle" font-size="12" fill="var(--muted)">Win chance given</text><text transform="translate(12,' + (y0 + sh / 2) + ') rotate(-90)" text-anchor="middle" font-size="12" fill="var(--muted)">Actually won</text>';
-        cs.innerHTML = g;
-      };
-      if (ro) ro.disconnect(); ro = new ResizeObserver(drawCal); ro.observe(cs);
     } else if (view === 'champs') {
       var c14 = champ14(), CH = X.champions.concat(c14 ? [c14] : []);
       var h = '<section class="panel"><h2>Champions and their odds</h2><div class="scroll"><table class="dt"><thead><tr><th>#</th><th>Champion</th><th class="n">Points</th><th class="n">Margin</th><th class="n">Lowest win chance</th><th class="n">After game</th><th class="n">Favourite for good from game</th><th class="n">Lowest place</th></tr></thead><tbody>';
@@ -1194,7 +1200,7 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
     } else if (view === 'adraft') {
       body.innerHTML = dfView(); dfWire();
     } else if (view === 'momentum') {
-      body.innerHTML = momView();
+      body.innerHTML = momView(); calWire(FX().aggregate);
       body.querySelectorAll('.seg2 button[data-mo]').forEach(function (bt) { bt.addEventListener('click', function () { moSide = bt.getAttribute('data-mo'); show(); }); });
     } else if (view === 'gameodds') {
       body.innerHTML = goView();

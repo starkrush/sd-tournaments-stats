@@ -1081,7 +1081,7 @@ function createSim(cfg) {
     return { lo: lo, hi: hi };
   }
   function markCell(lo, hi, from, to, inner) {
-    if (lo >= from && hi <= to) return '<span class="mk ok" title="Confirmed: no result still to play can change this">✓</span>' + inner;
+    if (lo >= from && hi <= to) return '<span class="mk ok" title="Confirmed: no result still to play can change this">✓</span>';
     if (hi < from || lo > to) return '<span class="mk no" title="Eliminated: no result still to play can reach this">✗</span>';
     return inner;
   }
