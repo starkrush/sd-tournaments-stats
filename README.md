@@ -44,10 +44,17 @@ Past SH tournaments (#1 to #16) are built by hand, since they no longer change: 
 - `archive/data/sh/names_cross.csv` is the owner's SH -> Avalon name list; "yes" rows become `cross` in sh.json.
 - `python3 -I archive/build/sh_extra.py` reads MVP, Dark Horse and organisers (global sheet, Global tab) and every tournament's
   Fantasy League tab (SH #6 on) into `archive/data/sh/extra.json`; sh_build.py adds them (names mapped to current names).
-- Odds after every game: `node archive/build/sh_hist.js archive/sh.json archive/data/sh/hist.json 200000` (about 3 minutes),
-  then sh_build.py again to merge it. Only tournaments with points for every game get odds (#6, #8, #11, #12, #14, #15, #16).
-  Model: each game 3 random teams are the Fascist side, which wins at the all-SH rate; winners score the game's points
-  (split parts separately); ties on wins; the gap between the sheet's totals and the game rows comes off after the last game.
+- `python3 -I archive/build/sh_tabs.py [--cache DIR]` reads each tournament sheet's own tabs into `archive/data/sh/tabs.json`:
+  every team tab's points per player per game (summed per team: the team's points per game, deductions included; #16 from
+  its Schedule + Games tab), draft rounds (#10 to #13; pick = snake draft in team-tab order) or picks (#14, #15), team colours
+  (Leaderboard name cells) and dates where a sheet gives them (#5, #6, #11 to #13; year from the weekday). sh_build.py turns
+  them into `tp` (team points per game), `gs` (scoring per game: a win's points, or for a split game the points for winning
+  c parts, the sheets' 1/2/4 then 1/3/5 rule), filled game points, deductions (negative differences; games where the
+  team tabs and the global game rows disagree both ways are left out) and `draft`.
+- Odds after every game: `node archive/build/sh_hist.js archive/sh.json archive/data/sh/hist.json 200000` (about 6 minutes),
+  then sh_build.py again to merge it. Model: each game 3 random teams are the Fascist side, which wins at the all-SH rate;
+  winners score by `gs`; actual points from `tp`; ties on wins; any gap to the sheet's totals comes off after the last game.
+- Order: sh_norm.py, sh_extra.py, sh_tabs.py, sh_build.py, sh_hist.js, sh_build.py.
 
 ## New tournament
 1. Edit `sync/config.json`: `"active": true`, new `tournament` number and `sheet_id`. Reset `sync/last.json` to `{"g": 0, "pts": null}`.

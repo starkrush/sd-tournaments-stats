@@ -3,11 +3,14 @@
 # archive/data/sh/verify.json lists each difference. Bonus games (mode BD) are listed but left out of every count,
 # as the sheet does. Name matches to Avalon (the "cross" map) come from archive/data/sh/names_cross.csv ("yes" rows).
 # usage: python3 -I archive/build/sh_build.py
-import csv, json, os, re
+import collections, csv, json, os, re
 from fractions import Fraction as Fr
 B = os.path.dirname(os.path.abspath(__file__)); A = os.path.dirname(B); D = os.path.join(A, 'data', 'sh')
 games = json.load(open(os.path.join(D, 'games.json'))); sheet = json.load(open(os.path.join(D, 'sheet.json')))
 SP = sheet['players']
+def fnum_(s):
+    try: return float(str(s).strip())
+    except ValueError: return None
 def num(f): f = Fr(f).limit_denominator(1000); return int(f) if f.denominator == 1 else round(float(f), 4)
 key = lambda s: re.sub(r'[^\w]', '', s.lower())
 BASE = {'R': 'Regular', 'S': 'Special', 'Si': 'Silent', 'Ra': 'Rapid', 'VC': 'Voice Chat', 'Bl': 'Blitz', 'Bu': 'Bullet',
@@ -121,11 +124,101 @@ if os.path.exists(xp):
     for n, f in X['fantasy'].items():
         if 'sh' + n not in out['tournaments']: continue
         out['tournaments']['sh' + n]['fantasy'] = {'opt': f['opt'], 'rows': [[r['place'], pname(r['drafter']), r['team'], r['games'], r['wins'], r['pts']] for r in f['rows']]}
+# the tournament sheets' own tabs (sh_tabs.py): team colours, dates, each team's points per game (which fill the game rows'
+# points where the sheet's game tab has none, and show the deductions), and draft rounds or picks
+tp_ = os.path.join(D, 'tabs.json')
+if os.path.exists(tp_):
+    TB = json.load(open(tp_))
+    MONS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+    def dfmt(a, b):
+        y0, m0, d0 = map(int, a.split('-')); y1, m1, d1 = map(int, b.split('-'))
+        return '%d %s%s to %d %s %d' % (d0, MONS[m0 - 1], (' %d' % y0) if y0 != y1 else '', d1, MONS[m1 - 1], y1)
+    for n, o in TB.items():
+        tr = out['tournaments'].get('sh' + n)
+        if not tr: continue
+        for i, c in o['colours'].items(): tr['teams'][int(i)]['color'] = c
+        if o.get('dates'): tr['dates'] = dfmt(*o['dates'])
+        raw = {}
+        for tm in sheet['teams'][n]['teams']:
+            for r in tm['roster']: raw[r['raw'].strip().lower()] = r['name']
+        rost = {key(r['name']): r['name'] for tm in sheet['teams'][n]['teams'] for r in tm['roster'] if r['name']}
+        rost.update({key(r['raw']): r['name'] for tm in sheet['teams'][n]['teams'] for r in tm['roster'] if r['name']})
+        def nm(x):
+            x = re.sub(r'\s*\((C|VC)\)\s*$', '', x).strip()
+            return raw.get(x.lower()) or rost.get(key(x)) or pname(x)
+        # draft: picks as listed (SH #14 on), or rounds of a snake draft in team-tab order (team 1 picks first in round 1)
+        dr = []
+        N = len(tr['teams'])
+        for i, x in o['teams'].items():
+            if not x.get('draft'): continue
+            for p_, r_ in x['players']:
+                if r_ == 'C': dr.append([0, nm(p_), int(i), 0]); continue
+                v = fnum_(r_)
+                if v is None: continue
+                if x['draft'] == 'pick': dr.append([int(v), nm(p_), int(i), (int(v) - 1) // N + 1])
+                else: r = int(v); k = int(i) + 1; dr.append([(r - 1) * N + (k if r % 2 else N + 1 - k), nm(p_), int(i), r])
+        if dr: tr['draft'] = sorted(dr, key=lambda x: (x[0], x[2]))
+        # points per game for every team, when every team has a tab
+        if len(o['teams']) != N: continue
+        games_ = [g for g in tr['games'] if not g.get('bonus')]
+        bases = []
+        for g in games_:
+            b = str(g['g']).split('.')[0]
+            if b not in bases: bases.append(b)
+        if not all(b in o['teams'][str(i)]['games'] or b in o['teams'].get(i, {}).get('games', {}) for i in range(N) for b in bases[:1]): continue
+        tpts = {b: [o['teams'][str(i)]['games'].get(b, 0) for i in range(N)] for b in bases}
+        tr['tp'] = tpts
+        # scoring per game: a single game's points for a win, or for a split game (3 or 4 parts) the points for winning
+        # c of its parts (the sheets' 1/2/4 and later 1/3/5 rule, 1/3/5/8 for 4 parts), as the team tabs show them
+        info = {}
+        for b in bases:
+            parts = [g for g in games_ if str(g['g']).split('.')[0] == b]
+            won = [0] * N
+            for g in parts:
+                for sl in g['slots']:
+                    if sl['t'] is not None and (sl['r'] == 'L') == (g['win'] == 'L'): won[sl['t']] += 1
+            info[b] = (parts, won)
+        obs = collections.defaultdict(collections.Counter)
+        for b, (parts, won) in info.items():
+            if len(parts) > 1:
+                for i in range(N): obs[(len(parts), won[i])][tpts[b][i]] += 1
+        old_rule = any(c.most_common(1)[0][0] == 2 for (m, w), c in obs.items() if m == 3 and w == 2)
+        DEF = {3: [0, 1, 2, 4] if old_rule else [0, 1, 3, 5], 4: [0, 1, 3, 5, 8]}
+        gs, ded, timed = {}, [0] * N, []
+        for b, (parts, won) in info.items():
+            m = len(parts)
+            if m == 1:
+                pv = parts[0]['pts']
+                if pv is None:
+                    c = collections.Counter(tpts[b][i] for i in range(N) if won[i] and tpts[b][i] > 0)
+                    if not c: continue
+                    pv = parts[0]['pts'] = c.most_common(1)[0][0]
+                gs[b] = [pv]; exp = [pv * won[i] for i in range(N)]
+            else:
+                tbl = [obs[(m, c)].most_common(1)[0][0] if obs[(m, c)] else (DEF.get(m) or [0] * (m + 1))[c] for c in range(m + 1)]
+                gs[b] = tbl; exp = [tbl[won[i]] for i in range(N)]
+                for g in parts:
+                    if g['pts'] is None: g['pts'] = num(Fr(tbl[m]).limit_denominator(12) / m)
+            # a negative difference is a deduction; a game with a positive one too is a mismatch between the global
+            # sheet's game rows and the team tabs (e.g. roles recorded differently), not a deduction
+            dd = [round(tpts[b][i] - exp[i], 3) for i in range(N)]
+            if any(x > 0.02 for x in dd) and any(x < -0.02 for x in dd): continue
+            for i in range(N):
+                if abs(dd[i]) > 0.02: ded[i] += dd[i]; timed.append([i, b, dd[i]])
+        # a team whose differences cancel out (points recorded a game early or late) has no deduction
+        ded = [round(x, 3) if x < -0.02 else 0 for x in ded]
+        timed = [x for x in timed if ded[x[0]] and x[2] < 0]
+        tr['gs'] = gs
+        for i, tm in enumerate(tr['teams']):
+            gap = round((tm['pts'] or 0) - sum(tpts[b][i] for b in bases), 3) if tm['pts'] is not None else 0
+            tot = round(ded[i] + gap, 3)
+            tm['ded'] = round(ded[i] + min(0, gap), 3) or None
+        if timed: tr['dedG'] = timed
 hp = os.path.join(D, 'hist.json')
 if os.path.exists(hp):
     H = json.load(open(hp)); out['pF'] = H['pF']; out['sims'] = H['sims']
     for T, h in H['t'].items():
-        if T in out['tournaments']: out['tournaments'][T].update({'hist': h['hist'], 'gap': h['ded'], 'scoring': h['scoring']})
+        if T in out['tournaments']: out['tournaments'][T].update({'hist': h['hist']})
 gaps = {(T, i): tm.pop('_gap') for T, tr in out['tournaments'].items() for i, tm in enumerate(tr['teams']) if '_gap' in tm}
 json.dump(out, open(os.path.join(A, 'sh.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 

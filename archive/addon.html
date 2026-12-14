@@ -412,11 +412,11 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
     players: [['lead', 'Leaderboards'], ['aplayers', 'Players'], ['profile', 'Player profile'], ['h2h', 'Head to head'], ['coach', 'Coaching'], ['afantasy', 'Fantasy']],
     nerdy: [['overall', 'Overall'], ['momentum', 'Momentum'], ['gameodds', 'Odds vs results'], ['misc', 'Rare streaks'], ['adraft', 'Draft']]
   };
-  /* Secret Hitler on its own: no draft tab (no draft orders yet), and a game modes tab */
+  /* Secret Hitler on its own: the same tabs, plus Game modes */
   var SHGRP = {
     teams: [['hof', 'Hall of Fame'], ['champs', 'Champions'], ['near', 'Near misses'], ['tourns', 'Tournaments'], ['teams', 'Teams']],
     players: [['lead', 'Leaderboards'], ['aplayers', 'Players'], ['profile', 'Player profile'], ['h2h', 'Head to head'], ['coach', 'Coaching'], ['afantasy', 'Fantasy']],
-    nerdy: [['overall', 'Overall'], ['momentum', 'Momentum'], ['gameodds', 'Odds vs results'], ['misc', 'Rare streaks'], ['modes', 'Game modes']]
+    nerdy: [['overall', 'Overall'], ['momentum', 'Momentum'], ['gameodds', 'Odds vs results'], ['misc', 'Rare streaks'], ['adraft', 'Draft'], ['modes', 'Game modes']]
   };
   function GR() { return GAME === 'sh' ? SHGRP : GRP; }
   var GRPT = { teams: 'teams and Hall of Fame', players: 'players', nerdy: 'nerdy stats' }, lastV = {};
