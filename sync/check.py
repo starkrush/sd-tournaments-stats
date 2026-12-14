@@ -35,6 +35,8 @@ if new or force:
     auto = not (test and cfg.get('test_autoreload') is False)
     js = open(os.path.join(S, 'refresh.js'), encoding='utf-8').read().replace('__VER__', ver).replace('__AUTO__', 'true' if auto else 'false')
     poll = '<script>\n' + js + '</script>\n'
+    if cfg.get('feedback_url'):
+        poll += '<script>\n' + open(os.path.join(S, 'feedback.js'), encoding='utf-8').read().replace('__FEEDBACK_URL__', cfg['feedback_url']) + '</script>\n'
     if test:
         poll += ("<div style='position:fixed;left:0;right:0;top:0;z-index:9998;background:#b91c1c;color:#fff;text-align:center;"
                  "font:700 13px system-ui,sans-serif;padding:4px'>TEST COPY: fed from a test copy of the sheet, not the real page</div>\n")

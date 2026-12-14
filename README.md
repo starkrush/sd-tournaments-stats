@@ -26,3 +26,8 @@ Set `"active": false` in `sync/config.json`. Paused runs exit in seconds.
 
 ## Rebuild by hand
 Actions > sync > Run workflow, tick "force".
+
+## Feedback
+The page's "Feedback" button (shown once `feedback_url` is set in `sync/config.json`) posts to a Google Apps Script
+web app (`feedback/Code.gs`) owned by the site owner, which appends rows to the "Avalon odds page - feedback inbox"
+Google Sheet. No login for viewers. Honeypot field, 2000-character cap, 3 sends per 10 minutes per browser, 40 per 10 minutes overall.
