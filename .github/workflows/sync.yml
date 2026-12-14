@@ -1,39 +1,37 @@
-# Pulls the tournament sheet, and when a new game is finished reruns the odds,
-# commits the rebaked page and redeploys GitHub Pages. Nothing is committed or deployed otherwise.
-# Triggers: an outside timer (cron-job.org -> workflow_dispatch), GitHub's own schedule as a fallback,
-# or "Run workflow" by hand (tick "force" to rebuild the site without a new game).
+# Watches the tournament sheet. An hourly run stays up for about 55 minutes and checks the sheet every minute;
+# when a new game is finished it reruns the odds, commits the rebaked page and redeploys GitHub Pages, then starts
+# a fresh run to keep watching. Nothing is committed or deployed when nothing is new.
+# Paused while sync/config.json has "active": false (each hourly run then exits in seconds).
+# A run also stops early when no game is due and the next one starts more than an hour away.
+# "Run workflow" by hand with "force" ticked rebuilds and redeploys the site once, even if paused.
 name: sync
 on:
+  schedule:
+    - cron: '0 * * * *'
   workflow_dispatch:
     inputs:
       force:
-        description: Rebuild and redeploy the site even if no new game is in
+        description: Rebuild and redeploy the site once, even if no new game is in
         type: boolean
         default: false
-  repository_dispatch:
-    types: [sync]
-  schedule:
-    - cron: '*/10 * * * *'
 concurrency:
   group: sync
   cancel-in-progress: false
 permissions:
   contents: write
 jobs:
-  sync:
+  watch:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 60
     outputs:
-      deploy: ${{ steps.check.outputs.deploy }}
+      deploy: ${{ steps.loop.outputs.deploy }}
+      again: ${{ steps.loop.outputs.again }}
     steps:
       - uses: actions/checkout@v7
       - name: Active?
         id: cfg
         run: |
           python3 -c "import json;c=json.load(open('sync/config.json'));print('active='+str(c['active']).lower());print('sheet='+c['sheet_id'])" >> "$GITHUB_OUTPUT"
-      - name: Download the sheet
-        if: steps.cfg.outputs.active == 'true' || inputs.force
-        run: curl -fsSL --retry 2 -o /tmp/s.xlsx "https://docs.google.com/spreadsheets/d/${{ steps.cfg.outputs.sheet }}/export?format=xlsx"
       - uses: actions/setup-python@v7
         if: steps.cfg.outputs.active == 'true' || inputs.force
         with:
@@ -43,35 +41,61 @@ jobs:
         run: |
           python -m pip install --quiet openpyxl
           npm ci --prefix tools --silent
-      - name: Check and rebuild
-        id: check
+      - name: Check the sheet every minute
+        id: loop
         if: steps.cfg.outputs.active == 'true' || inputs.force
+        env:
+          SHEET: ${{ steps.cfg.outputs.sheet }}
+          FORCE: ${{ inputs.force && '--force' || '' }}
         run: |
-          out=$(python -I sync/check.py /tmp/s.xlsx ${{ inputs.force && '--force' || '' }})
-          echo "$out"
-          act=$(echo "$out" | python3 -c "import sys,json;print(json.load(sys.stdin)['action'])")
-          if [ "$act" = publish ] || [ "$act" = rebuild ]; then echo deploy=true >> "$GITHUB_OUTPUT"; fi
-          if [ "$act" = publish ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add sync/last.json page/index.html page/tabs.js
-            git commit -q -m "Game $(echo "$out" | python3 -c "import sys,json;print(json.load(sys.stdin)['g'])") synced"
-            git push -q
-          fi
+          end=$((SECONDS + 55*60))
+          while :; do
+            if curl -fsSL --retry 2 -o /tmp/s.xlsx "https://docs.google.com/spreadsheets/d/$SHEET/export?format=xlsx"; then
+              out=$(python -I sync/check.py /tmp/s.xlsx $FORCE) || out='{"action":"error"}'
+              echo "$(date -u +%H:%M) $out"
+              act=$(echo "$out" | python -c "import sys,json;print(json.load(sys.stdin)['action'])")
+              if [ "$act" = publish ] || [ "$act" = rebuild ]; then
+                echo deploy=true >> "$GITHUB_OUTPUT"
+                if [ "$act" = publish ]; then
+                  git config user.name "github-actions[bot]"
+                  git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                  git add sync/last.json page/index.html page/tabs.js
+                  git commit -q -m "Game $(echo "$out" | python -c "import sys,json;print(json.load(sys.stdin)['g'])") synced"
+                  git push -q
+                  [ -z "$FORCE" ] && echo again=true >> "$GITHUB_OUTPUT"
+                fi
+                break
+              fi
+              [ "$act" = done ] && { echo "All games done."; break; }
+              idle=$(echo "$out" | python -c "import sys,json,time;o=json.load(sys.stdin);n=o.get('nextAt');print('yes' if not o.get('due') and not o.get('partial') and n and n-time.time()>3900 else 'no')")
+              [ "$idle" = yes ] && { echo "Next game is over an hour away; stopping until the next hourly run."; break; }
+            else
+              echo "$(date -u +%H:%M) sheet download failed"
+            fi
+            [ -n "$FORCE" ] && break
+            [ $SECONDS -ge $end ] && break
+            sleep 60
+          done
       - uses: actions/upload-pages-artifact@v5
-        if: steps.check.outputs.deploy == 'true'
+        if: steps.loop.outputs.deploy == 'true'
         with:
           path: site
   deploy:
-    needs: sync
-    if: needs.sync.outputs.deploy == 'true'
+    needs: watch
+    if: needs.watch.outputs.deploy == 'true'
     runs-on: ubuntu-latest
     permissions:
       pages: write
       id-token: write
+      actions: write
     environment:
       name: github-pages
       url: ${{ steps.d.outputs.page_url }}
     steps:
       - id: d
         uses: actions/deploy-pages@v5
+      - name: Keep watching
+        if: needs.watch.outputs.again == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/sync.yml/dispatches" -f ref=main
