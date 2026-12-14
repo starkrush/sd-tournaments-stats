@@ -1,5 +1,5 @@
-// Injected by check.py on the real page only (not the /test/ copy). Google Analytics 4 behind a cookie banner:
-// nothing is loaded from Google and no cookie is set until the visitor presses Accept. The choice is kept in
+// Injected by check.py on the real page only (not the /test/ copy). Google Analytics 4 behind a cookie banner for
+// UK/European time zones: there nothing is loaded from Google and no cookie is set until the visitor presses Accept. The choice is kept in
 // localStorage and can be changed from "Cookie preferences" in the settings (gear) panel.
 // Events: page view (not for the page's own auto-reloads), view_tab, select_mode, select_tournament, change_setting,
 // open_settings, feedback_open, feedback_send. No player names, free text or other personal data are sent.
@@ -95,10 +95,18 @@
   }, true);
   document.addEventListener('submit', function (e) { if (e.target.closest && e.target.closest('.fb-dlg')) ev('feedback_send'); }, true);
 
+  // The banner is asked only where the device is set to a UK/European time zone (GitHub Pages cannot tell the country);
+  // elsewhere GA loads straight away. An unknown time zone gets the banner, to be safe.
+  function europe() {
+    var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    if (!tz) return true;
+    return /^(Europe\/|GB|Eire|WET|CET|MET|EET)/.test(tz) ||
+      /^(Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe|Faeroe)|Asia\/(Nicosia|Famagusta)|Arctic\/Longyearbyen)$/.test(tz);
+  }
   function start() {
     addPref();
     var c = get();
-    if (c === 'yes') load(); else if (c !== 'no') show();
+    if (c === 'yes' || (!c && !europe())) load(); else if (c !== 'no') show();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
