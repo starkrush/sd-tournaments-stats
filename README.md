@@ -25,7 +25,7 @@ GitHub's own schedule (every 10 minutes here) often runs late, so an outside tim
 1. GitHub: Settings > Developer settings > Personal access tokens > Fine-grained tokens > Generate new token.
    Repository access: Only select repositories > this repo. Permissions: Repository > Actions: Read and write. Nothing else.
 2. cron-job.org (free account): Create cronjob.
-   - URL: `https://api.github.com/repos/<owner>/<repo>/actions/workflows/sync.yml/dispatches`
+   - URL: `https://api.github.com/repos/starkrush/sd-tournaments-stats/actions/workflows/sync.yml/dispatches`
    - Schedule: every 2 minutes (limit it to game days/hours if you like).
    - Advanced: request method POST; headers `Authorization: Bearer <token>`, `Accept: application/vnd.github+json`,
      `X-GitHub-Api-Version: 2022-11-28`; request body `{"ref":"main"}`.
