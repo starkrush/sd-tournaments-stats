@@ -1,0 +1,5503 @@
+{
+ "hof": {
+  "1": {
+   "mvp": "imbapingu",
+   "darkHorse": "Artzy"
+  },
+  "2": {
+   "mvp": "Enokii / Rando / Jimmy",
+   "darkHorse": "Enokii"
+  },
+  "3": {
+   "mvp": "imbapingu",
+   "darkHorse": "EnderSH"
+  },
+  "4": {
+   "mvp": "TheJustStopO",
+   "darkHorse": "Chopin"
+  },
+  "5": {
+   "mvp": "imbapingu",
+   "darkHorse": "JusNextLib"
+  },
+  "6": {
+   "mvp": "LyingLizard",
+   "darkHorse": "wowest"
+  },
+  "7": {
+   "mvp": "imbapingu",
+   "darkHorse": "FacismSux"
+  },
+  "8": {
+   "mvp": "siegjimmy",
+   "darkHorse": "Joan"
+  },
+  "9": {
+   "mvp": "RyanLockwood",
+   "darkHorse": "NotAPrincePerry"
+  },
+  "10": {
+   "mvp": "nooooothitler",
+   "darkHorse": "aziza"
+  },
+  "11": {
+   "mvp": "near1337",
+   "darkHorse": "prza"
+  },
+  "12": {
+   "mvp": "Tyrrox",
+   "darkHorse": "abmtreaty"
+  },
+  "13": {
+   "mvp": "TheJustStopO",
+   "darkHorse": "skinnyjosh"
+  },
+  "14": {
+   "mvp": "nvassOG",
+   "darkHorse": "furrykef"
+  },
+  "15": {
+   "mvp": "hannah8",
+   "darkHorse": "anna"
+  },
+  "16": {
+   "mvp": "gamesolver / Maximovic96",
+   "darkHorse": "payforelo"
+  }
+ },
+ "org": {
+  "1": "Jules",
+  "2": "Jules",
+  "3": "Jules",
+  "4": "Jules",
+  "5": "Jules",
+  "6": "Jules",
+  "7": "Jules with Lemarcus",
+  "8": "Jules",
+  "9": "Jules with Bruno",
+  "10": "Jules with Bruno, Rose",
+  "11": "Lemarcus with Rose",
+  "12": "Anji with Rose",
+  "13": "Anji with Rose",
+  "14": "Anji",
+  "15": "Anji with SadNixon",
+  "16": "Anji with SadNixon"
+ },
+ "fantasy": {
+  "6": {
+   "rows": [
+    {
+     "drafter": "Starkrush",
+     "team": "Team Starkrush",
+     "pts": 143,
+     "games": 64,
+     "wins": 39.33,
+     "place": 1
+    },
+    {
+     "drafter": "durrr",
+     "team": "Lazyfas",
+     "pts": 136,
+     "games": 64,
+     "wins": 36.67,
+     "place": 2
+    },
+    {
+     "drafter": "Morientes",
+     "team": "Panatha",
+     "pts": 135,
+     "games": 66,
+     "wins": 35.67,
+     "place": 3
+    },
+    {
+     "drafter": "Lobster",
+     "team": "Libstar",
+     "pts": 131,
+     "games": 69,
+     "wins": 35.33,
+     "place": 4
+    },
+    {
+     "drafter": "ray",
+     "team": "professional fantasy sh player",
+     "pts": 130,
+     "games": 65,
+     "wins": 35.33,
+     "place": 5
+    },
+    {
+     "drafter": "LyingLizard",
+     "team": "Lizard's Wizards",
+     "pts": 129,
+     "games": 65,
+     "wins": 34.0,
+     "place": 6
+    },
+    {
+     "drafter": "sidewalkill",
+     "team": "Sides Brides",
+     "pts": 126,
+     "games": 63,
+     "wins": 34.67,
+     "place": 7
+    },
+    {
+     "drafter": "Tyrrox",
+     "team": "First We Surf The Sea, Then We Get SE",
+     "pts": 126,
+     "games": 64,
+     "wins": 34.0,
+     "place": 7
+    },
+    {
+     "drafter": "rsarvar1a",
+     "team": "The Presumably Spherical Cows",
+     "pts": 126,
+     "games": 64,
+     "wins": 33.33,
+     "place": 7
+    },
+    {
+     "drafter": "benjamin172",
+     "team": "I'm too rusty to think of a name",
+     "pts": 125,
+     "games": 63,
+     "wins": 32.67,
+     "place": 10
+    },
+    {
+     "drafter": "imbapingu",
+     "team": "DreamWithPingers",
+     "pts": 125,
+     "games": 66,
+     "wins": 32.67,
+     "place": 10
+    },
+    {
+     "drafter": "0livier",
+     "team": "Can't Stop Pingu",
+     "pts": 124,
+     "games": 63,
+     "wins": 34.33,
+     "place": 12
+    },
+    {
+     "drafter": "GioIzHawt",
+     "team": "Robby I Love You",
+     "pts": 124,
+     "games": 61,
+     "wins": 32.33,
+     "place": 12
+    },
+    {
+     "drafter": "mochi",
+     "team": "Cuties",
+     "pts": 123,
+     "games": 63,
+     "wins": 33.67,
+     "place": 14
+    },
+    {
+     "drafter": "SecretJeb",
+     "team": "Better Than Please Clap",
+     "pts": 121,
+     "games": 62,
+     "wins": 34.0,
+     "place": 15
+    },
+    {
+     "drafter": "Jay",
+     "team": "Banu",
+     "pts": 121,
+     "games": 61,
+     "wins": 33.67,
+     "place": 15
+    },
+    {
+     "drafter": "themeeman",
+     "team": "The Pro Triangle",
+     "pts": 121,
+     "games": 63,
+     "wins": 33.0,
+     "place": 15
+    },
+    {
+     "drafter": "007Fashdusa",
+     "team": "007 Fashdusa Gods",
+     "pts": 120,
+     "games": 61,
+     "wins": 32.33,
+     "place": 18
+    },
+    {
+     "drafter": "anna",
+     "team": "the p word club",
+     "pts": 120,
+     "games": 60,
+     "wins": 31.67,
+     "place": 18
+    },
+    {
+     "drafter": "Iconic",
+     "team": "Iconic's Fantasy Draft Team",
+     "pts": 120,
+     "games": 62,
+     "wins": 31.67,
+     "place": 18
+    },
+    {
+     "drafter": "bario",
+     "team": "Ninja School Dropouts",
+     "pts": 118,
+     "games": 62,
+     "wins": 31.67,
+     "place": 21
+    },
+    {
+     "drafter": "DustCultivation",
+     "team": "Generic Name",
+     "pts": 117,
+     "games": 62,
+     "wins": 32.0,
+     "place": 22
+    },
+    {
+     "drafter": "akaIi",
+     "team": "WE WON",
+     "pts": 117,
+     "games": 66,
+     "wins": 31.67,
+     "place": 22
+    },
+    {
+     "drafter": "COCdumby",
+     "team": "GG GET WREKTED",
+     "pts": 117,
+     "games": 65,
+     "wins": 31.33,
+     "place": 22
+    },
+    {
+     "drafter": "acro",
+     "team": "Soccer Moms",
+     "pts": 116,
+     "games": 66,
+     "wins": 31.33,
+     "place": 25
+    },
+    {
+     "drafter": "MontyJava",
+     "team": "for Jeff",
+     "pts": 116,
+     "games": 59,
+     "wins": 31.33,
+     "place": 25
+    },
+    {
+     "drafter": "GodMedusa",
+     "team": "Cream Dream Team",
+     "pts": 116,
+     "games": 64,
+     "wins": 31.0,
+     "place": 25
+    },
+    {
+     "drafter": "Revolution",
+     "team": "PRO LIONS",
+     "pts": 115,
+     "games": 62,
+     "wins": 33.33,
+     "place": 28
+    },
+    {
+     "drafter": "ingenue",
+     "team": "vroom vroom",
+     "pts": 115,
+     "games": 64,
+     "wins": 30.67,
+     "place": 28
+    },
+    {
+     "drafter": "johnscoutman",
+     "team": "joe",
+     "pts": 115,
+     "games": 64,
+     "wins": 30.67,
+     "place": 28
+    },
+    {
+     "drafter": "NotKexhiluz",
+     "team": "Sexy Kexys",
+     "pts": 115,
+     "games": 61,
+     "wins": 30.67,
+     "place": 28
+    },
+    {
+     "drafter": "Reich",
+     "team": "The Winrate Brigade",
+     "pts": 115,
+     "games": 60,
+     "wins": 30.33,
+     "place": 28
+    },
+    {
+     "drafter": "Maximovic96",
+     "team": "Maxis Monsters",
+     "pts": 114,
+     "games": 64,
+     "wins": 30.67,
+     "place": 33
+    },
+    {
+     "drafter": "Neknobz",
+     "team": "The Rockets",
+     "pts": 114,
+     "games": 62,
+     "wins": 30.67,
+     "place": 33
+    },
+    {
+     "drafter": "bubsidos",
+     "team": "Five-Color Good Stuff",
+     "pts": 113,
+     "games": 66,
+     "wins": 32.67,
+     "place": 35
+    },
+    {
+     "drafter": "casdude",
+     "team": "stacked team",
+     "pts": 113,
+     "games": 57,
+     "wins": 30.33,
+     "place": 35
+    },
+    {
+     "drafter": "kokain",
+     "team": "Ego",
+     "pts": 113,
+     "games": 64,
+     "wins": 30.33,
+     "place": 35
+    },
+    {
+     "drafter": "nooooot",
+     "team": "fantasy team with no name",
+     "pts": 113,
+     "games": 61,
+     "wins": 30.33,
+     "place": 35
+    },
+    {
+     "drafter": "Wrath",
+     "team": "Star's Galaxy",
+     "pts": 112,
+     "games": 63,
+     "wins": 29.33,
+     "place": 39
+    },
+    {
+     "drafter": "Paz10",
+     "team": "Heiling and Nailing",
+     "pts": 111,
+     "games": 63,
+     "wins": 29.33,
+     "place": 40
+    },
+    {
+     "drafter": "Nyan",
+     "team": "Secret Merlin",
+     "pts": 111,
+     "games": 62,
+     "wins": 29.0,
+     "place": 40
+    },
+    {
+     "drafter": "jqde",
+     "team": "PAWnS OF SHERLOCK THE CAT",
+     "pts": 110,
+     "games": 61,
+     "wins": 30.33,
+     "place": 42
+    },
+    {
+     "drafter": "BBQ",
+     "team": "barbecues",
+     "pts": 110,
+     "games": 60,
+     "wins": 29.67,
+     "place": 42
+    },
+    {
+     "drafter": "Star",
+     "team": "Shooting Stars",
+     "pts": 110,
+     "games": 64,
+     "wins": 29.67,
+     "place": 42
+    },
+    {
+     "drafter": "godhemzelve",
+     "team": "I am fucking owl",
+     "pts": 108,
+     "games": 63,
+     "wins": 29.33,
+     "place": 45
+    },
+    {
+     "drafter": "Aibohphobia",
+     "team": "Owo",
+     "pts": 108,
+     "games": 57,
+     "wins": 29.0,
+     "place": 45
+    },
+    {
+     "drafter": "jamers",
+     "team": "bunch of jerks",
+     "pts": 108,
+     "games": 60,
+     "wins": 29.0,
+     "place": 45
+    },
+    {
+     "drafter": "Charles101",
+     "team": "Real Carl Boy",
+     "pts": 108,
+     "games": 62,
+     "wins": 28.33,
+     "place": 45
+    },
+    {
+     "drafter": "Zfactor1",
+     "team": "zfacticality",
+     "pts": 108,
+     "games": 59,
+     "wins": 28.33,
+     "place": 45
+    },
+    {
+     "drafter": "Hamburgers",
+     "team": "Heil Hamburgers",
+     "pts": 107,
+     "games": 62,
+     "wins": 29.0,
+     "place": 50
+    },
+    {
+     "drafter": "abmtreaty",
+     "team": "UwU",
+     "pts": 107,
+     "games": 63,
+     "wins": 27.67,
+     "place": 50
+    },
+    {
+     "drafter": "Deci",
+     "team": "Veterans",
+     "pts": 105,
+     "games": 63,
+     "wins": 29.67,
+     "place": 52
+    },
+    {
+     "drafter": "Preeki",
+     "team": "Shut Up and Ja!",
+     "pts": 105,
+     "games": 62,
+     "wins": 29.67,
+     "place": 52
+    },
+    {
+     "drafter": "secretwoa",
+     "team": "The T-Spinnahs",
+     "pts": 105,
+     "games": 61,
+     "wins": 28.33,
+     "place": 52
+    },
+    {
+     "drafter": "ImAnAnt",
+     "team": "The anthill",
+     "pts": 105,
+     "games": 61,
+     "wins": 27.67,
+     "place": 52
+    },
+    {
+     "drafter": "FacismSux",
+     "team": "The Unstoppables",
+     "pts": 104,
+     "games": 61,
+     "wins": 29.67,
+     "place": 56
+    },
+    {
+     "drafter": "SaxJon",
+     "team": "Jonathan's Saxophones",
+     "pts": 104,
+     "games": 62,
+     "wins": 29.0,
+     "place": 56
+    },
+    {
+     "drafter": "zzRealGrizz",
+     "team": "THE GODS OF OLYMPUS",
+     "pts": 104,
+     "games": 59,
+     "wins": 28.33,
+     "place": 56
+    },
+    {
+     "drafter": "ecana",
+     "team": "no",
+     "pts": 103,
+     "games": 60,
+     "wins": 28.0,
+     "place": 59
+    },
+    {
+     "drafter": "Evan",
+     "team": ":evanlaugh:",
+     "pts": 103,
+     "games": 64,
+     "wins": 28.0,
+     "place": 59
+    },
+    {
+     "drafter": "Joan",
+     "team": "Joaners",
+     "pts": 103,
+     "games": 62,
+     "wins": 27.67,
+     "place": 59
+    },
+    {
+     "drafter": "Rivstar",
+     "team": "Deez nuts",
+     "pts": 103,
+     "games": 59,
+     "wins": 27.0,
+     "place": 59
+    },
+    {
+     "drafter": "Naizea",
+     "team": "MenAreTrash",
+     "pts": 102,
+     "games": 63,
+     "wins": 29.33,
+     "place": 63
+    },
+    {
+     "drafter": "shiro",
+     "team": "TRUE POWER",
+     "pts": 102,
+     "games": 59,
+     "wins": 28.67,
+     "place": 63
+    },
+    {
+     "drafter": "Sharingan",
+     "team": "YEEEEET",
+     "pts": 102,
+     "games": 61,
+     "wins": 28.33,
+     "place": 63
+    },
+    {
+     "drafter": "TanClub",
+     "team": "Hoping for greatness",
+     "pts": 101,
+     "games": 58,
+     "wins": 27.0,
+     "place": 66
+    },
+    {
+     "drafter": "IliaSilantev",
+     "team": "DREAM TEAM",
+     "pts": 99,
+     "games": 62,
+     "wins": 28.33,
+     "place": 67
+    },
+    {
+     "drafter": "Miezko",
+     "team": "Nightmare Ensemble?",
+     "pts": 97,
+     "games": 61,
+     "wins": 26.67,
+     "place": 68
+    },
+    {
+     "drafter": "AvaRG",
+     "team": "iPhone 6s Space Grey 📱",
+     "pts": 96,
+     "games": 62,
+     "wins": 27.33,
+     "place": 69
+    },
+    {
+     "drafter": "Emil",
+     "team": "Team Emil (I'm Lazy)",
+     "pts": 96,
+     "games": 61,
+     "wins": 27.33,
+     "place": 69
+    },
+    {
+     "drafter": "Integrity",
+     "team": "Broken Sleep Schedule",
+     "pts": 96,
+     "games": 59,
+     "wins": 25.67,
+     "place": 69
+    },
+    {
+     "drafter": "Basic Nerd",
+     "team": "Basic Bitches",
+     "pts": 95,
+     "games": 63,
+     "wins": 27.0,
+     "place": 72
+    },
+    {
+     "drafter": "limmer",
+     "team": "we won team",
+     "pts": 95,
+     "games": 60,
+     "wins": 26.33,
+     "place": 72
+    },
+    {
+     "drafter": "RyanLockwood",
+     "team": "sectumsempra",
+     "pts": 94,
+     "games": 65,
+     "wins": 26.0,
+     "place": 74
+    },
+    {
+     "drafter": "ashleyyyyyy",
+     "team": "goat drip",
+     "pts": 93,
+     "games": 60,
+     "wins": 26.33,
+     "place": 75
+    },
+    {
+     "drafter": "Nicomismo",
+     "team": "Nico For Real",
+     "pts": 92,
+     "games": 58,
+     "wins": 26.33,
+     "place": 76
+    },
+    {
+     "drafter": "TheJustStopO",
+     "team": "IT'S COMING HOME",
+     "pts": 92,
+     "games": 61,
+     "wins": 25.0,
+     "place": 76
+    },
+    {
+     "drafter": "shandor",
+     "team": "Rock Out With My Cock Out",
+     "pts": 90,
+     "games": 57,
+     "wins": 25.33,
+     "place": 78
+    }
+   ],
+   "opt": null
+  },
+  "7": {
+   "rows": [
+    {
+     "drafter": "Stabby",
+     "team": "The Sandy Handys",
+     "pts": 142,
+     "games": 52,
+     "wins": 34.3333,
+     "place": 1
+    },
+    {
+     "drafter": "IliaSilantev",
+     "team": "POGTEAM",
+     "pts": 141,
+     "games": 52,
+     "wins": 33.6667,
+     "place": 2
+    },
+    {
+     "drafter": "Starkrush",
+     "team": "manudrown",
+     "pts": 135,
+     "games": 54,
+     "wins": 32.3333,
+     "place": 3
+    },
+    {
+     "drafter": "Tyrrox",
+     "team": "Race Car Fan Club",
+     "pts": 133,
+     "games": 46,
+     "wins": 31,
+     "place": 4
+    },
+    {
+     "drafter": "ambition",
+     "team": "💦 Think Like Water 💦",
+     "pts": 130,
+     "games": 54,
+     "wins": 31,
+     "place": 5
+    },
+    {
+     "drafter": "Manu0204",
+     "team": "The inbetweeners",
+     "pts": 127,
+     "games": 53,
+     "wins": 31.3333,
+     "place": 6
+    },
+    {
+     "drafter": "0livier",
+     "team": "0livier and the Mobless",
+     "pts": 127,
+     "games": 50,
+     "wins": 30.6667,
+     "place": 6
+    },
+    {
+     "drafter": "Zfactor2",
+     "team": "Zfactor is the best drafter ever",
+     "pts": 126,
+     "games": 48,
+     "wins": 31.3333,
+     "place": 8
+    },
+    {
+     "drafter": "SaxJon",
+     "team": "Jonathan's Saxophones",
+     "pts": 125,
+     "games": 49,
+     "wins": 31.3333,
+     "place": 9
+    },
+    {
+     "drafter": "ashleyyyyyy",
+     "team": "my list",
+     "pts": 122,
+     "games": 54,
+     "wins": 31.3333,
+     "place": 10
+    },
+    {
+     "drafter": "jamers",
+     "team": "bad limes",
+     "pts": 121,
+     "games": 49,
+     "wins": 32.6667,
+     "place": 11
+    },
+    {
+     "drafter": "mochi",
+     "team": "we won.",
+     "pts": 121,
+     "games": 47,
+     "wins": 31.6667,
+     "place": 11
+    },
+    {
+     "drafter": "Swolz",
+     "team": "no",
+     "pts": 119,
+     "games": 51,
+     "wins": 30,
+     "place": 13
+    },
+    {
+     "drafter": "NotKexhiluz",
+     "team": "sh is a game for pepeges",
+     "pts": 119,
+     "games": 48,
+     "wins": 29,
+     "place": 13
+    },
+    {
+     "drafter": "Anji",
+     "team": "Sirius Quack and Co.",
+     "pts": 118,
+     "games": 54,
+     "wins": 29.3333,
+     "place": 15
+    },
+    {
+     "drafter": "kokain",
+     "team": "seggs",
+     "pts": 117,
+     "games": 48,
+     "wins": 28.3333,
+     "place": 16
+    },
+    {
+     "drafter": "SourceTa1k",
+     "team": "Children Of The Van",
+     "pts": 115,
+     "games": 52,
+     "wins": 29.3333,
+     "place": 17
+    },
+    {
+     "drafter": "themeeman",
+     "team": "🥀",
+     "pts": 115,
+     "games": 50,
+     "wins": 28,
+     "place": 17
+    },
+    {
+     "drafter": "rsarvar1a",
+     "team": "The Presumably Spherical Cows",
+     "pts": 115,
+     "games": 49,
+     "wins": 27,
+     "place": 17
+    },
+    {
+     "drafter": "skinnyjosh",
+     "team": "Skinny Picks Gud",
+     "pts": 114,
+     "games": 51,
+     "wins": 30.3333,
+     "place": 20
+    },
+    {
+     "drafter": "Bezzo",
+     "team": "Doctor X",
+     "pts": 114,
+     "games": 46,
+     "wins": 30,
+     "place": 20
+    },
+    {
+     "drafter": "SilentChad",
+     "team": "The Libsnakes",
+     "pts": 113,
+     "games": 46,
+     "wins": 28.3333,
+     "place": 22
+    },
+    {
+     "drafter": "JusNextLib",
+     "team": "Uncreative team name",
+     "pts": 113,
+     "games": 49,
+     "wins": 27.6667,
+     "place": 22
+    },
+    {
+     "drafter": "kiaan",
+     "team": "The pharaohs",
+     "pts": 112,
+     "games": 51,
+     "wins": 29,
+     "place": 24
+    },
+    {
+     "drafter": "omichManiac",
+     "team": "obitchManiacs",
+     "pts": 112,
+     "games": 48,
+     "wins": 27.6667,
+     "place": 24
+    },
+    {
+     "drafter": "godhemzelve",
+     "team": "\"team name\"",
+     "pts": 111,
+     "games": 49,
+     "wins": 28.6667,
+     "place": 26
+    },
+    {
+     "drafter": "secretwoa",
+     "team": "cringefuck central",
+     "pts": 110,
+     "games": 53,
+     "wins": 27,
+     "place": 27
+    },
+    {
+     "drafter": "Bremen",
+     "team": "Last Place Best Place",
+     "pts": 109,
+     "games": 47,
+     "wins": 26.3333,
+     "place": 28
+    },
+    {
+     "drafter": "noooothitler",
+     "team": "no",
+     "pts": 109,
+     "games": 49,
+     "wins": 26.3333,
+     "place": 28
+    },
+    {
+     "drafter": "TEA",
+     "team": "Tea Spillers",
+     "pts": 108,
+     "games": 50,
+     "wins": 27.3333,
+     "place": 30
+    },
+    {
+     "drafter": "Kvon",
+     "team": "Kvon's Noob Team™",
+     "pts": 107,
+     "games": 51,
+     "wins": 26.3333,
+     "place": 31
+    },
+    {
+     "drafter": "Maximovic96",
+     "team": "Out on cucu as Hitler",
+     "pts": 107,
+     "games": 55,
+     "wins": 25.3333,
+     "place": 31
+    },
+    {
+     "drafter": "acro",
+     "team": "uwu",
+     "pts": 105,
+     "games": 48,
+     "wins": 26,
+     "place": 33
+    },
+    {
+     "drafter": "LyingLizard",
+     "team": "ratjam fatjam",
+     "pts": 102,
+     "games": 51,
+     "wins": 25.6667,
+     "place": 34
+    },
+    {
+     "drafter": "artzy",
+     "team": "bruh",
+     "pts": 100,
+     "games": 51,
+     "wins": 24.3333,
+     "place": 35
+    },
+    {
+     "drafter": "carlgauss",
+     "team": "NamingFakeThingsIsDumb",
+     "pts": 99,
+     "games": 46,
+     "wins": 25.6667,
+     "place": 36
+    },
+    {
+     "drafter": "Nicomismo",
+     "team": "Nico's Greatest SH Team",
+     "pts": 98,
+     "games": 43,
+     "wins": 25,
+     "place": 37
+    },
+    {
+     "drafter": "pinguREFORMED",
+     "team": "the zoo",
+     "pts": 98,
+     "games": 52,
+     "wins": 24,
+     "place": 37
+    },
+    {
+     "drafter": "Sharingan",
+     "team": "Antzy",
+     "pts": 96,
+     "games": 49,
+     "wins": 27,
+     "place": 39
+    },
+    {
+     "drafter": "ImAnAnt",
+     "team": "Allium cepa",
+     "pts": 96,
+     "games": 50,
+     "wins": 24.6667,
+     "place": 39
+    },
+    {
+     "drafter": "bario",
+     "team": "Super Bario Bros",
+     "pts": 95,
+     "games": 51,
+     "wins": 24.6667,
+     "place": 41
+    },
+    {
+     "drafter": "WaterBottle3",
+     "team": "Water Bottle",
+     "pts": 94,
+     "games": 52,
+     "wins": 25.3333,
+     "place": 42
+    },
+    {
+     "drafter": "jessica314",
+     "team": "POV",
+     "pts": 94,
+     "games": 46,
+     "wins": 23,
+     "place": 42
+    },
+    {
+     "drafter": "SadNixon",
+     "team": "The Silent Majority 2",
+     "pts": 93,
+     "games": 48,
+     "wins": 23.6667,
+     "place": 44
+    },
+    {
+     "drafter": "Charles101",
+     "team": "Charilie",
+     "pts": 91,
+     "games": 45,
+     "wins": 24,
+     "place": 45
+    },
+    {
+     "drafter": "shiro",
+     "team": "lil kaps",
+     "pts": 91,
+     "games": 47,
+     "wins": 23.6667,
+     "place": 45
+    },
+    {
+     "drafter": "Morientes",
+     "team": "Panatha",
+     "pts": 90,
+     "games": 46,
+     "wins": 23.3333,
+     "place": 47
+    },
+    {
+     "drafter": "NotMell0",
+     "team": "Gathering Of Kings",
+     "pts": 88,
+     "games": 44,
+     "wins": 23.3333,
+     "place": 48
+    },
+    {
+     "drafter": "Liliana",
+     "team": "Lillis Hanabi Team",
+     "pts": 83,
+     "games": 48,
+     "wins": 21,
+     "place": 49
+    },
+    {
+     "drafter": "GodApollo",
+     "team": "AEM Ambassadors",
+     "pts": 82,
+     "games": 47,
+     "wins": 21.6667,
+     "place": 50
+    },
+    {
+     "drafter": "PAZ10",
+     "team": "The Virgin Bums",
+     "pts": 70,
+     "games": 48,
+     "wins": 18.6667,
+     "place": 51
+    },
+    {
+     "drafter": "anna",
+     "team": "the minorities",
+     "pts": 67,
+     "games": 50,
+     "wins": 18.6667,
+     "place": 52
+    },
+    {
+     "drafter": "ingenue",
+     "team": "the cavaliers :^)",
+     "pts": 65,
+     "games": 47,
+     "wins": 16.3333,
+     "place": 53
+    },
+    {
+     "drafter": "RichRobby",
+     "team": "The Certified Truthers",
+     "pts": 58,
+     "games": 41,
+     "wins": 17.3333,
+     "place": 54
+    },
+    {
+     "drafter": "siegjimmy",
+     "team": "piss",
+     "pts": 57,
+     "games": 27,
+     "wins": 16,
+     "place": 55
+    }
+   ],
+   "opt": null
+  },
+  "8": {
+   "rows": [
+    {
+     "drafter": "skinnyjosh",
+     "team": "JamALamaDingDong",
+     "pts": 155,
+     "games": 65,
+     "wins": 39.3333,
+     "place": 1
+    },
+    {
+     "drafter": "IliaSilantev",
+     "team": "IamGroot",
+     "pts": 155,
+     "games": 64,
+     "wins": 37.6667,
+     "place": 1
+    },
+    {
+     "drafter": "ceSchueler",
+     "team": "EURO Army",
+     "pts": 154,
+     "games": 66,
+     "wins": 37.6667,
+     "place": 3
+    },
+    {
+     "drafter": "TEA",
+     "team": "Tea Spillers",
+     "pts": 149,
+     "games": 66,
+     "wins": 36,
+     "place": 4
+    },
+    {
+     "drafter": "FacismSux",
+     "team": "The Marmites",
+     "pts": 146,
+     "games": 62,
+     "wins": 35.3333,
+     "place": 5
+    },
+    {
+     "drafter": "Sharingan",
+     "team": "Friendly Jordies",
+     "pts": 143,
+     "games": 65,
+     "wins": 35.6667,
+     "place": 6
+    },
+    {
+     "drafter": "Nicomismo",
+     "team": "NicoMismo",
+     "pts": 142,
+     "games": 56,
+     "wins": 35.3333,
+     "place": 7
+    },
+    {
+     "drafter": "Chopin",
+     "team": "Choppy's Shitlers",
+     "pts": 140,
+     "games": 60,
+     "wins": 35.3333,
+     "place": 8
+    },
+    {
+     "drafter": "Evan",
+     "team": "The Winning Team",
+     "pts": 140,
+     "games": 61,
+     "wins": 34.3333,
+     "place": 8
+    },
+    {
+     "drafter": "KingUmami",
+     "team": "Vee Zee",
+     "pts": 139,
+     "games": 63,
+     "wins": 36,
+     "place": 10
+    },
+    {
+     "drafter": "SecretGinger",
+     "team": "If Captain's Had Brains",
+     "pts": 138,
+     "games": 65,
+     "wins": 35.6667,
+     "place": 11
+    },
+    {
+     "drafter": "themeeman",
+     "team": "the theme is winning",
+     "pts": 134,
+     "games": 64,
+     "wins": 34.3333,
+     "place": 12
+    },
+    {
+     "drafter": "RyanLockwood",
+     "team": "ay papi",
+     "pts": 134,
+     "games": 64,
+     "wins": 32.6667,
+     "place": 12
+    },
+    {
+     "drafter": "ecana",
+     "team": "Medusa still plays?",
+     "pts": 131,
+     "games": 60,
+     "wins": 33,
+     "place": 14
+    },
+    {
+     "drafter": "0livier",
+     "team": "pinguinship",
+     "pts": 131,
+     "games": 60,
+     "wins": 32.6667,
+     "place": 14
+    },
+    {
+     "drafter": "Lemarcus",
+     "team": "DEFY THE ODDS",
+     "pts": 130,
+     "games": 60,
+     "wins": 32.3333,
+     "place": 16
+    },
+    {
+     "drafter": "Tyrein",
+     "team": "My Fantasy Draft",
+     "pts": 128,
+     "games": 59,
+     "wins": 32.6667,
+     "place": 17
+    },
+    {
+     "drafter": "NotAPrincePerry",
+     "team": "NotAPrince",
+     "pts": 128,
+     "games": 63,
+     "wins": 32,
+     "place": 17
+    },
+    {
+     "drafter": "Tempest1K",
+     "team": "Vecna",
+     "pts": 127,
+     "games": 62,
+     "wins": 30.6667,
+     "place": 19
+    },
+    {
+     "drafter": "acro",
+     "team": "Tiny Little Calfs",
+     "pts": 126,
+     "games": 62,
+     "wins": 30.3333,
+     "place": 20
+    },
+    {
+     "drafter": "johnscoutman",
+     "team": "joes hoes",
+     "pts": 126,
+     "games": 60,
+     "wins": 30.3333,
+     "place": 20
+    },
+    {
+     "drafter": "chorklotee",
+     "team": "Medusa's Dedusahs",
+     "pts": 125,
+     "games": 60,
+     "wins": 31.3333,
+     "place": 22
+    },
+    {
+     "drafter": "Starkrush",
+     "team": "manudrown",
+     "pts": 125,
+     "games": 62,
+     "wins": 31,
+     "place": 22
+    },
+    {
+     "drafter": "zee123",
+     "team": "zee123",
+     "pts": 125,
+     "games": 56,
+     "wins": 30.6667,
+     "place": 22
+    },
+    {
+     "drafter": "kangaroo",
+     "team": "Roo's Gambit",
+     "pts": 124,
+     "games": 63,
+     "wins": 33.6667,
+     "place": 25
+    },
+    {
+     "drafter": "SourceTa1k",
+     "team": "The Inversion",
+     "pts": 124,
+     "games": 59,
+     "wins": 33,
+     "place": 25
+    },
+    {
+     "drafter": "Joan",
+     "team": "JoanerMoanerSaxophoners",
+     "pts": 124,
+     "games": 57,
+     "wins": 32,
+     "place": 25
+    },
+    {
+     "drafter": "BasicNerd",
+     "team": "Basic Nerd's Bangers",
+     "pts": 124,
+     "games": 64,
+     "wins": 30,
+     "place": 25
+    },
+    {
+     "drafter": "Kylodor",
+     "team": "It's Not Even Fair",
+     "pts": 124,
+     "games": 61,
+     "wins": 30,
+     "place": 25
+    },
+    {
+     "drafter": "secretwoa",
+     "team": "PLUGWALKAHS UNITED",
+     "pts": 123,
+     "games": 62,
+     "wins": 31.3333,
+     "place": 30
+    },
+    {
+     "drafter": "ingenue",
+     "team": "it's just Team 3 but with pingu instead of me",
+     "pts": 123,
+     "games": 60,
+     "wins": 30,
+     "place": 30
+    },
+    {
+     "drafter": "wanglebangle",
+     "team": "wang still bought a zoo",
+     "pts": 122,
+     "games": 61,
+     "wins": 32.3333,
+     "place": 32
+    },
+    {
+     "drafter": "ashleyyyyyy",
+     "team": "window frame",
+     "pts": 118,
+     "games": 60,
+     "wins": 31.3333,
+     "place": 33
+    },
+    {
+     "drafter": "Maximovic96",
+     "team": "Maxicans 2.0",
+     "pts": 118,
+     "games": 58,
+     "wins": 30.6667,
+     "place": 33
+    },
+    {
+     "drafter": "Anji",
+     "team": "Count Duckula and Co.",
+     "pts": 118,
+     "games": 60,
+     "wins": 30.6667,
+     "place": 33
+    },
+    {
+     "drafter": "ImAnAnt",
+     "team": "Allium Cepa",
+     "pts": 118,
+     "games": 60,
+     "wins": 28,
+     "place": 33
+    },
+    {
+     "drafter": "GodApollo",
+     "team": "14 Deadly Slices",
+     "pts": 117,
+     "games": 59,
+     "wins": 29.3333,
+     "place": 37
+    },
+    {
+     "drafter": "GodlyExistence",
+     "team": "Glorified Voir Order",
+     "pts": 117,
+     "games": 58,
+     "wins": 29,
+     "place": 37
+    },
+    {
+     "drafter": "SadNixon",
+     "team": "Decentralized Power",
+     "pts": 116,
+     "games": 54,
+     "wins": 29,
+     "place": 39
+    },
+    {
+     "drafter": "jscarny5",
+     "team": "the lucky winners",
+     "pts": 114,
+     "games": 57,
+     "wins": 30,
+     "place": 40
+    },
+    {
+     "drafter": "Bezzo",
+     "team": "traffic cone",
+     "pts": 114,
+     "games": 63,
+     "wins": 29.3333,
+     "place": 40
+    },
+    {
+     "drafter": "SaxJon",
+     "team": "Jonathan's Saxophones",
+     "pts": 114,
+     "games": 57,
+     "wins": 28.3333,
+     "place": 40
+    },
+    {
+     "drafter": "Morientes",
+     "team": "Panatha",
+     "pts": 114,
+     "games": 60,
+     "wins": 27.6667,
+     "place": 40
+    },
+    {
+     "drafter": "near1337",
+     "team": "Nocluegaming",
+     "pts": 112,
+     "games": 59,
+     "wins": 29.3333,
+     "place": 44
+    },
+    {
+     "drafter": "moira",
+     "team": "NixiePixie",
+     "pts": 112,
+     "games": 64,
+     "wins": 28,
+     "place": 44
+    },
+    {
+     "drafter": "Jams",
+     "team": "bad limes",
+     "pts": 111,
+     "games": 60,
+     "wins": 29,
+     "place": 46
+    },
+    {
+     "drafter": "Mell0",
+     "team": "Pandah's army",
+     "pts": 111,
+     "games": 60,
+     "wins": 27,
+     "place": 46
+    },
+    {
+     "drafter": "Pingu",
+     "team": "The Prophecy",
+     "pts": 110,
+     "games": 62,
+     "wins": 29,
+     "place": 48
+    },
+    {
+     "drafter": "TanClub",
+     "team": "DELTARUNERS",
+     "pts": 110,
+     "games": 51,
+     "wins": 27,
+     "place": 48
+    },
+    {
+     "drafter": "Gamethrower",
+     "team": "Why is Greenland the icy one?",
+     "pts": 109,
+     "games": 61,
+     "wins": 27.3333,
+     "place": 50
+    },
+    {
+     "drafter": "kiaan",
+     "team": "team 1.",
+     "pts": 109,
+     "games": 61,
+     "wins": 27,
+     "place": 50
+    },
+    {
+     "drafter": "TheJustStopO",
+     "team": "Flip",
+     "pts": 107,
+     "games": 60,
+     "wins": 29.3333,
+     "place": 52
+    },
+    {
+     "drafter": "Zfactor2",
+     "team": "The z factor",
+     "pts": 107,
+     "games": 57,
+     "wins": 28.3333,
+     "place": 52
+    },
+    {
+     "drafter": "omichManiac",
+     "team": "Default",
+     "pts": 107,
+     "games": 55,
+     "wins": 27,
+     "place": 52
+    },
+    {
+     "drafter": "shiro",
+     "team": "cat",
+     "pts": 105,
+     "games": 63,
+     "wins": 27.3333,
+     "place": 55
+    },
+    {
+     "drafter": "MontyJava",
+     "team": "the kings of crucible",
+     "pts": 104,
+     "games": 60,
+     "wins": 27.6667,
+     "place": 56
+    },
+    {
+     "drafter": "Hemmy",
+     "team": "team 1 supremachie",
+     "pts": 103,
+     "games": 60,
+     "wins": 26.6667,
+     "place": 57
+    },
+    {
+     "drafter": "Iconic",
+     "team": "suck my nuts owo",
+     "pts": 103,
+     "games": 60,
+     "wins": 26.6667,
+     "place": 57
+    },
+    {
+     "drafter": "Bremmithy",
+     "team": "Bremen's Bitches",
+     "pts": 102,
+     "games": 59,
+     "wins": 25.6667,
+     "place": 59
+    },
+    {
+     "drafter": "olly97",
+     "team": "Chad",
+     "pts": 101,
+     "games": 61,
+     "wins": 27.3333,
+     "place": 60
+    },
+    {
+     "drafter": "Medusa",
+     "team": "REDEEM TEAM",
+     "pts": 99,
+     "games": 60,
+     "wins": 26.3333,
+     "place": 61
+    },
+    {
+     "drafter": "Noot",
+     "team": "team noot",
+     "pts": 98,
+     "games": 55,
+     "wins": 24,
+     "place": 62
+    },
+    {
+     "drafter": "Electron",
+     "team": "TERDO",
+     "pts": 92,
+     "games": 59,
+     "wins": 24,
+     "place": 63
+    },
+    {
+     "drafter": "BlindConf",
+     "team": "Merlins",
+     "pts": 91,
+     "games": 54,
+     "wins": 25,
+     "place": 64
+    },
+    {
+     "drafter": "JusNextLib",
+     "team": ":eyes:",
+     "pts": 89,
+     "games": 60,
+     "wins": 24,
+     "place": 65
+    },
+    {
+     "drafter": "siegjimmy",
+     "team": "piss 2",
+     "pts": 85,
+     "games": 39,
+     "wins": 21.3333,
+     "place": 66
+    },
+    {
+     "drafter": "anna",
+     "team": "the small peen team",
+     "pts": 77,
+     "games": 59,
+     "wins": 22,
+     "place": 67
+    }
+   ],
+   "opt": null
+  },
+  "9": {
+   "rows": [
+    {
+     "drafter": "pinguREFORMED",
+     "team": "run it down",
+     "pts": 126,
+     "games": 50,
+     "wins": 30,
+     "place": 1
+    },
+    {
+     "drafter": "JusNextLib",
+     "team": "JusNextTeam",
+     "pts": 120,
+     "games": 54,
+     "wins": 29.6667,
+     "place": 2
+    },
+    {
+     "drafter": "AigFalcon",
+     "team": "Galacticos",
+     "pts": 119,
+     "games": 50,
+     "wins": 31.6667,
+     "place": 3
+    },
+    {
+     "drafter": "SecretGinger",
+     "team": "Free Top 5",
+     "pts": 119,
+     "games": 56,
+     "wins": 28.6667,
+     "place": 3
+    },
+    {
+     "drafter": "ingenue",
+     "team": "Wildest Greens (10 minute version) (ingenue's version) (from the vault) (rose remix)",
+     "pts": 117,
+     "games": 52,
+     "wins": 28.3333,
+     "place": 5
+    },
+    {
+     "drafter": "GioIzHawt",
+     "team": "no haters",
+     "pts": 115,
+     "games": 48,
+     "wins": 30.3333,
+     "place": 6
+    },
+    {
+     "drafter": "ambition",
+     "team": "VEGANSODA CARRIES",
+     "pts": 113,
+     "games": 54,
+     "wins": 30,
+     "place": 7
+    },
+    {
+     "drafter": "Olivier",
+     "team": "Mods-or-friends-if-no-mod",
+     "pts": 112,
+     "games": 54,
+     "wins": 30,
+     "place": 8
+    },
+    {
+     "drafter": "Bremen",
+     "team": "Bremen's Losers",
+     "pts": 110,
+     "games": 53,
+     "wins": 27,
+     "place": 9
+    },
+    {
+     "drafter": "ashleyyyyyy",
+     "team": "elsa!",
+     "pts": 109,
+     "games": 50,
+     "wins": 28.3333,
+     "place": 10
+    },
+    {
+     "drafter": "olly97",
+     "team": "MVP",
+     "pts": 109,
+     "games": 50,
+     "wins": 26,
+     "place": 10
+    },
+    {
+     "drafter": "kiaan",
+     "team": "unban godkiaan",
+     "pts": 109,
+     "games": 52,
+     "wins": 27.6667,
+     "place": 10
+    },
+    {
+     "drafter": "IliaSilantev",
+     "team": "Defy the odds",
+     "pts": 109,
+     "games": 54,
+     "wins": 27.3333,
+     "place": 10
+    },
+    {
+     "drafter": "JATP",
+     "team": "dusa simps",
+     "pts": 107,
+     "games": 48,
+     "wins": 27.3333,
+     "place": 14
+    },
+    {
+     "drafter": "RyanLockwood",
+     "team": "ireallywishwedidntdraftjimmy",
+     "pts": 107,
+     "games": 49,
+     "wins": 26,
+     "place": 14
+    },
+    {
+     "drafter": "FacismSux",
+     "team": "Micks Wet Dream",
+     "pts": 107,
+     "games": 54,
+     "wins": 25.6667,
+     "place": 14
+    },
+    {
+     "drafter": "SourceTa1k",
+     "team": "Guntrisha's Garrison",
+     "pts": 106,
+     "games": 54,
+     "wins": 26.6667,
+     "place": 17
+    },
+    {
+     "drafter": "altwoa",
+     "team": "The Schmosbyites",
+     "pts": 105,
+     "games": 53,
+     "wins": 24.3333,
+     "place": 18
+    },
+    {
+     "drafter": "Bubbles546",
+     "team": "fanteasea",
+     "pts": 104,
+     "games": 49,
+     "wins": 27.3333,
+     "place": 19
+    },
+    {
+     "drafter": "Moira",
+     "team": "moira's kangaroos",
+     "pts": 104,
+     "games": 59,
+     "wins": 27.6667,
+     "place": 19
+    },
+    {
+     "drafter": "vegansoda",
+     "team": "Ban vegansoda?",
+     "pts": 103,
+     "games": 48,
+     "wins": 27.3333,
+     "place": 21
+    },
+    {
+     "drafter": "TheJustStopO",
+     "team": "LibPls",
+     "pts": 101,
+     "games": 48,
+     "wins": 25,
+     "place": 22
+    },
+    {
+     "drafter": "GodMedusa",
+     "team": "North Pole Hoes",
+     "pts": 101,
+     "games": 49,
+     "wins": 26,
+     "place": 22
+    },
+    {
+     "drafter": "Godxevoir",
+     "team": "iwilljustwin (Best Players of Every Round)",
+     "pts": 100,
+     "games": 48,
+     "wins": 24.3333,
+     "place": 24
+    },
+    {
+     "drafter": "LyingLizard",
+     "team": "The One Percent",
+     "pts": 99,
+     "games": 47,
+     "wins": 24,
+     "place": 25
+    },
+    {
+     "drafter": "ImAnAnt",
+     "team": "Allium Cepa",
+     "pts": 99,
+     "games": 49,
+     "wins": 25,
+     "place": 25
+    },
+    {
+     "drafter": "chorkadork",
+     "team": "medusa's DEDUSAHS.",
+     "pts": 98,
+     "games": 51,
+     "wins": 23,
+     "place": 27
+    },
+    {
+     "drafter": "epoxymoron",
+     "team": "Social Readers Incorporated",
+     "pts": 98,
+     "games": 51,
+     "wins": 24.6667,
+     "place": 27
+    },
+    {
+     "drafter": "kangaroo",
+     "team": "beary bad time",
+     "pts": 98,
+     "games": 53,
+     "wins": 22,
+     "place": 27
+    },
+    {
+     "drafter": "Sorrose",
+     "team": "my anti-heros",
+     "pts": 95,
+     "games": 47,
+     "wins": 24,
+     "place": 30
+    },
+    {
+     "drafter": "shiro",
+     "team": "catfat",
+     "pts": 94,
+     "games": 47,
+     "wins": 25,
+     "place": 31
+    },
+    {
+     "drafter": "Starkrush",
+     "team": "manudrown",
+     "pts": 93,
+     "games": 50,
+     "wins": 22,
+     "place": 32
+    },
+    {
+     "drafter": "skinnyjosh",
+     "team": "skinnyjosh's 16th annual chili cookoff",
+     "pts": 92,
+     "games": 47,
+     "wins": 23.6667,
+     "place": 33
+    },
+    {
+     "drafter": "Warlock",
+     "team": "piss 3",
+     "pts": 92,
+     "games": 47,
+     "wins": 22.3333,
+     "place": 33
+    },
+    {
+     "drafter": "Tempest1K",
+     "team": "If I’m 1st rose taking me out",
+     "pts": 92,
+     "games": 52,
+     "wins": 24.3333,
+     "place": 33
+    },
+    {
+     "drafter": "Beyond2",
+     "team": "Watch Out",
+     "pts": 91,
+     "games": 47,
+     "wins": 23.3333,
+     "place": 36
+    },
+    {
+     "drafter": "NotAPrincePerry",
+     "team": "banana",
+     "pts": 91,
+     "games": 51,
+     "wins": 22.6667,
+     "place": 36
+    },
+    {
+     "drafter": "AvaRG",
+     "team": "Socialism > Fascism",
+     "pts": 91,
+     "games": 52,
+     "wins": 21.6667,
+     "place": 36
+    },
+    {
+     "drafter": "SadNixon",
+     "team": "The People's Fantasy",
+     "pts": 90,
+     "games": 48,
+     "wins": 21.6667,
+     "place": 39
+    },
+    {
+     "drafter": "TedMosby",
+     "team": "Doctor X",
+     "pts": 89,
+     "games": 49,
+     "wins": 21.6667,
+     "place": 40
+    },
+    {
+     "drafter": "TEA",
+     "team": "drinking tearrr drops",
+     "pts": 89,
+     "games": 53,
+     "wins": 22.6667,
+     "place": 40
+    },
+    {
+     "drafter": "omichManiac",
+     "team": "Bertha",
+     "pts": 88,
+     "games": 48,
+     "wins": 21,
+     "place": 42
+    },
+    {
+     "drafter": "hyperbole",
+     "team": ".",
+     "pts": 88,
+     "games": 50,
+     "wins": 22.6667,
+     "place": 42
+    },
+    {
+     "drafter": "anna",
+     "team": "pussy power",
+     "pts": 88,
+     "games": 51,
+     "wins": 23.6667,
+     "place": 42
+    },
+    {
+     "drafter": "noooothitler",
+     "team": "no",
+     "pts": 87,
+     "games": 50,
+     "wins": 20.3333,
+     "place": 45
+    },
+    {
+     "drafter": "near1337",
+     "team": "shiro2heroes",
+     "pts": 87,
+     "games": 53,
+     "wins": 21.3333,
+     "place": 45
+    },
+    {
+     "drafter": "ChaoMian",
+     "team": "Its a Bonfire - Turn The Lights out",
+     "pts": 84,
+     "games": 46,
+     "wins": 23.6667,
+     "place": 47
+    },
+    {
+     "drafter": "godhemzelve",
+     "team": "team 5 supremacy",
+     "pts": 84,
+     "games": 48,
+     "wins": 23,
+     "place": 47
+    },
+    {
+     "drafter": "abcdeFthis",
+     "team": "ABC F we win",
+     "pts": 84,
+     "games": 50,
+     "wins": 22,
+     "place": 47
+    },
+    {
+     "drafter": "wanglebangle",
+     "team": "wang always bought a zoo",
+     "pts": 79,
+     "games": 48,
+     "wins": 19.3333,
+     "place": 50
+    },
+    {
+     "drafter": "johnscoutman",
+     "team": "joe",
+     "pts": 78,
+     "games": 44,
+     "wins": 19.6667,
+     "place": 51
+    },
+    {
+     "drafter": "themeeman",
+     "team": "Flat Earth Society",
+     "pts": 77,
+     "games": 44,
+     "wins": 18.3333,
+     "place": 52
+    },
+    {
+     "drafter": "xScorcha",
+     "team": "Contrary",
+     "pts": 76,
+     "games": 49,
+     "wins": 19.6667,
+     "place": 53
+    },
+    {
+     "drafter": "Maximovic96",
+     "team": "MMM",
+     "pts": 74,
+     "games": 46,
+     "wins": 20,
+     "place": 54
+    },
+    {
+     "drafter": "Lemarcus",
+     "team": "Even The Odds",
+     "pts": 73,
+     "games": 48,
+     "wins": 18.3333,
+     "place": 55
+    },
+    {
+     "drafter": "casdude",
+     "team": "piss 3",
+     "pts": 61,
+     "games": 31,
+     "wins": 16.6667,
+     "place": 56
+    },
+    {
+     "drafter": "jscarny5",
+     "team": "THE GRADUATES OF THE TEACHINGS",
+     "pts": 55,
+     "games": 49,
+     "wins": 14.3333,
+     "place": 57
+    }
+   ],
+   "opt": null
+  },
+  "10": {
+   "rows": [
+    {
+     "drafter": "Maximovic96",
+     "team": "🚨🚨🚨",
+     "pts": 165,
+     "games": 55,
+     "wins": 38.3333,
+     "place": 1
+    },
+    {
+     "drafter": "Godxevoir",
+     "team": "wow i drafted 1st place fantasy? no shot",
+     "pts": 161,
+     "games": 59,
+     "wins": 36,
+     "place": 2
+    },
+    {
+     "drafter": "moomoom",
+     "team": "mittens' kittens",
+     "pts": 160.33,
+     "games": 60,
+     "wins": 37,
+     "place": 3
+    },
+    {
+     "drafter": "zephyd",
+     "team": "Avalon is Better",
+     "pts": 146,
+     "games": 50,
+     "wins": 34.6667,
+     "place": 4
+    },
+    {
+     "drafter": "SadNixon",
+     "team": "The People's Team",
+     "pts": 144,
+     "games": 51,
+     "wins": 31.3333,
+     "place": 5
+    },
+    {
+     "drafter": "omichManiac",
+     "team": "off constantly",
+     "pts": 143,
+     "games": 50,
+     "wins": 33.3333,
+     "place": 6
+    },
+    {
+     "drafter": "GodMedusa",
+     "team": "Big Sexy",
+     "pts": 141,
+     "games": 54,
+     "wins": 34.3333,
+     "place": 7
+    },
+    {
+     "drafter": "Beyond2",
+     "team": "You Can't Escape",
+     "pts": 140,
+     "games": 49,
+     "wins": 32.6667,
+     "place": 8
+    },
+    {
+     "drafter": "nooooothitler",
+     "team": "noot",
+     "pts": 140,
+     "games": 51,
+     "wins": 32.6667,
+     "place": 8
+    },
+    {
+     "drafter": "TedMosby",
+     "team": "Doctor X",
+     "pts": 138,
+     "games": 54,
+     "wins": 33,
+     "place": 10
+    },
+    {
+     "drafter": "RefRain",
+     "team": "Can finally pick pingu because he's different phase",
+     "pts": 133,
+     "games": 52,
+     "wins": 33,
+     "place": 11
+    },
+    {
+     "drafter": "TheJustStopO",
+     "team": "Failing tryhards",
+     "pts": 132.33,
+     "games": 49,
+     "wins": 30,
+     "place": 12
+    },
+    {
+     "drafter": "wolfbloodwitch",
+     "team": "proavalon.com",
+     "pts": 132,
+     "games": 48,
+     "wins": 29,
+     "place": 13
+    },
+    {
+     "drafter": "JusNextLib",
+     "team": "jnt",
+     "pts": 131,
+     "games": 49,
+     "wins": 28.6667,
+     "place": 14
+    },
+    {
+     "drafter": "Enokii",
+     "team": "Late Registration",
+     "pts": 128.33,
+     "games": 51,
+     "wins": 30.3333,
+     "place": 15
+    },
+    {
+     "drafter": "sidewalkill",
+     "team": "avalonONLY",
+     "pts": 128.33,
+     "games": 51,
+     "wins": 28.6667,
+     "place": 15
+    },
+    {
+     "drafter": "imbapingu",
+     "team": "God's plan",
+     "pts": 127.33,
+     "games": 53,
+     "wins": 29.6667,
+     "place": 17
+    },
+    {
+     "drafter": "wanglebangle",
+     "team": "LyingLizard notice me ILY <33333333",
+     "pts": 126.33,
+     "games": 51,
+     "wins": 31,
+     "place": 18
+    },
+    {
+     "drafter": "briang",
+     "team": "What is more dead SH or AVA?",
+     "pts": 124.33,
+     "games": 49,
+     "wins": 29.3333,
+     "place": 19
+    },
+    {
+     "drafter": "GodApollo",
+     "team": "Nobara’s Cursed Dolls",
+     "pts": 124,
+     "games": 51,
+     "wins": 27.6667,
+     "place": 20
+    },
+    {
+     "drafter": "Skate01king",
+     "team": "SkateCruiser",
+     "pts": 123,
+     "games": 47,
+     "wins": 28.6667,
+     "place": 21
+    },
+    {
+     "drafter": "Alexandersp1",
+     "team": "team",
+     "pts": 121,
+     "games": 50,
+     "wins": 28,
+     "place": 22
+    },
+    {
+     "drafter": "Morientes",
+     "team": "Panatha",
+     "pts": 120.33,
+     "games": 53,
+     "wins": 31.6667,
+     "place": 23
+    },
+    {
+     "drafter": "DaddyRiddler",
+     "team": "whyaminotonteam7",
+     "pts": 120,
+     "games": 50,
+     "wins": 28.6667,
+     "place": 24
+    },
+    {
+     "drafter": "near1337",
+     "team": "eZpZ",
+     "pts": 120,
+     "games": 50,
+     "wins": 28.6667,
+     "place": 24
+    },
+    {
+     "drafter": "kbizzle1",
+     "team": "imagine losing",
+     "pts": 120,
+     "games": 51,
+     "wins": 28.3333,
+     "place": 24
+    },
+    {
+     "drafter": "themeeman",
+     "team": "meemers' dreamers",
+     "pts": 120,
+     "games": 55,
+     "wins": 29,
+     "place": 24
+    },
+    {
+     "drafter": "skinnyjosh",
+     "team": "Not Quite Mr. Irrelevant",
+     "pts": 118.33,
+     "games": 47,
+     "wins": 27,
+     "place": 28
+    },
+    {
+     "drafter": "stafford",
+     "team": "GREENTEACHER GRADUATES",
+     "pts": 118.33,
+     "games": 52,
+     "wins": 27.6667,
+     "place": 28
+    },
+    {
+     "drafter": "Iconic",
+     "team": "Top G's",
+     "pts": 118,
+     "games": 54,
+     "wins": 28.3333,
+     "place": 30
+    },
+    {
+     "drafter": "abcdeFthis",
+     "team": "F* around and find out",
+     "pts": 117.33,
+     "games": 53,
+     "wins": 28.3333,
+     "place": 31
+    },
+    {
+     "drafter": "SilentChad",
+     "team": "GigodChad",
+     "pts": 117,
+     "games": 50,
+     "wins": 29.6667,
+     "place": 32
+    },
+    {
+     "drafter": "morphy",
+     "team": "Fantasy team 11",
+     "pts": 117,
+     "games": 53,
+     "wins": 28.3333,
+     "place": 32
+    },
+    {
+     "drafter": "godhemzelve",
+     "team": "in cahoots",
+     "pts": 116.33,
+     "games": 50,
+     "wins": 28,
+     "place": 34
+    },
+    {
+     "drafter": "hyperbole",
+     "team": "EZ as 123",
+     "pts": 115,
+     "games": 47,
+     "wins": 27.3333,
+     "place": 35
+    },
+    {
+     "drafter": "secretwoa",
+     "team": "Akwaaba! Welcome to Ghana",
+     "pts": 115,
+     "games": 51,
+     "wins": 28,
+     "place": 35
+    },
+    {
+     "drafter": "LyingLizard",
+     "team": "vibing",
+     "pts": 114.33,
+     "games": 50,
+     "wins": 26.3333,
+     "place": 37
+    },
+    {
+     "drafter": "NotAPrincePerry",
+     "team": "banana",
+     "pts": 112,
+     "games": 44,
+     "wins": 26.3333,
+     "place": 38
+    },
+    {
+     "drafter": "chorkadork",
+     "team": "CHORK'S DORKS",
+     "pts": 112,
+     "games": 54,
+     "wins": 27,
+     "place": 38
+    },
+    {
+     "drafter": "kokain",
+     "team": "Shit",
+     "pts": 111.33,
+     "games": 50,
+     "wins": 26.3333,
+     "place": 40
+    },
+    {
+     "drafter": "ponzu",
+     "team": "Club Pingu",
+     "pts": 111,
+     "games": 46,
+     "wins": 25.3333,
+     "place": 41
+    },
+    {
+     "drafter": "Joan",
+     "team": "number one fantasy team",
+     "pts": 111,
+     "games": 47,
+     "wins": 22.6667,
+     "place": 41
+    },
+    {
+     "drafter": "SecretIvy",
+     "team": "Ivy League",
+     "pts": 109,
+     "games": 46,
+     "wins": 24.3333,
+     "place": 43
+    },
+    {
+     "drafter": "moira",
+     "team": "moira's kangaroos",
+     "pts": 103.33,
+     "games": 49,
+     "wins": 24.6667,
+     "place": 44
+    },
+    {
+     "drafter": "SaxJon",
+     "team": "not last",
+     "pts": 102.33,
+     "games": 47,
+     "wins": 23.6667,
+     "place": 45
+    },
+    {
+     "drafter": "ImAnAnt",
+     "team": "Ants in Your Pants",
+     "pts": 102,
+     "games": 47,
+     "wins": 23.6667,
+     "place": 46
+    },
+    {
+     "drafter": "pandamania",
+     "team": "ClubPinguBanned :')",
+     "pts": 102,
+     "games": 50,
+     "wins": 24,
+     "place": 46
+    },
+    {
+     "drafter": "420llamacuts",
+     "team": "Llama’s Loyalists->LL->W",
+     "pts": 101.33,
+     "games": 54,
+     "wins": 26,
+     "place": 48
+    },
+    {
+     "drafter": "Lemarcus",
+     "team": "The 8th Team",
+     "pts": 99,
+     "games": 48,
+     "wins": 23.6667,
+     "place": 49
+    },
+    {
+     "drafter": "dev",
+     "team": "aypapi",
+     "pts": 99,
+     "games": 51,
+     "wins": 24.6667,
+     "place": 49
+    },
+    {
+     "drafter": "ceSchueler",
+     "team": "ceUnderDolphins",
+     "pts": 97,
+     "games": 42,
+     "wins": 22,
+     "place": 51
+    },
+    {
+     "drafter": "AigFalcon",
+     "team": "FALS MOST TOXC",
+     "pts": 97,
+     "games": 45,
+     "wins": 24.3333,
+     "place": 51
+    },
+    {
+     "drafter": "Warlock",
+     "team": "Overlooked Champions",
+     "pts": 95,
+     "games": 49,
+     "wins": 21.6667,
+     "place": 53
+    },
+    {
+     "drafter": "kangaroo",
+     "team": "🐻 beary best",
+     "pts": 94.33,
+     "games": 51,
+     "wins": 24,
+     "place": 54
+    },
+    {
+     "drafter": "abmtreaty",
+     "team": "pls no",
+     "pts": 93.33,
+     "games": 42,
+     "wins": 21.3333,
+     "place": 55
+    },
+    {
+     "drafter": "yoyoyouyo6",
+     "team": "Your mom ahahahhaha",
+     "pts": 93.33,
+     "games": 52,
+     "wins": 21.6667,
+     "place": 55
+    },
+    {
+     "drafter": "IliaSilantev",
+     "team": "I am groot",
+     "pts": 92.33,
+     "games": 45,
+     "wins": 23,
+     "place": 57
+    },
+    {
+     "drafter": "anna",
+     "team": "big booty bitches",
+     "pts": 82,
+     "games": 49,
+     "wins": 19.6667,
+     "place": 58
+    },
+    {
+     "drafter": "FacismSux",
+     "team": "Mick’s Anti Fantasy",
+     "pts": 75.33,
+     "games": 48,
+     "wins": 19.6667,
+     "place": 59
+    },
+    {
+     "drafter": "johnscoutman",
+     "team": "joe2",
+     "pts": 69.33,
+     "games": 47,
+     "wins": 18.3333,
+     "place": 60
+    },
+    {
+     "drafter": "casdude",
+     "team": "piss 4",
+     "pts": 60.33,
+     "games": 37,
+     "wins": 14.3333,
+     "place": 61
+    }
+   ],
+   "opt": null
+  },
+  "11": {
+   "rows": [
+    {
+     "drafter": "dev",
+     "team": "aypapi",
+     "pts": 125,
+     "games": 50,
+     "wins": 33.25,
+     "place": 1
+    },
+    {
+     "drafter": "NotAPrincePerry",
+     "team": "banana",
+     "pts": 119,
+     "games": 53,
+     "wins": 31,
+     "place": 2
+    },
+    {
+     "drafter": "ponzu",
+     "team": "club pingu v2",
+     "pts": 118,
+     "games": 54,
+     "wins": 30.5833,
+     "place": 3
+    },
+    {
+     "drafter": "moomoom",
+     "team": "mittensnewkittens",
+     "pts": 114,
+     "games": 51,
+     "wins": 32.3333,
+     "place": 4
+    },
+    {
+     "drafter": "hyperbole",
+     "team": "Z123",
+     "pts": 113,
+     "games": 51,
+     "wins": 27.5833,
+     "place": 5
+    },
+    {
+     "drafter": "Maximovic96",
+     "team": "🤨",
+     "pts": 112,
+     "games": 53,
+     "wins": 28.25,
+     "place": 6
+    },
+    {
+     "drafter": "nooooot",
+     "team": "yawn",
+     "pts": 111,
+     "games": 49,
+     "wins": 28.1667,
+     "place": 7
+    },
+    {
+     "drafter": "godhemzelve",
+     "team": "hemmies parliament",
+     "pts": 111,
+     "games": 52,
+     "wins": 27.75,
+     "place": 7
+    },
+    {
+     "drafter": "PeinS",
+     "team": "PeinS pennies",
+     "pts": 110,
+     "games": 51,
+     "wins": 28.8333,
+     "place": 9
+    },
+    {
+     "drafter": "TheJustStopO",
+     "team": "Her Majety's Revival Squad",
+     "pts": 109,
+     "games": 49,
+     "wins": 29.1667,
+     "place": 10
+    },
+    {
+     "drafter": "JusNextLib",
+     "team": "Team 6",
+     "pts": 107,
+     "games": 50,
+     "wins": 29.3333,
+     "place": 11
+    },
+    {
+     "drafter": "GodApollo",
+     "team": "Shoko's Reverse Cursed Technique",
+     "pts": 107,
+     "games": 56,
+     "wins": 26.5833,
+     "place": 11
+    },
+    {
+     "drafter": "ambition",
+     "team": "blue lock: pingu edition",
+     "pts": 106,
+     "games": 52,
+     "wins": 28.5,
+     "place": 13
+    },
+    {
+     "drafter": "ILikeDogs",
+     "team": "Pepsis bepsis",
+     "pts": 105,
+     "games": 50,
+     "wins": 27.25,
+     "place": 14
+    },
+    {
+     "drafter": "MasterBaiter",
+     "team": "sumting wong",
+     "pts": 105,
+     "games": 52,
+     "wins": 29.8333,
+     "place": 14
+    },
+    {
+     "drafter": "prza",
+     "team": "Active Andys",
+     "pts": 105,
+     "games": 53,
+     "wins": 29.8333,
+     "place": 14
+    },
+    {
+     "drafter": "dmc0603",
+     "team": "Driving Crooners",
+     "pts": 104,
+     "games": 53,
+     "wins": 26.0833,
+     "place": 17
+    },
+    {
+     "drafter": "TedMosby",
+     "team": "Doctor X",
+     "pts": 102,
+     "games": 50,
+     "wins": 25.3333,
+     "place": 18
+    },
+    {
+     "drafter": "Joan",
+     "team": "Joaners",
+     "pts": 102,
+     "games": 51,
+     "wins": 27.9167,
+     "place": 18
+    },
+    {
+     "drafter": "skinnyjosh",
+     "team": "4th Place Finishers",
+     "pts": 102,
+     "games": 53,
+     "wins": 26.5833,
+     "place": 18
+    },
+    {
+     "drafter": "ceSchueler",
+     "team": "ceNot singl€ Ladies",
+     "pts": 101,
+     "games": 49,
+     "wins": 27.1667,
+     "place": 21
+    },
+    {
+     "drafter": "sidewalkill",
+     "team": "^ i just had sex with the person who created this fantasy team's mom",
+     "pts": 101,
+     "games": 50,
+     "wins": 26.1667,
+     "place": 21
+    },
+    {
+     "drafter": "yoyoyouyo6",
+     "team": "Uhhh",
+     "pts": 100,
+     "games": 49,
+     "wins": 26.6667,
+     "place": 23
+    },
+    {
+     "drafter": "wanglebangle",
+     "team": "pahtetic human hoes",
+     "pts": 99,
+     "games": 50,
+     "wins": 26.75,
+     "place": 24
+    },
+    {
+     "drafter": "shiro",
+     "team": "team peanuts",
+     "pts": 98,
+     "games": 52,
+     "wins": 25.3333,
+     "place": 25
+    },
+    {
+     "drafter": "Nicomismo",
+     "team": "DarkGreen",
+     "pts": 97,
+     "games": 50,
+     "wins": 27.4167,
+     "place": 26
+    },
+    {
+     "drafter": "anna",
+     "team": "cutie patooties",
+     "pts": 94,
+     "games": 50,
+     "wins": 23.5,
+     "place": 27
+    },
+    {
+     "drafter": "Sharingan",
+     "team": "Ants in my pants",
+     "pts": 94,
+     "games": 50,
+     "wins": 25.4167,
+     "place": 27
+    },
+    {
+     "drafter": "LyingLizard",
+     "team": "a",
+     "pts": 94,
+     "games": 54,
+     "wins": 25.1667,
+     "place": 27
+    },
+    {
+     "drafter": "IvyCandy",
+     "team": "Ivycorns",
+     "pts": 92,
+     "games": 46,
+     "wins": 21.8333,
+     "place": 30
+    },
+    {
+     "drafter": "Morientes",
+     "team": "Panatha",
+     "pts": 92,
+     "games": 49,
+     "wins": 25.0833,
+     "place": 30
+    },
+    {
+     "drafter": "abcdeFthis",
+     "team": "Alphabet Soup",
+     "pts": 91,
+     "games": 52,
+     "wins": 24.6667,
+     "place": 32
+    },
+    {
+     "drafter": "NotKexhiluz",
+     "team": "My name is Kexhiluz Decimus Meridius, commander of the Armies of SectumSempra, General of the Alvogen legions and loyal servant to the true emperor, Devers Chlamydius. Father to 4 banned accounts, husband to a hand. And I will win this tournament, in this life or the next.",
+     "pts": 90,
+     "games": 49,
+     "wins": 22.5,
+     "place": 33
+    },
+    {
+     "drafter": "SadNixon",
+     "team": "Past Tourney Performance Is Predictive",
+     "pts": 90,
+     "games": 51,
+     "wins": 21.9167,
+     "place": 33
+    },
+    {
+     "drafter": "imbapingu",
+     "team": "1437562",
+     "pts": 89,
+     "games": 51,
+     "wins": 24.9167,
+     "place": 35
+    },
+    {
+     "drafter": "GodMedusa",
+     "team": "Big Throbby Robby",
+     "pts": 89,
+     "games": 52,
+     "wins": 22.0833,
+     "place": 35
+    },
+    {
+     "drafter": "promanos",
+     "team": "promanos and the noobs",
+     "pts": 89,
+     "games": 52,
+     "wins": 24.8333,
+     "place": 35
+    },
+    {
+     "drafter": "moira",
+     "team": "nvass rules shiro drools",
+     "pts": 86,
+     "games": 55,
+     "wins": 21.8333,
+     "place": 38
+    },
+    {
+     "drafter": "FacismSux",
+     "team": "Anti Fantasy 2.0",
+     "pts": 85,
+     "games": 49,
+     "wins": 25.5833,
+     "place": 39
+    },
+    {
+     "drafter": "SekretLib123",
+     "team": "Point collectors",
+     "pts": 84,
+     "games": 50,
+     "wins": 24.1667,
+     "place": 40
+    },
+    {
+     "drafter": "Aig Falcon",
+     "team": "Gio4Captain",
+     "pts": 83,
+     "games": 50,
+     "wins": 21.5,
+     "place": 41
+    },
+    {
+     "drafter": "omichManiac",
+     "team": "whatever",
+     "pts": 81,
+     "games": 50,
+     "wins": 21.4167,
+     "place": 42
+    },
+    {
+     "drafter": "ImAnAnt",
+     "team": "FAITH IN THE SQUAD",
+     "pts": 78,
+     "games": 49,
+     "wins": 21.1667,
+     "place": 43
+    },
+    {
+     "drafter": "Beyond2",
+     "team": "beyondwinners",
+     "pts": 78,
+     "games": 50,
+     "wins": 19.3333,
+     "place": 43
+    },
+    {
+     "drafter": "S1mpleChess",
+     "team": "I am Groot",
+     "pts": 75,
+     "games": 48,
+     "wins": 21.5,
+     "place": 45
+    },
+    {
+     "drafter": "chorkadork",
+     "team": "MY TEAM!!!",
+     "pts": 72,
+     "games": 50,
+     "wins": 19.5833,
+     "place": 46
+    },
+    {
+     "drafter": "Higler",
+     "team": "The Sixth Reich",
+     "pts": 72,
+     "games": 50,
+     "wins": 19.5833,
+     "place": 46
+    },
+    {
+     "drafter": "Kylodor",
+     "team": "The Powerful Blue Spammers",
+     "pts": 72,
+     "games": 50,
+     "wins": 19.5833,
+     "place": 46
+    },
+    {
+     "drafter": "stafford",
+     "team": "THE ACTIVE SQUAD",
+     "pts": 71,
+     "games": 51,
+     "wins": 19.6667,
+     "place": 49
+    },
+    {
+     "drafter": "ashleyyyyyy",
+     "team": "temu rose toys",
+     "pts": 62,
+     "games": 47,
+     "wins": 18.75,
+     "place": 50
+    }
+   ],
+   "opt": null
+  },
+  "12": {
+   "rows": [
+    {
+     "drafter": "Joan",
+     "team": "Joan’s team",
+     "pts": 132,
+     "games": 56,
+     "wins": 33.5833,
+     "place": 1
+    },
+    {
+     "drafter": "Tyrrox",
+     "team": "MyMAN",
+     "pts": 130,
+     "games": 55,
+     "wins": 34.0833,
+     "place": 2
+    },
+    {
+     "drafter": "Hyperbole",
+     "team": "zee123",
+     "pts": 130,
+     "games": 59,
+     "wins": 34.0833,
+     "place": 2
+    },
+    {
+     "drafter": "LyingLizard",
+     "team": "no",
+     "pts": 128,
+     "games": 58,
+     "wins": 32.75,
+     "place": 4
+    },
+    {
+     "drafter": "MontyJava",
+     "team": "last but not least",
+     "pts": 125,
+     "games": 55,
+     "wins": 33.1667,
+     "place": 5
+    },
+    {
+     "drafter": "ceSchueler",
+     "team": "ceRushedTeamThatMightWin",
+     "pts": 123,
+     "games": 55,
+     "wins": 31.75,
+     "place": 6
+    },
+    {
+     "drafter": "ponzu",
+     "team": "The Hemmyrhoids",
+     "pts": 121,
+     "games": 55,
+     "wins": 30.8333,
+     "place": 7
+    },
+    {
+     "drafter": "TheJustStopO",
+     "team": "I am so washed",
+     "pts": 120,
+     "games": 57,
+     "wins": 30.25,
+     "place": 8
+    },
+    {
+     "drafter": "Manush",
+     "team": "ManuNOTafk",
+     "pts": 117,
+     "games": 50,
+     "wins": 30.25,
+     "place": 9
+    },
+    {
+     "drafter": "SingSing",
+     "team": "Does pingu tank SH tourneys too?",
+     "pts": 117,
+     "games": 54,
+     "wins": 30.4167,
+     "place": 9
+    },
+    {
+     "drafter": "pinguREFORMED",
+     "team": "list of low elo players",
+     "pts": 116,
+     "games": 52,
+     "wins": 28.6667,
+     "place": 11
+    },
+    {
+     "drafter": "ashleyyyyyy",
+     "team": "😸🫶",
+     "pts": 116,
+     "games": 55,
+     "wins": 28.6667,
+     "place": 11
+    },
+    {
+     "drafter": "DeIta",
+     "team": "Manus Father",
+     "pts": 116,
+     "games": 56,
+     "wins": 30.6667,
+     "place": 11
+    },
+    {
+     "drafter": "ambition",
+     "team": "allez les blues 😔",
+     "pts": 115,
+     "games": 52,
+     "wins": 28.75,
+     "place": 14
+    },
+    {
+     "drafter": "Kylodor",
+     "team": "KylodoRRR's Lib Outers",
+     "pts": 115,
+     "games": 53,
+     "wins": 28.6667,
+     "place": 14
+    },
+    {
+     "drafter": "skinnyjosh",
+     "team": "2 Time Fantasy Champ plz...",
+     "pts": 115,
+     "games": 55,
+     "wins": 29.5,
+     "place": 14
+    },
+    {
+     "drafter": "moira",
+     "team": "Groovyira",
+     "pts": 114,
+     "games": 56,
+     "wins": 29.1667,
+     "place": 17
+    },
+    {
+     "drafter": "Bellz",
+     "team": "jingle the bellz",
+     "pts": 114,
+     "games": 57,
+     "wins": 29.5,
+     "place": 17
+    },
+    {
+     "drafter": "GodApollo",
+     "team": "Sukuna’s Final Moments",
+     "pts": 113,
+     "games": 51,
+     "wins": 27.75,
+     "place": 19
+    },
+    {
+     "drafter": "Bubbles546",
+     "team": "Bubblé Beam",
+     "pts": 113,
+     "games": 53,
+     "wins": 28.6667,
+     "place": 19
+    },
+    {
+     "drafter": "SaxJon",
+     "team": "Winning Team",
+     "pts": 113,
+     "games": 53,
+     "wins": 27.5833,
+     "place": 19
+    },
+    {
+     "drafter": "Kvon",
+     "team": "sleeper build",
+     "pts": 113,
+     "games": 56,
+     "wins": 29.6667,
+     "place": 19
+    },
+    {
+     "drafter": "Warlock",
+     "team": "Duntatt fucked my wife",
+     "pts": 113,
+     "games": 56,
+     "wins": 28,
+     "place": 19
+    },
+    {
+     "drafter": "Anji",
+     "team": "the quackheads",
+     "pts": 113,
+     "games": 60,
+     "wins": 32.4167,
+     "place": 19
+    },
+    {
+     "drafter": "Aig Falcon",
+     "team": "The House of Villians",
+     "pts": 112,
+     "games": 54,
+     "wins": 27.6667,
+     "place": 25
+    },
+    {
+     "drafter": "JusNextLib",
+     "team": "ô",
+     "pts": 111,
+     "games": 57,
+     "wins": 28.75,
+     "place": 26
+    },
+    {
+     "drafter": "johnscoutman",
+     "team": "8th overall pick",
+     "pts": 110,
+     "games": 56,
+     "wins": 28.8333,
+     "place": 27
+    },
+    {
+     "drafter": "nooooot",
+     "team": "trollydytes",
+     "pts": 109,
+     "games": 56,
+     "wins": 27.4167,
+     "place": 28
+    },
+    {
+     "drafter": "SadNixon",
+     "team": "Nixon's Resignation Speech (Glee Cast Version)",
+     "pts": 108,
+     "games": 52,
+     "wins": 26.8333,
+     "place": 29
+    },
+    {
+     "drafter": "wanglebangle",
+     "team": "nerds of a feather since hemmy won’t take a perfectly funny name",
+     "pts": 107,
+     "games": 54,
+     "wins": 28.5833,
+     "place": 30
+    },
+    {
+     "drafter": "yoyoyouyo6",
+     "team": "yesyesYES",
+     "pts": 106,
+     "games": 61,
+     "wins": 29.6667,
+     "place": 31
+    },
+    {
+     "drafter": "Sillylogic",
+     "team": "Notwinningthis",
+     "pts": 105,
+     "games": 62,
+     "wins": 29.5833,
+     "place": 32
+    },
+    {
+     "drafter": "ingenue",
+     "team": "SE! (by Heilher Swift)",
+     "pts": 103,
+     "games": 53,
+     "wins": 28.6667,
+     "place": 33
+    },
+    {
+     "drafter": "godhemzelve",
+     "team": "fowl owls",
+     "pts": 103,
+     "games": 56,
+     "wins": 27.6667,
+     "place": 33
+    },
+    {
+     "drafter": "moomoom",
+     "team": "Mitt3nskitt3ns",
+     "pts": 103,
+     "games": 58,
+     "wins": 27.5,
+     "place": 33
+    },
+    {
+     "drafter": "sorrose",
+     "team": "fuck it if i can't have them",
+     "pts": 101,
+     "games": 56,
+     "wins": 26.5833,
+     "place": 36
+    },
+    {
+     "drafter": "ImAnAnt",
+     "team": "So Some Fantasy Wins",
+     "pts": 101,
+     "games": 57,
+     "wins": 27,
+     "place": 36
+    },
+    {
+     "drafter": "SilentChad",
+     "team": "Trash Team",
+     "pts": 100,
+     "games": 52,
+     "wins": 25.6667,
+     "place": 38
+    },
+    {
+     "drafter": "PeinS",
+     "team": "Peims Pennies",
+     "pts": 100,
+     "games": 52,
+     "wins": 24.9167,
+     "place": 38
+    },
+    {
+     "drafter": "QuinnWuest",
+     "team": "T3's Tier 3 Team (Manu is Fat)",
+     "pts": 99,
+     "games": 51,
+     "wins": 26,
+     "place": 40
+    },
+    {
+     "drafter": "dev",
+     "team": "aypapi",
+     "pts": 99,
+     "games": 51,
+     "wins": 25.4167,
+     "place": 40
+    },
+    {
+     "drafter": "secretwoa",
+     "team": "ICE BEARS REFORMED",
+     "pts": 99,
+     "games": 51,
+     "wins": 25.6667,
+     "place": 40
+    },
+    {
+     "drafter": "olly97",
+     "team": "Bum boys",
+     "pts": 99,
+     "games": 54,
+     "wins": 28,
+     "place": 40
+    },
+    {
+     "drafter": "near1337",
+     "team": "i'm used to be disappointed",
+     "pts": 99,
+     "games": 55,
+     "wins": 28.25,
+     "place": 40
+    },
+    {
+     "drafter": "gekke",
+     "team": "BLOOP",
+     "pts": 97,
+     "games": 53,
+     "wins": 27.25,
+     "place": 45
+    },
+    {
+     "drafter": "NotAPrincePerry",
+     "team": "banana",
+     "pts": 96,
+     "games": 54,
+     "wins": 29.9167,
+     "place": 46
+    },
+    {
+     "drafter": "stafford",
+     "team": "THE FOOTBALL DEMONS",
+     "pts": 96,
+     "games": 55,
+     "wins": 26.3333,
+     "place": 46
+    },
+    {
+     "drafter": "TedMosby",
+     "team": "heart and sowell",
+     "pts": 96,
+     "games": 56,
+     "wins": 26.6667,
+     "place": 46
+    },
+    {
+     "drafter": "S1mpleChess",
+     "team": "I am Groot",
+     "pts": 95,
+     "games": 50,
+     "wins": 24.5833,
+     "place": 49
+    },
+    {
+     "drafter": "FacismSux",
+     "team": "Fanti Antasy",
+     "pts": 95,
+     "games": 54,
+     "wins": 24,
+     "place": 49
+    },
+    {
+     "drafter": "BlindConf",
+     "team": "CuCuClan",
+     "pts": 95,
+     "games": 54,
+     "wins": 23.9167,
+     "place": 49
+    },
+    {
+     "drafter": "Ging",
+     "team": "Eva Brauns Antarctic Expedition Squad",
+     "pts": 94,
+     "games": 52,
+     "wins": 25.25,
+     "place": 52
+    },
+    {
+     "drafter": "Beyond2",
+     "team": "Beyond You",
+     "pts": 94,
+     "games": 55,
+     "wins": 24.3333,
+     "place": 52
+    },
+    {
+     "drafter": "NotKexhiluz",
+     "team": "Kexys Nerdies",
+     "pts": 93,
+     "games": 57,
+     "wins": 24.3333,
+     "place": 54
+    },
+    {
+     "drafter": "anna",
+     "team": "HIT BOMB",
+     "pts": 89,
+     "games": 52,
+     "wins": 24.3333,
+     "place": 55
+    },
+    {
+     "drafter": "JaxsonGamble",
+     "team": "free thinkers (no bs)",
+     "pts": 87,
+     "games": 49,
+     "wins": 24.25,
+     "place": 56
+    },
+    {
+     "drafter": "Maximovic96",
+     "team": "Misimovic",
+     "pts": 86,
+     "games": 54,
+     "wins": 22.3333,
+     "place": 57
+    },
+    {
+     "drafter": "olong",
+     "team": "Avalon players only",
+     "pts": 85,
+     "games": 51,
+     "wins": 21.6667,
+     "place": 58
+    },
+    {
+     "drafter": "omichManiac",
+     "team": "AntifantasyCHADS",
+     "pts": 82,
+     "games": 57,
+     "wins": 25.3333,
+     "place": 59
+    },
+    {
+     "drafter": "chorkadork",
+     "team": "men i would kiss irl",
+     "pts": 79,
+     "games": 49,
+     "wins": 20.1667,
+     "place": 60
+    },
+    {
+     "drafter": "Shrauger",
+     "team": "Liberal revivalists",
+     "pts": 78,
+     "games": 55,
+     "wins": 25.3333,
+     "place": 61
+    },
+    {
+     "drafter": "sidewalkill",
+     "team": "in the sh lobby. straight up \"confing it\" and by \"it\", haha. well. let's justr say.   My fellow fascists",
+     "pts": 75,
+     "games": 48,
+     "wins": 19.6667,
+     "place": 62
+    },
+    {
+     "drafter": "GodMedusa",
+     "team": "Punani Punishers",
+     "pts": 73,
+     "games": 53,
+     "wins": 18.1667,
+     "place": 63
+    },
+    {
+     "drafter": "kangaroo",
+     "team": "unders and overs",
+     "pts": 71,
+     "games": 52,
+     "wins": 22.5833,
+     "place": 64
+    },
+    {
+     "drafter": "IvyCandy",
+     "team": "🦄",
+     "pts": 69,
+     "games": 53,
+     "wins": 18.3333,
+     "place": 65
+    }
+   ],
+   "opt": null
+  },
+  "13": {
+   "rows": [
+    {
+     "drafter": "anna",
+     "team": "anna’s dream team",
+     "pts": 145,
+     "games": 58,
+     "wins": 36.3333,
+     "place": 1
+    },
+    {
+     "drafter": "hemmie",
+     "team": "owl's army",
+     "pts": 140,
+     "games": 59,
+     "wins": 34.5714,
+     "place": 2
+    },
+    {
+     "drafter": "moomoom",
+     "team": "mittens4kittens",
+     "pts": 132,
+     "games": 58,
+     "wins": 31,
+     "place": 3
+    },
+    {
+     "drafter": "TedMosby",
+     "team": "best lib on site",
+     "pts": 132,
+     "games": 60,
+     "wins": 31.75,
+     "place": 3
+    },
+    {
+     "drafter": "Dave01",
+     "team": "Victory Mouses",
+     "pts": 130,
+     "games": 55,
+     "wins": 32.3333,
+     "place": 5
+    },
+    {
+     "drafter": "Skate01king",
+     "team": "BenefitOfTheDoubt",
+     "pts": 128,
+     "games": 58,
+     "wins": 32.1111,
+     "place": 6
+    },
+    {
+     "drafter": "sillylogic",
+     "team": "NotWinningThis (If I win this shame on everyone else) - now I am just typing to see if there is a character limit - oops, there seems to be none, oh, these silly folks!",
+     "pts": 127,
+     "games": 56,
+     "wins": 30.1667,
+     "place": 7
+    },
+    {
+     "drafter": "Manush",
+     "team": "Tomsymanuluck",
+     "pts": 123,
+     "games": 57,
+     "wins": 30.4286,
+     "place": 8
+    },
+    {
+     "drafter": "chorkadork",
+     "team": "women id kith irl",
+     "pts": 123,
+     "games": 58,
+     "wins": 31.75,
+     "place": 8
+    },
+    {
+     "drafter": "GodMedusa",
+     "team": "Baddies Only",
+     "pts": 122,
+     "games": 54,
+     "wins": 31.1667,
+     "place": 10
+    },
+    {
+     "drafter": "skinnyjosh",
+     "team": "#BANANNA",
+     "pts": 121,
+     "games": 61,
+     "wins": 31.25,
+     "place": 11
+    },
+    {
+     "drafter": "hyperbole",
+     "team": "Z123",
+     "pts": 118,
+     "games": 60,
+     "wins": 30.25,
+     "place": 12
+    },
+    {
+     "drafter": "Kylodor",
+     "team": "Big Blue Energy",
+     "pts": 117,
+     "games": 61,
+     "wins": 29.75,
+     "place": 13
+    },
+    {
+     "drafter": "TheJustStopO",
+     "team": "Perma Showering",
+     "pts": 116,
+     "games": 57,
+     "wins": 28.6667,
+     "place": 14
+    },
+    {
+     "drafter": "Warlock",
+     "team": "Duntatt jacked my hotwheels",
+     "pts": 114,
+     "games": 58,
+     "wins": 28.5,
+     "place": 15
+    },
+    {
+     "drafter": "S1mpleChess",
+     "team": "I am groot",
+     "pts": 113,
+     "games": 57,
+     "wins": 27.8889,
+     "place": 16
+    },
+    {
+     "drafter": "johnscoutman",
+     "team": "best friends and friends",
+     "pts": 113,
+     "games": 58,
+     "wins": 29.3333,
+     "place": 16
+    },
+    {
+     "drafter": "QuinnWuest",
+     "team": "ovuvuevuevue enyetuenwuevue ugbemugbem",
+     "pts": 110,
+     "games": 53,
+     "wins": 27.5,
+     "place": 18
+    },
+    {
+     "drafter": "PeinS",
+     "team": "The Pain",
+     "pts": 110,
+     "games": 54,
+     "wins": 27.4286,
+     "place": 18
+    },
+    {
+     "drafter": "Maximovic96",
+     "team": "Should have captained myself",
+     "pts": 110,
+     "games": 58,
+     "wins": 27.3333,
+     "place": 18
+    },
+    {
+     "drafter": "Dmc0603",
+     "team": "Grandpa Big D Danny’s Fantasy",
+     "pts": 108,
+     "games": 56,
+     "wins": 28.6667,
+     "place": 21
+    },
+    {
+     "drafter": "olong",
+     "team": "olong's big schlongs",
+     "pts": 108,
+     "games": 56,
+     "wins": 26.25,
+     "place": 21
+    },
+    {
+     "drafter": "gekke",
+     "team": ".",
+     "pts": 106,
+     "games": 54,
+     "wins": 26.8333,
+     "place": 23
+    },
+    {
+     "drafter": "NotKexhiluz",
+     "team": "aunties \"2365714\" fantasies",
+     "pts": 106,
+     "games": 56,
+     "wins": 29.3333,
+     "place": 23
+    },
+    {
+     "drafter": "GodApollo",
+     "team": "GOLDEN WIND!!",
+     "pts": 106,
+     "games": 57,
+     "wins": 27.3333,
+     "place": 23
+    },
+    {
+     "drafter": "themeeman",
+     "team": "no s*x b4 marriage",
+     "pts": 104,
+     "games": 52,
+     "wins": 25.4286,
+     "place": 26
+    },
+    {
+     "drafter": "abcdeFthis",
+     "team": "Alphabet Soup",
+     "pts": 103,
+     "games": 54,
+     "wins": 23.75,
+     "place": 27
+    },
+    {
+     "drafter": "dev",
+     "team": "ay papi",
+     "pts": 103,
+     "games": 54,
+     "wins": 25.75,
+     "place": 27
+    },
+    {
+     "drafter": "jimboo",
+     "team": "no",
+     "pts": 103,
+     "games": 55,
+     "wins": 28.3333,
+     "place": 27
+    },
+    {
+     "drafter": "SadNixon",
+     "team": "LA ON FIRE",
+     "pts": 102,
+     "games": 52,
+     "wins": 27.8333,
+     "place": 30
+    },
+    {
+     "drafter": "abmtreaty",
+     "team": "what",
+     "pts": 101,
+     "games": 51,
+     "wins": 26,
+     "place": 31
+    },
+    {
+     "drafter": "ceSchueler",
+     "team": "ceSecretWinners",
+     "pts": 99,
+     "games": 54,
+     "wins": 24.3333,
+     "place": 32
+    },
+    {
+     "drafter": "beyond2",
+     "team": "Beyond’s team",
+     "pts": 99,
+     "games": 61,
+     "wins": 25.1111,
+     "place": 32
+    },
+    {
+     "drafter": "omichManiac",
+     "team": "team",
+     "pts": 98,
+     "games": 54,
+     "wins": 24.5,
+     "place": 34
+    },
+    {
+     "drafter": "LyingLizard",
+     "team": "potatopanda",
+     "pts": 98,
+     "games": 58,
+     "wins": 26.25,
+     "place": 34
+    },
+    {
+     "drafter": "near1337",
+     "team": "Why?",
+     "pts": 97,
+     "games": 55,
+     "wins": 25.8333,
+     "place": 36
+    },
+    {
+     "drafter": "shiro",
+     "team": "notFATasy team.",
+     "pts": 96,
+     "games": 52,
+     "wins": 22.8889,
+     "place": 37
+    },
+    {
+     "drafter": "IvyCandy",
+     "team": "ivycorns v2",
+     "pts": 96,
+     "games": 55,
+     "wins": 25.5,
+     "place": 37
+    },
+    {
+     "drafter": "imbapingu",
+     "team": "Suspiciously Good",
+     "pts": 96,
+     "games": 57,
+     "wins": 25.5,
+     "place": 37
+    },
+    {
+     "drafter": "noooothitIer",
+     "team": "howdijou",
+     "pts": 95,
+     "games": 51,
+     "wins": 23.8889,
+     "place": 40
+    },
+    {
+     "drafter": "AliiM",
+     "team": "Alii",
+     "pts": 95,
+     "games": 54,
+     "wins": 24.8889,
+     "place": 40
+    },
+    {
+     "drafter": "JusNextLib",
+     "team": "33554432",
+     "pts": 94,
+     "games": 60,
+     "wins": 23.75,
+     "place": 42
+    },
+    {
+     "drafter": "NotAPrincePerry",
+     "team": "very perry",
+     "pts": 92,
+     "games": 54,
+     "wins": 24.6667,
+     "place": 43
+    },
+    {
+     "drafter": "what1",
+     "team": "WHAT?",
+     "pts": 92,
+     "games": 57,
+     "wins": 25.8333,
+     "place": 43
+    },
+    {
+     "drafter": "baaa",
+     "team": "sheep and goats",
+     "pts": 91,
+     "games": 54,
+     "wins": 26.1111,
+     "place": 45
+    },
+    {
+     "drafter": "ponzu",
+     "team": "Club Pingu : New Zealand Drift",
+     "pts": 91,
+     "games": 56,
+     "wins": 23.25,
+     "place": 45
+    },
+    {
+     "drafter": "xanderhawk",
+     "team": "Fthis penguin-lizard-hawk war near the bole",
+     "pts": 90,
+     "games": 51,
+     "wins": 23.3333,
+     "place": 47
+    },
+    {
+     "drafter": "olly97",
+     "team": "Trolly",
+     "pts": 90,
+     "games": 54,
+     "wins": 22.8889,
+     "place": 47
+    },
+    {
+     "drafter": "wanglebangle",
+     "team": "r4vc",
+     "pts": 88,
+     "games": 57,
+     "wins": 24,
+     "place": 49
+    },
+    {
+     "drafter": "JaxsonGamble",
+     "team": "YOUR TIERLISTS ARE WASHED AS FUCK",
+     "pts": 87,
+     "games": 52,
+     "wins": 22.5714,
+     "place": 50
+    },
+    {
+     "drafter": "DemonPhrixus",
+     "team": "team1",
+     "pts": 87,
+     "games": 53,
+     "wins": 23.4286,
+     "place": 50
+    },
+    {
+     "drafter": "SingSing",
+     "team": "King Arthur Came a Lot",
+     "pts": 86,
+     "games": 53,
+     "wins": 21.4286,
+     "place": 52
+    },
+    {
+     "drafter": "darkpsyduck",
+     "team": "avalon is a far superior game",
+     "pts": 86,
+     "games": 55,
+     "wins": 23.6667,
+     "place": 52
+    },
+    {
+     "drafter": "sorrose",
+     "team": ":libpopcorn:",
+     "pts": 86,
+     "games": 56,
+     "wins": 21.8333,
+     "place": 52
+    },
+    {
+     "drafter": "ItsMick78910",
+     "team": "Yet again trying for the spoon",
+     "pts": 84,
+     "games": 53,
+     "wins": 20.6667,
+     "place": 55
+    },
+    {
+     "drafter": "SilentChad",
+     "team": "Put Tank In A Mall",
+     "pts": 84,
+     "games": 53,
+     "wins": 20.5714,
+     "place": 55
+    },
+    {
+     "drafter": "Aisywaisy",
+     "team": "aisy's chancellors",
+     "pts": 78,
+     "games": 52,
+     "wins": 21.25,
+     "place": 57
+    },
+    {
+     "drafter": "Bremen",
+     "team": "Please Do Not Fantasy Draft Me Thank You!",
+     "pts": 77,
+     "games": 57,
+     "wins": 23.4286,
+     "place": 58
+    },
+    {
+     "drafter": "MasterBaiter",
+     "team": "cog riders",
+     "pts": 76,
+     "games": 54,
+     "wins": 21.5714,
+     "place": 59
+    },
+    {
+     "drafter": "Anji",
+     "team": "2025's greatest quackaholics",
+     "pts": 74,
+     "games": 52,
+     "wins": 18.75,
+     "place": 60
+    },
+    {
+     "drafter": "katiebug",
+     "team": "ARE YOU THE ONE TO WIN??",
+     "pts": 70,
+     "games": 48,
+     "wins": 20.5714,
+     "place": 61
+    }
+   ],
+   "opt": 198
+  },
+  "14": {
+   "rows": [
+    {
+     "drafter": "skinnyjosh",
+     "team": "Invited to the Disco",
+     "pts": 155,
+     "games": 54,
+     "wins": 35.2,
+     "place": 1
+    },
+    {
+     "drafter": "Evan",
+     "team": "nancyrose’s Bitch",
+     "pts": 145,
+     "games": 61,
+     "wins": 33.8,
+     "place": 2
+    },
+    {
+     "drafter": "DrCoke",
+     "team": "Naked Disco Noots",
+     "pts": 144,
+     "games": 60,
+     "wins": 35.9,
+     "place": 3
+    },
+    {
+     "drafter": "FacismSux",
+     "team": "ChatGPT’s Anti Fantasy Fantasy",
+     "pts": 142,
+     "games": 57,
+     "wins": 34.6,
+     "place": 4
+    },
+    {
+     "drafter": "wanglebangle",
+     "team": "imagine being so scared of me u ask to be traded onto a team where everyone hates u LMFAO wiltwiltwilt harder",
+     "pts": 140,
+     "games": 54,
+     "wins": 32.3,
+     "place": 5
+    },
+    {
+     "drafter": "ashleyyyyyy",
+     "team": "sixty neiners revival",
+     "pts": 138,
+     "games": 57,
+     "wins": 33.1,
+     "place": 6
+    },
+    {
+     "drafter": "Spellblade",
+     "team": "Definitely Going To Win",
+     "pts": 138,
+     "games": 58,
+     "wins": 34.0,
+     "place": 6
+    },
+    {
+     "drafter": "ruki",
+     "team": "***",
+     "pts": 138,
+     "games": 60,
+     "wins": 33.3,
+     "place": 6
+    },
+    {
+     "drafter": "dev",
+     "team": "ay papi",
+     "pts": 137,
+     "games": 58,
+     "wins": 32.9,
+     "place": 9
+    },
+    {
+     "drafter": "hannah8",
+     "team": "the hannarchy",
+     "pts": 135,
+     "games": 58,
+     "wins": 32.8,
+     "place": 10
+    },
+    {
+     "drafter": "hummus",
+     "team": "The E-haters and friends",
+     "pts": 134,
+     "games": 57,
+     "wins": 31.6,
+     "place": 11
+    },
+    {
+     "drafter": "GodMedusa",
+     "team": "Ladies Night",
+     "pts": 131,
+     "games": 57,
+     "wins": 33.3,
+     "place": 12
+    },
+    {
+     "drafter": "Jules",
+     "team": "Ecret Shitlers",
+     "pts": 129,
+     "games": 54,
+     "wins": 31.7,
+     "place": 13
+    },
+    {
+     "drafter": "kangaroo",
+     "team": "Spoonheads",
+     "pts": 129,
+     "games": 60,
+     "wins": 30.6,
+     "place": 13
+    },
+    {
+     "drafter": "Aisywaisy",
+     "team": "The Tortured SEs Department",
+     "pts": 128,
+     "games": 61,
+     "wins": 31.9,
+     "place": 15
+    },
+    {
+     "drafter": "Libural",
+     "team": "Good Boys",
+     "pts": 126,
+     "games": 54,
+     "wins": 29.5,
+     "place": 16
+    },
+    {
+     "drafter": "bubsidos",
+     "team": "alphabet",
+     "pts": 124,
+     "games": 54,
+     "wins": 31.4,
+     "place": 17
+    },
+    {
+     "drafter": "Maximovic96",
+     "team": "If near drafted this team he would have won tourney",
+     "pts": 124,
+     "games": 56,
+     "wins": 30.1,
+     "place": 17
+    },
+    {
+     "drafter": "themeeman",
+     "team": "some team",
+     "pts": 124,
+     "games": 58,
+     "wins": 28.8,
+     "place": 17
+    },
+    {
+     "drafter": "SadNixon",
+     "team": "Busy Busy Busy",
+     "pts": 124,
+     "games": 60,
+     "wins": 28.8,
+     "place": 17
+    },
+    {
+     "drafter": "jemjey",
+     "team": "beeg deecks",
+     "pts": 123,
+     "games": 54,
+     "wins": 29.1,
+     "place": 21
+    },
+    {
+     "drafter": "near1337",
+     "team": "Leftovers",
+     "pts": 123,
+     "games": 57,
+     "wins": 28.7,
+     "place": 21
+    },
+    {
+     "drafter": "Nyan",
+     "team": "One Fas Two Fas Red Fas Blue Fas",
+     "pts": 122,
+     "games": 60,
+     "wins": 30.5,
+     "place": 23
+    },
+    {
+     "drafter": "moomoom",
+     "team": "Mittens' Kittens 5: The More the Mittenser",
+     "pts": 122,
+     "games": 62,
+     "wins": 29.3,
+     "place": 23
+    },
+    {
+     "drafter": "QuinnWuest",
+     "team": "quinn wuest joseph mccocknballs",
+     "pts": 121,
+     "games": 49,
+     "wins": 28.0,
+     "place": 25
+    },
+    {
+     "drafter": "AMurph31",
+     "team": "I have one game on site idk who anyone is",
+     "pts": 119,
+     "games": 52,
+     "wins": 28.3,
+     "place": 26
+    },
+    {
+     "drafter": "TheJustStopO",
+     "team": "Pingu prevents me self picking D=",
+     "pts": 117,
+     "games": 56,
+     "wins": 27.8,
+     "place": 27
+    },
+    {
+     "drafter": "abcdeFthis",
+     "team": "Alphabet Soup",
+     "pts": 115,
+     "games": 51,
+     "wins": 26.2,
+     "place": 28
+    },
+    {
+     "drafter": "Mertix96",
+     "team": "Mertix' Majority",
+     "pts": 115,
+     "games": 54,
+     "wins": 27.1,
+     "place": 28
+    },
+    {
+     "drafter": "BurritoMan",
+     "team": "Liburritos",
+     "pts": 115,
+     "games": 55,
+     "wins": 29.6,
+     "place": 28
+    },
+    {
+     "drafter": "itszak",
+     "team": "GunTakersOnly",
+     "pts": 114,
+     "games": 55,
+     "wins": 28.0,
+     "place": 31
+    },
+    {
+     "drafter": "0livier",
+     "team": "not Pingu",
+     "pts": 114,
+     "games": 62,
+     "wins": 27.8,
+     "place": 31
+    },
+    {
+     "drafter": "NachtKreatur",
+     "team": "BBL'D: Brazilian Blacklisted",
+     "pts": 113,
+     "games": 55,
+     "wins": 25.4,
+     "place": 33
+    },
+    {
+     "drafter": "Anji",
+     "team": "waddleton inc.",
+     "pts": 112,
+     "games": 57,
+     "wins": 25.5,
+     "place": 34
+    },
+    {
+     "drafter": "SilentChad",
+     "team": "World War 3",
+     "pts": 111,
+     "games": 57,
+     "wins": 25.9,
+     "place": 35
+    },
+    {
+     "drafter": "what1",
+     "team": "i sure hope my picks play the most games in their round",
+     "pts": 108,
+     "games": 51,
+     "wins": 25.2,
+     "place": 36
+    },
+    {
+     "drafter": "Kingbrucey",
+     "team": "The losers",
+     "pts": 108,
+     "games": 54,
+     "wins": 25.3,
+     "place": 36
+    },
+    {
+     "drafter": "hyperbole",
+     "team": "FantaZy",
+     "pts": 108,
+     "games": 57,
+     "wins": 27.2,
+     "place": 36
+    },
+    {
+     "drafter": "nooooot",
+     "team": "Team 2",
+     "pts": 108,
+     "games": 57,
+     "wins": 26.2,
+     "place": 36
+    },
+    {
+     "drafter": "omichManiac",
+     "team": "Original noot team (trade tariffs 100%)",
+     "pts": 108,
+     "games": 57,
+     "wins": 26.2,
+     "place": 36
+    },
+    {
+     "drafter": "Dave01",
+     "team": "Operation Dave Thunder",
+     "pts": 108,
+     "games": 59,
+     "wins": 26.3,
+     "place": 36
+    },
+    {
+     "drafter": "GodApollo",
+     "team": "Nonchalant 😐",
+     "pts": 108,
+     "games": 59,
+     "wins": 27.0,
+     "place": 36
+    },
+    {
+     "drafter": "Skate01king",
+     "team": "Doctor D",
+     "pts": 108,
+     "games": 60,
+     "wins": 26.3,
+     "place": 36
+    },
+    {
+     "drafter": "AigFalcon",
+     "team": "Galacticos",
+     "pts": 105,
+     "games": 55,
+     "wins": 25.2,
+     "place": 44
+    },
+    {
+     "drafter": "anna",
+     "team": "the best team ever",
+     "pts": 104,
+     "games": 47,
+     "wins": 25.3,
+     "place": 45
+    },
+    {
+     "drafter": "promanos",
+     "team": "Promanos",
+     "pts": 104,
+     "games": 55,
+     "wins": 23.7,
+     "place": 45
+    },
+    {
+     "drafter": "olly97",
+     "team": "olly",
+     "pts": 104,
+     "games": 58,
+     "wins": 26.1,
+     "place": 45
+    },
+    {
+     "drafter": "hemmie",
+     "team": "I don't like naming stuf",
+     "pts": 103,
+     "games": 58,
+     "wins": 23.4,
+     "place": 48
+    },
+    {
+     "drafter": "S1MPLECHESS",
+     "team": "Cuties Team",
+     "pts": 102,
+     "games": 55,
+     "wins": 23.6,
+     "place": 49
+    },
+    {
+     "drafter": "JusNextLib",
+     "team": "!",
+     "pts": 100,
+     "games": 49,
+     "wins": 25.3,
+     "place": 50
+    },
+    {
+     "drafter": "Manush",
+     "team": "Ployzero5",
+     "pts": 98,
+     "games": 56,
+     "wins": 23.8,
+     "place": 51
+    },
+    {
+     "drafter": "DarkMahge",
+     "team": "Winner Winner Mahgic Dinner",
+     "pts": 95,
+     "games": 52,
+     "wins": 22.7,
+     "place": 52
+    },
+    {
+     "drafter": "pinguREFORMED",
+     "team": "quack",
+     "pts": 95,
+     "games": 55,
+     "wins": 22.8,
+     "place": 52
+    },
+    {
+     "drafter": "NotAPrincePerry",
+     "team": "banana",
+     "pts": 95,
+     "games": 56,
+     "wins": 22.6,
+     "place": 52
+    },
+    {
+     "drafter": "Higler",
+     "team": "Rogue Maggots",
+     "pts": 94,
+     "games": 50,
+     "wins": 23.6,
+     "place": 55
+    },
+    {
+     "drafter": "GioIzHawt",
+     "team": "Rubber Ducks",
+     "pts": 94,
+     "games": 55,
+     "wins": 22.9,
+     "place": 55
+    },
+    {
+     "drafter": "ImAnAnt",
+     "team": "Upstanding Citizens of SH.io",
+     "pts": 94,
+     "games": 57,
+     "wins": 22.3,
+     "place": 55
+    },
+    {
+     "drafter": "420llamacuts",
+     "team": "IDK what SH is",
+     "pts": 86,
+     "games": 50,
+     "wins": 18.4,
+     "place": 58
+    },
+    {
+     "drafter": "MasterBaiter",
+     "team": "Thatfuckingbirdthatihate",
+     "pts": 86,
+     "games": 51,
+     "wins": 21.7,
+     "place": 58
+    },
+    {
+     "drafter": "SecretIvy",
+     "team": "Ivycorns",
+     "pts": 84,
+     "games": 50,
+     "wins": 21.0,
+     "place": 60
+    },
+    {
+     "drafter": "casdude",
+     "team": "piss",
+     "pts": 75,
+     "games": 45,
+     "wins": 21.3,
+     "place": 61
+    }
+   ],
+   "opt": 223
+  },
+  "15": {
+   "rows": [
+    {
+     "drafter": "abcdeFthis",
+     "team": "Alphabet Soup",
+     "pts": 138,
+     "games": 54,
+     "wins": 31.7,
+     "place": 1
+    },
+    {
+     "drafter": "moira",
+     "team": "Nixon = Bald",
+     "pts": 133,
+     "games": 52,
+     "wins": 32.2,
+     "place": 2
+    },
+    {
+     "drafter": "olong",
+     "team": "chads I would drink with",
+     "pts": 133,
+     "games": 53,
+     "wins": 30.5,
+     "place": 2
+    },
+    {
+     "drafter": "Sorrose",
+     "team": "Lying Is The Most Fun A Lib Can Have Before Deck Is Over",
+     "pts": 130,
+     "games": 55,
+     "wins": 29.2,
+     "place": 4
+    },
+    {
+     "drafter": "hemmie",
+     "team": "A TEAM A TEAM A TEAM",
+     "pts": 129,
+     "games": 55,
+     "wins": 30.8,
+     "place": 5
+    },
+    {
+     "drafter": "IvyCandy",
+     "team": "Ivycorns",
+     "pts": 128,
+     "games": 58,
+     "wins": 27.9,
+     "place": 6
+    },
+    {
+     "drafter": "ashleyyyyyy",
+     "team": "DOMS",
+     "pts": 126,
+     "games": 54,
+     "wins": 30.5,
+     "place": 7
+    },
+    {
+     "drafter": "Olly97",
+     "team": "losers",
+     "pts": 126,
+     "games": 54,
+     "wins": 28.8,
+     "place": 7
+    },
+    {
+     "drafter": "darkmahge",
+     "team": "Last Tourney Night",
+     "pts": 125,
+     "games": 58,
+     "wins": 31.5,
+     "place": 9
+    },
+    {
+     "drafter": "TboneNya",
+     "team": "A TEAM A TEAM A TEAM",
+     "pts": 122,
+     "games": 56,
+     "wins": 28.0,
+     "place": 10
+    },
+    {
+     "drafter": "xanderhawk",
+     "team": "HawkZone",
+     "pts": 122,
+     "games": 56,
+     "wins": 29.8,
+     "place": 10
+    },
+    {
+     "drafter": "SadNixon",
+     "team": "Dick in a Box",
+     "pts": 122,
+     "games": 62,
+     "wins": 28.3,
+     "place": 10
+    },
+    {
+     "drafter": "skinnyjosh",
+     "team": "NYAFT",
+     "pts": 121,
+     "games": 52,
+     "wins": 28.8,
+     "place": 13
+    },
+    {
+     "drafter": "RefRain",
+     "team": "Dreamy Dragons",
+     "pts": 121,
+     "games": 56,
+     "wins": 30.0,
+     "place": 13
+    },
+    {
+     "drafter": "Kendall",
+     "team": "Didn’t we just have one of these?",
+     "pts": 121,
+     "games": 58,
+     "wins": 28.1,
+     "place": 13
+    },
+    {
+     "drafter": "moomoom",
+     "team": "mittenskittens 6: surely they are cats by now?",
+     "pts": 120,
+     "games": 54,
+     "wins": 27.7,
+     "place": 16
+    },
+    {
+     "drafter": "FacismSux",
+     "team": "Is this the real life? Is this just fantasy?",
+     "pts": 120,
+     "games": 56,
+     "wins": 29.3,
+     "place": 16
+    },
+    {
+     "drafter": "ManuSH",
+     "team": "ManuWON",
+     "pts": 120,
+     "games": 58,
+     "wins": 29.5,
+     "place": 16
+    },
+    {
+     "drafter": "JaxsonGamble",
+     "team": "the last topdeck",
+     "pts": 118,
+     "games": 55,
+     "wins": 30.0,
+     "place": 19
+    },
+    {
+     "drafter": "retribution1st",
+     "team": "hiiiiiiiiiiiiiiiiii",
+     "pts": 118,
+     "games": 58,
+     "wins": 28.6,
+     "place": 19
+    },
+    {
+     "drafter": "DrCoke",
+     "team": "Pete's Perfect People",
+     "pts": 117,
+     "games": 53,
+     "wins": 28.3,
+     "place": 21
+    },
+    {
+     "drafter": "chorkadork",
+     "team": "Ladies with whom I'd make babies",
+     "pts": 117,
+     "games": 57,
+     "wins": 28.7,
+     "place": 21
+    },
+    {
+     "drafter": "Spellblade",
+     "team": "sus amogus",
+     "pts": 116,
+     "games": 57,
+     "wins": 28.2,
+     "place": 23
+    },
+    {
+     "drafter": "Aisywaisy",
+     "team": "The Life of a CNH Girl",
+     "pts": 115,
+     "games": 55,
+     "wins": 27.2,
+     "place": 24
+    },
+    {
+     "drafter": "kangaroo",
+     "team": "Spoonerism",
+     "pts": 115,
+     "games": 55,
+     "wins": 26.2,
+     "place": 24
+    },
+    {
+     "drafter": "anna",
+     "team": "hitlermania",
+     "pts": 115,
+     "games": 57,
+     "wins": 28.3,
+     "place": 24
+    },
+    {
+     "drafter": "Habsburgher",
+     "team": "The Divas Reunion Evolved (TD RE)",
+     "pts": 112,
+     "games": 53,
+     "wins": 26.5,
+     "place": 27
+    },
+    {
+     "drafter": "S1mpleChess",
+     "team": "I am groot",
+     "pts": 111,
+     "games": 57,
+     "wins": 25.3,
+     "place": 28
+    },
+    {
+     "drafter": "aziza",
+     "team": "draft better bro",
+     "pts": 110,
+     "games": 55,
+     "wins": 21.3,
+     "place": 29
+    },
+    {
+     "drafter": "SilentChad",
+     "team": "SHOSPLE COLUPIS",
+     "pts": 110,
+     "games": 56,
+     "wins": 25.8,
+     "place": 29
+    },
+    {
+     "drafter": "ANTI2KHERO",
+     "team": "Gio X (roe v wade) 💖",
+     "pts": 109,
+     "games": 53,
+     "wins": 27.0,
+     "place": 31
+    },
+    {
+     "drafter": "kiaan",
+     "team": "kiki.k",
+     "pts": 108,
+     "games": 50,
+     "wins": 26.4,
+     "place": 32
+    },
+    {
+     "drafter": "GodMedusa",
+     "team": "Eligible Bachelors",
+     "pts": 108,
+     "games": 52,
+     "wins": 24.6,
+     "place": 32
+    },
+    {
+     "drafter": "Anji",
+     "team": "this is a ducktatorship",
+     "pts": 107,
+     "games": 53,
+     "wins": 25.2,
+     "place": 34
+    },
+    {
+     "drafter": "JusNextLib",
+     "team": "qwerty",
+     "pts": 107,
+     "games": 58,
+     "wins": 25.5,
+     "place": 34
+    },
+    {
+     "drafter": "minie",
+     "team": "Spinners",
+     "pts": 106,
+     "games": 56,
+     "wins": 25.2,
+     "place": 36
+    },
+    {
+     "drafter": "wanglebangle",
+     "team": "Ladies all across the world, listen up, we're looking for recruits",
+     "pts": 105,
+     "games": 54,
+     "wins": 27.2,
+     "place": 37
+    },
+    {
+     "drafter": "ploric",
+     "team": "ploric’s fantasy team",
+     "pts": 105,
+     "games": 56,
+     "wins": 23.8,
+     "place": 37
+    },
+    {
+     "drafter": "nooothitler",
+     "team": "ok",
+     "pts": 103,
+     "games": 52,
+     "wins": 24.3,
+     "place": 39
+    },
+    {
+     "drafter": "Buncha",
+     "team": "Buncha's Fantasy Team 4",
+     "pts": 103,
+     "games": 54,
+     "wins": 23.6,
+     "place": 39
+    },
+    {
+     "drafter": "gekke",
+     "team": "140 icecream shops",
+     "pts": 100,
+     "games": 53,
+     "wins": 24.4,
+     "place": 41
+    },
+    {
+     "drafter": "Style",
+     "team": "aaaaa",
+     "pts": 100,
+     "games": 53,
+     "wins": 24.5,
+     "place": 41
+    },
+    {
+     "drafter": "pinguREFORMED",
+     "team": "yall r playing for second",
+     "pts": 96,
+     "games": 56,
+     "wins": 23.5,
+     "place": 43
+    },
+    {
+     "drafter": "hannah8",
+     "team": "the hannarchy returns",
+     "pts": 95,
+     "games": 56,
+     "wins": 23.3,
+     "place": 44
+    },
+    {
+     "drafter": "QuinnWuest",
+     "team": "gorls 💅",
+     "pts": 94,
+     "games": 56,
+     "wins": 24.5,
+     "place": 45
+    },
+    {
+     "drafter": "AvaRG",
+     "team": "MarinKitagawa",
+     "pts": 92,
+     "games": 56,
+     "wins": 22.8,
+     "place": 46
+    },
+    {
+     "drafter": "Warlock",
+     "team": "Navneet in round 10 LOL!!",
+     "pts": 90,
+     "games": 55,
+     "wins": 22.7,
+     "place": 47
+    },
+    {
+     "drafter": "chamelion",
+     "team": "idk",
+     "pts": 86,
+     "games": 57,
+     "wins": 21.0,
+     "place": 48
+    },
+    {
+     "drafter": "Gamethrower",
+     "team": "antidisestablishmentarianism",
+     "pts": 84,
+     "games": 56,
+     "wins": 20.5,
+     "place": 49
+    },
+    {
+     "drafter": "NachtKreatur",
+     "team": "CAPS LOCK ENGAGED",
+     "pts": 75,
+     "games": 52,
+     "wins": 20.2,
+     "place": 50
+    }
+   ],
+   "opt": 222
+  },
+  "16": {
+   "rows": [
+    {
+     "drafter": "RyanLockwood",
+     "team": "ay papi",
+     "pts": 178,
+     "games": 66,
+     "wins": 41.3,
+     "place": 1
+    },
+    {
+     "drafter": "IvyCandy",
+     "team": "I V Y",
+     "pts": 177,
+     "games": 69,
+     "wins": 41.7,
+     "place": 2
+    },
+    {
+     "drafter": "moomoom",
+     "team": "moom's main coones",
+     "pts": 173,
+     "games": 71,
+     "wins": 41.6,
+     "place": 3
+    },
+    {
+     "drafter": "Joan",
+     "team": "Could I get a burrito with white rice, black beans, chicken, queso, corn, spicy salsa, lettuce, no sour cream, I’m pretty sure I didn’t say sour cream, and chips. No I would not like to round up for charity. (Chipotle order)",
+     "pts": 164,
+     "games": 67,
+     "wins": 39.4,
+     "place": 4
+    },
+    {
+     "drafter": "Spellblade",
+     "team": "I didn't forget this time",
+     "pts": 163,
+     "games": 63,
+     "wins": 38.2,
+     "place": 5
+    },
+    {
+     "drafter": "Dmc0603",
+     "team": "Enokii’s bus driver",
+     "pts": 160,
+     "games": 61,
+     "wins": 35.0,
+     "place": 6
+    },
+    {
+     "drafter": "LyingLizard",
+     "team": "sparklebunny",
+     "pts": 160,
+     "games": 62,
+     "wins": 38.3,
+     "place": 6
+    },
+    {
+     "drafter": "Fiora",
+     "team": "Combinatorical Wisdom",
+     "pts": 158,
+     "games": 71,
+     "wins": 40.1,
+     "place": 8
+    },
+    {
+     "drafter": "ploric",
+     "team": "minus 47",
+     "pts": 157,
+     "games": 62,
+     "wins": 38.0,
+     "place": 9
+    },
+    {
+     "drafter": "S1mpleChess",
+     "team": "S1mpleSH",
+     "pts": 154,
+     "games": 64,
+     "wins": 36.3,
+     "place": 10
+    },
+    {
+     "drafter": "wanglebangle",
+     "team": "The Rage Baiter issue 3 out soon!",
+     "pts": 154,
+     "games": 68,
+     "wins": 39.4,
+     "place": 10
+    },
+    {
+     "drafter": "AigFalcon",
+     "team": "Galacticos",
+     "pts": 152,
+     "games": 63,
+     "wins": 36.7,
+     "place": 12
+    },
+    {
+     "drafter": "TheHats",
+     "team": "H.A.T.S",
+     "pts": 152,
+     "games": 63,
+     "wins": 36.7,
+     "place": 12
+    },
+    {
+     "drafter": "gekke",
+     "team": "Smooth Sailing",
+     "pts": 150,
+     "games": 63,
+     "wins": 35.5,
+     "place": 14
+    },
+    {
+     "drafter": "Maximovic96",
+     "team": "It’s coming home 🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+     "pts": 149,
+     "games": 65,
+     "wins": 36.8,
+     "place": 15
+    },
+    {
+     "drafter": "retribution1st",
+     "team": "chilly villys",
+     "pts": 145,
+     "games": 66,
+     "wins": 36.4,
+     "place": 16
+    },
+    {
+     "drafter": "sidewalkill",
+     "team": "Side's (Gas) Siponers",
+     "pts": 145,
+     "games": 66,
+     "wins": 36.8,
+     "place": 16
+    },
+    {
+     "drafter": "Anti2khero",
+     "team": "I only pick aura players",
+     "pts": 144,
+     "games": 65,
+     "wins": 33.4,
+     "place": 18
+    },
+    {
+     "drafter": "GodMedusa",
+     "team": "TPQ's: The Sequel",
+     "pts": 143,
+     "games": 62,
+     "wins": 32.9,
+     "place": 19
+    },
+    {
+     "drafter": "anna",
+     "team": "cottonball's favs!",
+     "pts": 143,
+     "games": 69,
+     "wins": 37.1,
+     "place": 19
+    },
+    {
+     "drafter": "Refrain",
+     "team": "Miraidon",
+     "pts": 141,
+     "games": 67,
+     "wins": 35.2,
+     "place": 21
+    },
+    {
+     "drafter": "kangaroo",
+     "team": "16",
+     "pts": 140,
+     "games": 68,
+     "wins": 30.2,
+     "place": 22
+    },
+    {
+     "drafter": "Sorrose",
+     "team": "i've got big expectations",
+     "pts": 139,
+     "games": 63,
+     "wins": 34.4,
+     "place": 23
+    },
+    {
+     "drafter": "skinnyjosh",
+     "team": "CaptainJosh",
+     "pts": 138,
+     "games": 65,
+     "wins": 34.8,
+     "place": 24
+    },
+    {
+     "drafter": "GodApollo",
+     "team": "Ruby’s ELO Reapers",
+     "pts": 136,
+     "games": 65,
+     "wins": 35.6,
+     "place": 25
+    },
+    {
+     "drafter": "JackKelly",
+     "team": "Sorry for cursing your tournaments",
+     "pts": 136,
+     "games": 65,
+     "wins": 32.0,
+     "place": 25
+    },
+    {
+     "drafter": "JusNextLib",
+     "team": "nekky fan club",
+     "pts": 135,
+     "games": 61,
+     "wins": 30.8,
+     "place": 27
+    },
+    {
+     "drafter": "nooothitler",
+     "team": "Noot",
+     "pts": 135,
+     "games": 62,
+     "wins": 32.8,
+     "place": 27
+    },
+    {
+     "drafter": "NotAPrincePerry",
+     "team": "very perry",
+     "pts": 134,
+     "games": 66,
+     "wins": 36.2,
+     "place": 29
+    },
+    {
+     "drafter": "evan",
+     "team": "Nancy’s Bitch",
+     "pts": 134,
+     "games": 68,
+     "wins": 33.5,
+     "place": 29
+    },
+    {
+     "drafter": "sillylogic",
+     "team": "Let's go choo choo meta! (PS: whoever plays choo choo meta successfully in the tourney, know that I will ja you in every game pre-hz we ever play together).",
+     "pts": 133,
+     "games": 67,
+     "wins": 33.6,
+     "place": 31
+    },
+    {
+     "drafter": "hemmie",
+     "team": "Solvation Army",
+     "pts": 132,
+     "games": 63,
+     "wins": 31.0,
+     "place": 32
+    },
+    {
+     "drafter": "kexREFORMED",
+     "team": "owl be back",
+     "pts": 132,
+     "games": 63,
+     "wins": 31.0,
+     "place": 32
+    },
+    {
+     "drafter": "FacismSux",
+     "team": "‎",
+     "pts": 131,
+     "games": 62,
+     "wins": 34.0,
+     "place": 34
+    },
+    {
+     "drafter": "olong",
+     "team": "oolong's big schlongs",
+     "pts": 131,
+     "games": 69,
+     "wins": 33.2,
+     "place": 34
+    },
+    {
+     "drafter": "jemjey",
+     "team": "alternate universe",
+     "pts": 130,
+     "games": 68,
+     "wins": 34.8,
+     "place": 36
+    },
+    {
+     "drafter": "SadNixon",
+     "team": "Huntington-Hill",
+     "pts": 130,
+     "games": 69,
+     "wins": 32.1,
+     "place": 36
+    },
+    {
+     "drafter": "JaxsonGamble",
+     "team": "EL MACHO",
+     "pts": 129,
+     "games": 63,
+     "wins": 32.3,
+     "place": 38
+    },
+    {
+     "drafter": "near1337",
+     "team": "Honest workers",
+     "pts": 129,
+     "games": 63,
+     "wins": 32.7,
+     "place": 38
+    },
+    {
+     "drafter": "omichmaniac",
+     "team": "Fantasy isnt really this hard",
+     "pts": 128,
+     "games": 63,
+     "wins": 32.1,
+     "place": 40
+    },
+    {
+     "drafter": "Nicomismo",
+     "team": "Nico is always Lib",
+     "pts": 128,
+     "games": 66,
+     "wins": 33.3,
+     "place": 40
+    },
+    {
+     "drafter": "Libural",
+     "team": "rnGamerz",
+     "pts": 126,
+     "games": 65,
+     "wins": 31.7,
+     "place": 42
+    },
+    {
+     "drafter": "abcdeFthis",
+     "team": "Alphabet Soup",
+     "pts": 126,
+     "games": 66,
+     "wins": 31.3,
+     "place": 42
+    },
+    {
+     "drafter": "NachtKreatur",
+     "team": "Drop for SE",
+     "pts": 125,
+     "games": 63,
+     "wins": 32.7,
+     "place": 44
+    },
+    {
+     "drafter": "hyperbole",
+     "team": "Wooden spoon team",
+     "pts": 125,
+     "games": 66,
+     "wins": 30.8,
+     "place": 44
+    },
+    {
+     "drafter": "420llamacuts",
+     "team": "100% Hitty wr",
+     "pts": 124,
+     "games": 64,
+     "wins": 29.9,
+     "place": 46
+    },
+    {
+     "drafter": "Talentless",
+     "team": "Secret Hitler's Talentless Show",
+     "pts": 124,
+     "games": 64,
+     "wins": 34.5,
+     "place": 46
+    },
+    {
+     "drafter": "Aisywaisy",
+     "team": "karma is the guy with SE",
+     "pts": 121,
+     "games": 66,
+     "wins": 29.5,
+     "place": 48
+    },
+    {
+     "drafter": "DarkMahge",
+     "team": "The Hitler That Got Away",
+     "pts": 119,
+     "games": 64,
+     "wins": 32.8,
+     "place": 49
+    },
+    {
+     "drafter": "TheJustStopO",
+     "team": "Bubu Cheer",
+     "pts": 117,
+     "games": 62,
+     "wins": 30.1,
+     "place": 50
+    },
+    {
+     "drafter": "Style1234",
+     "team": "aaaa",
+     "pts": 116,
+     "games": 57,
+     "wins": 27.3,
+     "place": 51
+    },
+    {
+     "drafter": "WettyFap",
+     "team": "The fappers",
+     "pts": 116,
+     "games": 61,
+     "wins": 28.4,
+     "place": 51
+    },
+    {
+     "drafter": "TBoneNya",
+     "team": "Take 2 of Nya's SH16 Picks",
+     "pts": 116,
+     "games": 62,
+     "wins": 28.5,
+     "place": 51
+    },
+    {
+     "drafter": "ashleyyyyyy",
+     "team": "mama happy",
+     "pts": 115,
+     "games": 62,
+     "wins": 29.8,
+     "place": 54
+    },
+    {
+     "drafter": "ZillinzLib",
+     "team": "GREEN DREAM TEAM",
+     "pts": 115,
+     "games": 63,
+     "wins": 29.5,
+     "place": 54
+    },
+    {
+     "drafter": "Stromblessed",
+     "team": "Stromcurseds",
+     "pts": 113,
+     "games": 60,
+     "wins": 27.3,
+     "place": 56
+    },
+    {
+     "drafter": "gamesolver",
+     "team": "runningBAD",
+     "pts": 112,
+     "games": 66,
+     "wins": 28.7,
+     "place": 57
+    },
+    {
+     "drafter": "MontyJava",
+     "team": "[Insert name here]",
+     "pts": 108,
+     "games": 58,
+     "wins": 26.3,
+     "place": 58
+    },
+    {
+     "drafter": "Gus1341",
+     "team": "Gus' Bus",
+     "pts": 108,
+     "games": 59,
+     "wins": 27.3,
+     "place": 58
+    },
+    {
+     "drafter": "BasicNerd",
+     "team": "Wöke Libruls",
+     "pts": 106,
+     "games": 63,
+     "wins": 26.3,
+     "place": 60
+    },
+    {
+     "drafter": "jimboo",
+     "team": "your mom",
+     "pts": 104,
+     "games": 58,
+     "wins": 24.9,
+     "place": 61
+    },
+    {
+     "drafter": "benjamin172",
+     "team": "boring name",
+     "pts": 103,
+     "games": 63,
+     "wins": 27.4,
+     "place": 62
+    },
+    {
+     "drafter": "Ratstar",
+     "team": "Legion of the Rat",
+     "pts": 102,
+     "games": 64,
+     "wins": 26.8,
+     "place": 63
+    },
+    {
+     "drafter": "Mymy",
+     "team": "Heart of Golds",
+     "pts": 93,
+     "games": 56,
+     "wins": 23.2,
+     "place": 64
+    },
+    {
+     "drafter": "SilentChad",
+     "team": "Gamba",
+     "pts": 87,
+     "games": 60,
+     "wins": 22.6,
+     "place": 65
+    }
+   ],
+   "opt": 245
+  }
+ }
+}

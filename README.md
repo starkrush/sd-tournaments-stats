@@ -42,6 +42,12 @@ Past SH tournaments (#1 to #16) are built by hand, since they no longer change: 
 - Points: official team totals (Teams tab) and personal scores (Personal Stats) are used as they are. Per-game points
   are read where a tournament sheet has a Points column (#6, #8, #11, #12, #14, #15, #16); otherwise null.
 - `archive/data/sh/names_cross.csv` is the owner's SH -> Avalon name list; "yes" rows become `cross` in sh.json.
+- `python3 -I archive/build/sh_extra.py` reads MVP, Dark Horse and organisers (global sheet, Global tab) and every tournament's
+  Fantasy League tab (SH #6 on) into `archive/data/sh/extra.json`; sh_build.py adds them (names mapped to current names).
+- Odds after every game: `node archive/build/sh_hist.js archive/sh.json archive/data/sh/hist.json 200000` (about 3 minutes),
+  then sh_build.py again to merge it. Only tournaments with points for every game get odds (#6, #8, #11, #12, #14, #15, #16).
+  Model: each game 3 random teams are the Fascist side, which wins at the all-SH rate; winners score the game's points
+  (split parts separately); ties on wins; the gap between the sheet's totals and the game rows comes off after the last game.
 
 ## New tournament
 1. Edit `sync/config.json`: `"active": true`, new `tournament` number and `sheet_id`. Reset `sync/last.json` to `{"g": 0, "pts": null}`.

@@ -400,7 +400,9 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
     game: function () { return GAME; }, cur: function () { return cur; }, view: function () { return view; }, setView: function (v) { view = v; },
     prof: function (v) { if (v !== undefined) profP = v; return profP; }, h2h: function (v) { if (v !== undefined) h2hP = v; return h2hP; },
     hide: function () { return hideT; }, mode: function (v) { if (v !== undefined) mode = v; return mode; }, back: function () { return back; },
-    body: body, show: function () { show(); }, ARCH: ARCH, FS: function () { return FS(); }, rng: function () { return rng(); }
+    body: body, show: function () { show(); }, ARCH: ARCH, FS: function () { return FS(); }, rng: function () { return rng(); },
+    /* the Avalon views' own pieces, so the Secret Hitler versions look the same */
+    zNote: zNote, msRun: msRun, msWin: msWin, msOdds: msOdds, calHtml: calHtml, calWire: calWire
   };
   if (GAME !== 'av') shLoad();
 
@@ -410,11 +412,11 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
     players: [['lead', 'Leaderboards'], ['aplayers', 'Players'], ['profile', 'Player profile'], ['h2h', 'Head to head'], ['coach', 'Coaching'], ['afantasy', 'Fantasy']],
     nerdy: [['overall', 'Overall'], ['momentum', 'Momentum'], ['gameodds', 'Odds vs results'], ['misc', 'Rare streaks'], ['adraft', 'Draft']]
   };
-  /* Secret Hitler on its own has fewer all-time tabs */
+  /* Secret Hitler on its own: no draft tab (no draft orders yet), and a game modes tab */
   var SHGRP = {
-    teams: [['hof', 'Hall of Fame'], ['tourns', 'Tournaments'], ['teams', 'Teams']],
-    players: [['lead', 'Leaderboards'], ['aplayers', 'Players'], ['profile', 'Player profile'], ['h2h', 'Head to head']],
-    nerdy: [['overall', 'Overall'], ['modes', 'Game modes']]
+    teams: [['hof', 'Hall of Fame'], ['champs', 'Champions'], ['near', 'Near misses'], ['tourns', 'Tournaments'], ['teams', 'Teams']],
+    players: [['lead', 'Leaderboards'], ['aplayers', 'Players'], ['profile', 'Player profile'], ['h2h', 'Head to head'], ['coach', 'Coaching'], ['afantasy', 'Fantasy']],
+    nerdy: [['overall', 'Overall'], ['momentum', 'Momentum'], ['gameodds', 'Odds vs results'], ['misc', 'Rare streaks'], ['modes', 'Game modes']]
   };
   function GR() { return GAME === 'sh' ? SHGRP : GRP; }
   var GRPT = { teams: 'teams and Hall of Fame', players: 'players', nerdy: 'nerdy stats' }, lastV = {};
@@ -831,8 +833,8 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
         A.calibration.filter(function (c) { return c.n; }).map(function (c) { return '<tr><td>' + Math.round(c.from * 100) + ' to ' + Math.round(c.to * 100) + '%</td><td class="n">' + c.n + '</td><td class="n">' + pc(c.avgPred) + '</td><td class="n">' + pc(c.actual) + '</td></tr>'; }).join('') + '</tbody></table></div></section>';
     return h0;
   }
-  function calWire(A) {
-      var cs = body.querySelector('.cal svg');
+  function calWire(A, svg) {
+      var cs = svg || body.querySelector('.cal svg');
       var drawCal = function () {
         var W = cs.clientWidth, H = cs.clientHeight, L = 48, B = 34, T = 10, R = 14, sw = W - L - R, sh = H - T - B, sz = sh, x0 = L, y0 = T;
         var X = function (v) { return x0 + v * sw; }, Y = function (v) { return y0 + (1 - v) * sh; }, mxn = 1, g = '';
@@ -843,6 +845,7 @@ body.arch-on nav.tabs:not(#arch-tabs), body.arch-on .view, body.arch-on #datainf
         g += '<text x="' + (x0 + sw / 2) + '" y="' + (H - 2) + '" text-anchor="middle" font-size="12" fill="var(--muted)">Win chance given</text><text transform="translate(12,' + (y0 + sh / 2) + ') rotate(-90)" text-anchor="middle" font-size="12" fill="var(--muted)">Actually won</text>';
         cs.innerHTML = g;
       };
+      if (svg) { new ResizeObserver(drawCal).observe(cs); return; }
       if (ro) ro.disconnect(); ro = new ResizeObserver(drawCal); ro.observe(cs);
   }
   function momView() {

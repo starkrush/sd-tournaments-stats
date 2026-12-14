@@ -103,6 +103,29 @@ for r in csv.DictReader(open(os.path.join(D, 'names_cross.csv'), encoding='utf-8
     if ans.lower() == 'yes' or (ans and ans.lower() != 'no'):
         n = cur.get(r['sh_name'].strip().lower()) or old.get(r['sh_name'].strip().lower()) or r['sh_name'].strip()
         out['cross'][n] = r['avalon_name'].strip() if ans.lower() == 'yes' else ans
+# extras (sh_extra.py): MVP, Dark Horse and organisers from the global sheet's Global tab, fantasy leagues from each tournament
+# sheet; odds after every game (sh_hist.js, run on this file: node archive/build/sh_hist.js archive/sh.json archive/data/sh/hist.json)
+def pname(raw):
+    """a name as the sheets write it -> the player's current name (or as written when no player matches)"""
+    k = raw.strip().lower(); return cur.get(k) or old.get(k) or raw.strip()
+xp = os.path.join(D, 'extra.json')
+if os.path.exists(xp):
+    X = json.load(open(xp))
+    for n, h in X['hof'].items():
+        tr = out['tournaments'].get('sh' + n)
+        if not tr: continue
+        tr['mvp'] = ' / '.join(pname(x) for x in re.split(r'\s*/\s*', h['mvp']) if x)
+        tr['darkHorse'] = ' / '.join(pname(x) for x in re.split(r'\s*/\s*', h['darkHorse']) if x)
+    for n, o in X['org'].items():
+        if 'sh' + n in out['tournaments']: out['tournaments']['sh' + n]['org'] = o
+    for n, f in X['fantasy'].items():
+        if 'sh' + n not in out['tournaments']: continue
+        out['tournaments']['sh' + n]['fantasy'] = {'opt': f['opt'], 'rows': [[r['place'], pname(r['drafter']), r['team'], r['games'], r['wins'], r['pts']] for r in f['rows']]}
+hp = os.path.join(D, 'hist.json')
+if os.path.exists(hp):
+    H = json.load(open(hp)); out['pF'] = H['pF']; out['sims'] = H['sims']
+    for T, h in H['t'].items():
+        if T in out['tournaments']: out['tournaments'][T].update({'hist': h['hist'], 'gap': h['ded'], 'scoring': h['scoring']})
 gaps = {(T, i): tm.pop('_gap') for T, tr in out['tournaments'].items() for i, tm in enumerate(tr['teams']) if '_gap' in tm}
 json.dump(out, open(os.path.join(A, 'sh.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 
