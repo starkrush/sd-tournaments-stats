@@ -1,0 +1,88 @@
+confidence,sh_name,sh_old_name,sh_games,sh_tournaments,avalon_name,avalon_tournaments,why,your_call (yes/no/other name)
+high,abeteddy,,2,1,Abe,7,same name (Avalon alias AbeTeddy),yes
+high,ambition,,27,8,leaf,4,same name (Avalon alias ambition),yes
+high,Anji,,2,1,Anji,4,same name,yes
+high,artzy,,68,14,artzy,8,same name,yes
+high,BasicNerd,,13,3,BasicNerd,5,same name,yes
+high,Bassem,,2,1,Bassem,6,same name,yes
+high,benjamin172,Benjamin172,30,7,benjamin172,4,same name,yes
+high,Bremen,,19,6,Bremen,6,same name,yes
+high,Bubbles546,,52,10,bubbly,7,same name (Avalon alias Bubbles546),yes
+high,bubsidos,,11,3,bubsidos,3,same name,yes
+high,bumfuzzle28,,7,3,DestroyerofWorlds,15,same name (Avalon alias bumfuzzle28),yes
+high,carlgauss,,62,13,carlgauss,2,same name,yes
+high,CITC,,1,1,CITC,1,same name,yes
+high,Comp1ex,,2,1,Comp1ex,12,same name,yes
+high,darkpsyduck,,13,3,darkpsyduck,9,same name,yes
+high,dev,RyanLockwood,73,15,dev,11,same name,yes
+high,durrr,,4,1,paro,3,same name (Avalon alias durrr),yes
+high,enokii,,58,14,enokii,9,same name,yes
+high,gekke,,25,5,gekke,4,same name,yes
+high,Ging,DaddyRiddler,37,7,DaddyRiddler,3,same name via SH old name,yes
+high,GioIzHawt,,68,13,GioIzHawt,12,same name,yes
+high,HalfNatty,BrainSturgen,9,3,HalfNatty,1,same name,yes
+high,Hyperbole,zee123,39,10,zee123,14,same name via SH old name,yes
+high,Iconic,,28,6,Iconic,4,same name,yes
+high,ingenue,,45,9,ingenue,13,same name,yes
+high,Kylodor,,33,7,Kylodor,1,same name,yes
+high,Lemarcus,,17,5,Lemarcus,7,same name,yes
+high,ManuSH,Manu,51,11,ManuAvalon,9,same name (Avalon alias Manu) via SH old name,yes
+high,Maximovic96,,76,14,Maximovic96,18,same name,yes
+high,Mell0,Mello,26,5,Mell0,4,same name,yes
+high,MontyJava,,28,7,MontyJava,2,same name,yes
+high,morningcatt,,2,1,morningcatt,1,same name,yes
+high,Naizea,,8,3,Naizea,2,same name,yes
+high,NotKexhiluz,Kexhiluz,36,7,Kexhiluz,5,same name via SH old name,yes
+high,olong,,25,6,olong,10,same name,yes
+high,pandamania,,7,3,pandamania,6,same name,yes
+high,pinguREFORMED,imbapingu,88,16,imbapingu,21,same name via SH old name,yes
+high,promanos,,2,1,promanos,1,same name,yes
+high,QuinnWuest,Nikolaj,16,5,QuinnWuest,7,same name,yes
+high,RadiantCowbells,,12,3,RadiantCowbells,13,same name,yes
+high,Revolution,ognjen05,19,6,ognjen05,7,same name (Avalon alias Ognjen05) via SH old name,yes
+high,SadNixon,,27,8,SadNixon,14,same name,yes
+high,SaxJon,,19,6,SaxJon,14,same name (Avalon alias Saxjon),yes
+high,Scorcha,,30,6,retributionist,6,same name (Avalon alias Scorcha),yes
+high,SecretJeb,,55,13,SecretJeb,14,same name,yes
+high,secretwoa,,12,4,secretwoa,7,same name,yes
+high,shiro,,61,13,catfat,12,same name (Avalon alias shiro),yes
+high,ShoeFly,,6,2,ShoeFly,1,same name,yes
+high,sidewalkill,,29,8,sidewalkill,10,same name,yes
+high,SingSing,RefRain,33,7,Ref-Rain,16,same name apart from punctuation: RefRain ~ Ref-Rain,yes
+high,Spellblade,,3,1,Spellblade,5,same name,yes
+high,Starkrush,,30,6,starkrush,7,same name,yes
+high,Stevedog,,6,3,Stevedog,4,same name,yes
+high,Stromblessed,,18,6,Stromblessed,7,same name,yes
+high,TedMosby,Integrity,49,11,TedMosby,6,same name,yes
+high,tenachiasaca,,28,10,tenachiasaca,3,same name,yes
+high,TheHats,,27,10,TheHats,13,same name,yes
+high,themeeman,,38,10,themeeman,11,same name,yes
+high,Tyrrox,,54,12,Tyrrox,3,same name,yes
+high,wanglebangle,,43,9,wanglebangle,14,same name,yes
+high,wolfbloodwitch,,4,2,wolfbloodwitch,6,same name,yes
+high,xanderhawk,,15,4,xanderhawk,10,same name,yes
+high,ZakonCrack,itszak,14,3,zakoncrack,2,same name,yes
+low,420llamacuts,,12,4,420LlamaPerci,11,one name contains the other: 420llamacuts ~ Llama,yes
+low,Alexandersp1,,25,8,anders,10,one name contains the other: Alexandersp1 ~ anders,no
+low,anna,annaherron,32,11,hannah8,2,similar spelling (80%): anna ~ hannah8 [Avalon player also matched by another SH name],no
+low,aweosmeness7,,4,2,awesomeness777,1,similar spelling (91%): aweosmeness7 ~ awesomeness777,yes
+low,chorkadork,chorklotee,24,5,chork,3,one name contains the other: chorkadork ~ chork,yes
+low,DAlil69,,6,3,DAlil,1,same apart from prefix/suffix/digits: DAlil69 ~ DAlil,yes
+low,DeIta,,10,3,Delta,2,similar spelling (80%): DeIta ~ Delta,yes
+low,devil666,,1,1,Devil74488,2,same apart from prefix/suffix/digits: devil666 ~ Devil74488,no
+low,eeveessin,,6,2,eevee,13,one name contains the other: eeveessin ~ Eevee,yes
+low,GodMedusa,,75,14,Sensei,13,one name contains the other: GodMedusa ~ MarijuanaMedusa,yes
+low,hannah7,,22,4,hannah8,2,same apart from prefix/suffix/digits: hannah7 ~ hannah8 [Avalon player also matched by another SH name],yes
+low,herm1one,,8,2,hermione,8,similar spelling (88%): herm1one ~ hermione,yes
+low,kbizzle1,,27,7,kbizzle,14,same apart from prefix/suffix/digits: kbizzle1 ~ kbizzle,yes
+low,killerwhale2,,1,1,killer,10,one name contains the other: killerwhale2 ~ killer,no
+low,limemorgana,jamers,26,7,goofy,7,similar spelling (80%): jamers ~ Jams,yes
+low,maki,,9,3,Makhi,3,similar spelling (89%): maki ~ makhi,yes
+low,mara717,,7,2,maria,3,similar spelling (89%): mara717 ~ Maria,no
+low,newmouse2,,7,2,muteevader16,12,one name contains the other: newmouse2 ~ mouse,yes
+low,omichManiac,,54,11,Maniac,4,one name contains the other: omichManiac ~ Maniac,no
+low,Quackqueen,,21,7,Queen00,4,one name contains the other: Quackqueen ~ Queen00,no
+low,Seven,Claire0536,12,3,seren,1,similar spelling (80%): Seven ~ seren,no
+low,Yules6969,,10,3,Yules,4,same apart from prefix/suffix/digits: Yules6969 ~ Yules,yes
+low,ZillinzLib,,1,1,illin,2,similar spelling (83%): ZillinzLib ~ illin,no
+owner,gamesolver,,,,imbapingu,,"added by the owner (also an SH account of imbapingu, like pinguREFORMED)",yes

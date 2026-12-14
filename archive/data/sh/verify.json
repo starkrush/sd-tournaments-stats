@@ -1,0 +1,4303 @@
+{
+ "players": [
+  {
+   "name": "420llamacuts",
+   "ours_vs_sheet": {
+    "cat Silent": [
+     [
+      2,
+      1.6667
+     ],
+     [
+      3,
+      1.6667
+     ]
+    ]
+   }
+  },
+  {
+   "name": "abmtreaty",
+   "ours_vs_sheet": {
+    "L": [
+     [
+      29.3333,
+      15.3333
+     ],
+     [
+      30.3333,
+      15.3333
+     ]
+    ],
+    "F": [
+     [
+      13.6667,
+      8.6667
+     ],
+     [
+      14.6667,
+      8.6667
+     ]
+    ],
+    "H": [
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Alexandersp1",
+   "ours_vs_sheet": {
+    "H": [
+     [
+      1.6667,
+      1.3333
+     ],
+     [
+      2.6667,
+      1.3333
+     ]
+    ],
+    "cat Silent": [
+     [
+      2,
+      0.6667
+     ],
+     [
+      3,
+      0.6667
+     ]
+    ]
+   }
+  },
+  {
+   "name": "alexkorpas",
+   "ours_vs_sheet": {
+    "gp": [
+     8,
+     7
+    ],
+    "cat Special": [
+     [
+      2,
+      0.5
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "name": "anna",
+   "ours_vs_sheet": {
+    "cat Silent": [
+     [
+      2,
+      0.6667
+     ],
+     [
+      3,
+      0.6667
+     ]
+    ],
+    "places": [
+     [
+      2,
+      3,
+      1,
+      1,
+      2,
+      1,
+      1
+     ],
+     [
+      2,
+      3,
+      1,
+      2,
+      1,
+      1,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Ark112",
+   "ours_vs_sheet": {
+    "gp": [
+     7,
+     8
+    ]
+   }
+  },
+  {
+   "name": "artzy",
+   "ours_vs_sheet": {
+    "L": [
+     [
+      45.5,
+      31.6667
+     ],
+     [
+      47.5,
+      32.6667
+     ]
+    ]
+   }
+  },
+  {
+   "name": "aZezo",
+   "ours_vs_sheet": {
+    "cat Silent": [
+     [
+      2,
+      0.6667
+     ],
+     [
+      3,
+      0.6667
+     ]
+    ]
+   }
+  },
+  {
+   "name": "aziza",
+   "ours_vs_sheet": {
+    "L": [
+     [
+      6.3333,
+      2
+     ],
+     [
+      7.3333,
+      3
+     ]
+    ],
+    "cat Speed": [
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "name": "benjamin172",
+   "ours_vs_sheet": {
+    "cat Special": [
+     [
+      22,
+      8.75
+     ],
+     [
+      21,
+      8
+     ]
+    ]
+   }
+  },
+  {
+   "name": "BilalA",
+   "ours_vs_sheet": {
+    "gp": [
+     4,
+     3
+    ]
+   }
+  },
+  {
+   "name": "biscuiteater",
+   "ours_vs_sheet": {
+    "places": [
+     [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "name": "BiteThePain",
+   "ours_vs_sheet": {
+    "places": [
+     [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Botsky",
+   "ours_vs_sheet": {
+    "cat Silent": [
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Bremen",
+   "ours_vs_sheet": {
+    "gp": [
+     20,
+     19
+    ],
+    "gw": [
+     11.3333,
+     10.3333
+    ]
+   }
+  },
+  {
+   "name": "Bubbles546",
+   "ours_vs_sheet": {
+    "places": [
+     [
+      2,
+      2,
+      2,
+      0,
+      1,
+      3,
+      1
+     ],
+     [
+      2,
+      2,
+      1,
+      0,
+      1,
+      3,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Buncha",
+   "ours_vs_sheet": {
+    "gw": [
+     1.5,
+     2.5
+    ],
+    "cat Special": [
+     [
+      5,
+      1.5
+     ],
+     [
+      4,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "name": "BurritoMan",
+   "ours_vs_sheet": {
+    "F": [
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    "cat Silent": [
+     [
+      2,
+      0.6667
+     ],
+     [
+      3,
+      0.6667
+     ]
+    ]
+   }
+  },
+  {
+   "name": "carlgauss",
+   "ours_vs_sheet": {
+    "places": [
+     [
+      0,
+      2,
+      2,
+      2,
+      3,
+      2,
+      2
+     ],
+     [
+      0,
+      2,
+      2,
+      3,
+      2,
+      2,
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "name": "casdude",
+   "ours_vs_sheet": {
+    "gw": [
+     29,
+     30
+    ],
+    "F": [
+     [
+      14,
+      8
+     ],
+     [
+      15,
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "name": "ceSchueler",
+   "ours_vs_sheet": {
+    "F": [
+     [
+      4,
+      2
+     ],
+     [
+      5,
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "name": "chamelion",
+   "ours_vs_sheet": {
+    "cat Special": [
+     [
+      1,
+      0.5
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Chopin",
+   "ours_vs_sheet": {
+    "places": [
+     [
+      2,
+      2,
+      1,
+      0,
+      0,
+      1,
+      1
+     ],
+     [
+      2,
+      2,
+      1,
+      0,
+      0,
+      1,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "name": "chorkadork",
+   "ours_vs_sheet": {
+    "L": [
+     [
+      12,
+      5.6667
+     ],
+     [
+      13,
+      5.6667
+     ]
+    ]
+   }
+  },
+  {
+   "name": "ChroIIo",
+   "ours_vs_sheet": {
+    "L": [
+     [
+      15.6667,
+      8.6667
+     ],
+     [
+      16.6667,
+      9.6667
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Comp1ex",
+   "ours_vs_sheet": {
+    "L": [
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Dave01",
+   "ours_vs_sheet": {
+    "L": [
+     [
+      23.6667,
+      15
+     ],
+     [
+      24.6667,
+      16
+     ]
+    ],
+    "F": [
+     [
+      13,
+      6
+     ],
+     [
+      14,
+      6
+     ]
+    ]
+   }
+  },
+  {
+   "name": "dev",
+   "ours_vs_sheet": {
+    "L": [
+     [
+      37.75,
+      25
+     ],
+     [
+      38.75,
+      26
+     ]
+    ],
+    "cat Special": [
+     [
+      47,
+      26
+     ],
+     [
+      45,
+      25
+     ]
+    ]
+   }
+  },
+  {
+   "name": "devil666",
+   "ours_vs_sheet": {
+    "gp": [
+     0,
+     1
+    ],
+    "places": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "name": "djderie",
+   "ours_vs_sheet": {
+    "L": [
+     [
+      2,
+      1.6667
+     ],
+     [
+      3,
+      1.6667
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Dr3",
+   "ours_vs_sheet": {
+    "cat Special": [
+     [
+      1,
+      0.25
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "name": "DustCultivation",
+   "ours_vs_sheet": {
+    "gp": [
+     6,
+     7
+    ],
+    "gw": [
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "name": "eeveessin",
+   "ours_vs_sheet": {
+    "F": [
+     [
+      1.6667,
+      0.3333
+     ],
+     [
+      2.6667,
+      1.3333
+     ]
+    ]
+   }
+  },
+  {
+   "name": "EnderSH",
+   "ours_vs_sheet": {
+    "places": [
+     [
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "name": "enokii",
+   "ours_vs_sheet": {
+    "L": [
+     [
+      34.3333,
+      17
+     ],
+     [
+      35.3333,
+      17
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Evan",
+   "ours_vs_sheet": {
+    "cat Special": [
+     [
+      2,
+      0.5
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "name": "FacismSux",
+   "ours_vs_sheet": {
+    "F": [
+     [
+      16.9167,
+      7.3333
+     ],
+     [
+      17.8889,
+      7.3333
+     ]
+    ],
+    "cat Special": [
+     [
+      4,
+      2.75
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    "cat Speed": [
+     [
+      8,
+      4.3333
+     ],
+     [
+      9,
+      4.3333
+     ]
+    ]
+   }
+  },
+  {
+   "name": "FatMidget",
+   "ours_vs_sheet": {
+    "F": [
+     [
+      2,
+      0.6667
+     ],
+     [
+      3,
+      0.6667
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Fioralor",
+   "ours_vs_sheet": {
+    "cat Silent": [
+     [
+      2,
+      0.3333
+     ],
+     [
+      3,
+      0.3333
+     ]
+    ]
+   }
+  },
+  {
+   "name": "FrankFreedom",
+   "ours_vs_sheet": {
+    "gp": [
+     2,
+     3
+    ],
+    "gw": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "name": "furrykef",
+   "ours_vs_sheet": {
+    "L": [
+     [
+      3.3333,
+      2
+     ],
+     [
+      3.3333,
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "name": "gekke",
+   "ours_vs_sheet": {
+    "cat Special": [
+     [
+      1,
+      0.5
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "name": "GioIzHawt",
+   "ours_vs_sheet": {
+    "gp": [
+     69,
+     68
+    ],
+    "gw": [
+     32.5,
+     31.5
+    ],
+    "H": [
+     [
+      9,
+      7
+     ],
+     [
+      10,
+      7
+     ]
+    ],
+    "cat Special": [
+     [
+      28,
+      12.5
+     ],
+     [
+      27,
+      12
+     ]
+    ]
+   }
+  },
+  {
+   "name": "GodApollo",
+   "ours_vs_sheet": {
+    "H": [
+     [
+      10.25,
+      5
+     ],
+     [
+      11.25,
+      6
+     ]
+    ]
+   }
+  },
+  {
+   "name": "GodMedusa",
+   "ours_vs_sheet": {
+    "F": [
+     [
+      21,
+      13
+     ],
+     [
+      22,
+      14
+     ]
+    ]
+   }
+  },
+  {
+   "name": "grtAttractor",
+   "ours_vs_sheet": {
+    "places": [
+     [
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "name": "hannah7",
+   "ours_vs_sheet": {
+    "cat Special": [
+     [
+      10,
+      5.5
+     ],
+     [
+      9,
+      5
+     ]
+    ]
+   }
+  },
+  {
+   "name": "hoboloser",
+   "ours_vs_sheet": {
+    "F": [
+     [
+      3.6667,
+      2
+     ],
+     [
+      3.6667,
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Hyperbole",
+   "ours_vs_sheet": {
+    "F": [
+     [
+      12.25,
+      7.6667
+     ],
+     [
+      13.25,
+      8.6667
+     ]
+    ],
+    "cat Special": [
+     [
+      6,
+      3.75
+     ],
+     [
+      5,
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Iconic",
+   "ours_vs_sheet": {
+    "gp": [
+     29,
+     28
+    ],
+    "gw": [
+     15.3333,
+     14.3333
+    ],
+    "L": [
+     [
+      18.6667,
+      8.3333
+     ],
+     [
+      19.6667,
+      8.3333
+     ]
+    ]
+   }
+  },
+  {
+   "name": "ILikeDogs",
+   "ours_vs_sheet": {
+    "places": [
+     [
+      2,
+      0,
+      1,
+      1,
+      2,
+      1,
+      1
+     ],
+     [
+      2,
+      0,
+      1,
+      2,
+      1,
+      1,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "name": "ImAnAnt",
+   "ours_vs_sheet": {
+    "cat Special": [
+     [
+      6,
+      2.75
+     ],
+     [
+      5,
+      2
+     ]
+    ],
+    "places": [
+     [
+      2,
+      0,
+      3,
+      1,
+      1,
+      1,
+      1
+     ],
+     [
+      2,
+      0,
+      2,
+      1,
+      1,
+      1,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "name": "ingenue",
+   "ours_vs_sheet": {
+    "F": [
+     [
+      14,
+      7
+     ],
+     [
+      15,
+      8
+     ]
+    ]
+   }
+  },
+  {
+   "name": "JaxsonGamble",
+   "ours_vs_sheet": {
+    "cat Special": [
+     [
+      10,
+      6.5
+     ],
+     [
+      9,
+      6
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Joan",
+   "ours_vs_sheet": {
+    "gp": [
+     37,
+     36
+    ],
+    "gw": [
+     19,
+     18
+    ],
+    "cat Speed": [
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Joeschmo",
+   "ours_vs_sheet": {
+    "L": [
+     [
+      8.6667,
+      2
+     ],
+     [
+      8.6667,
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "name": "JoynerLucas",
+   "ours_vs_sheet": {
+    "cat Silent": [
+     [
+      2,
+      0.6667
+     ],
+     [
+      3,
+      0.6667
+     ]
+    ]
+   }
+  },
+  {
+   "name": "JusNextLib",
+   "ours_vs_sheet": {
+    "L": [
+     [
+      35.3333,
+      15.3333
+     ],
+     [
+      36.3333,
+      15.3333
+     ]
+    ],
+    "H": [
+     [
+      10,
+      5
+     ],
+     [
+      11,
+      5
+     ]
+    ]
+   }
+  },
+  {
+   "name": "kangaroo",
+   "ours_vs_sheet": {
+    "L": [
+     [
+      8,
+      2.6667
+     ],
+     [
+      9,
+      2.6667
+     ]
+    ],
+    "cat Silent": [
+     [
+      2,
+      1.3333
+     ],
+     [
+      3,
+      1.3333
+     ]
+    ]
+   }
+  },
+  {
+   "name": "kbizzle1",
+   "ours_vs_sheet": {
+    "L": [
+     [
+      13.6667,
+      6.6667
+     ],
+     [
+      15.6667,
+      8.6667
+     ]
+    ],
+    "places": [
+     [
+      0,
+      1,
+      0,
+      1,
+      3,
+      0,
+      2
+     ],
+     [
+      0,
+      1,
+      0,
+      2,
+      2,
+      0,
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "name": "KevinL",
+   "ours_vs_sheet": {
+    "gp": [
+     0,
+     1
+    ],
+    "places": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "name": "kiaan",
+   "ours_vs_sheet": {
+    "cat Silent": [
+     [
+      2,
+      0.6667
+     ],
+     [
+      3,
+      0.6667
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Kingbrucey",
+   "ours_vs_sheet": {
+    "L": [
+     [
+      17.4167,
+      9.9167
+     ],
+     [
+      18.4286,
+      10.8889
+     ]
+    ],
+    "cat Special": [
+     [
+      1,
+      0.25
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "places": [
+     [
+      1,
+      0,
+      2,
+      3,
+      2,
+      3,
+      1
+     ],
+     [
+      1,
+      0,
+      2,
+      4,
+      1,
+      3,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "name": "KingUmami",
+   "ours_vs_sheet": {
+    "F": [
+     [
+      2,
+      1.6667
+     ],
+     [
+      3,
+      1.6667
+     ]
+    ],
+    "H": [
+     [
+      3.6667,
+      2
+     ],
+     [
+      3.6667,
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "name": "kokain",
+   "ours_vs_sheet": {
+    "F": [
+     [
+      13,
+      9
+     ],
+     [
+      14,
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "name": "krishnamurthy",
+   "ours_vs_sheet": {
+    "cat Silent": [
+     [
+      2,
+      1.3333
+     ],
+     [
+      3,
+      1.3333
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Luthen",
+   "ours_vs_sheet": {
+    "F": [
+     [
+      5,
+      1
+     ],
+     [
+      6,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "name": "LyingLizard",
+   "ours_vs_sheet": {
+    "gp": [
+     84,
+     83
+    ],
+    "L": [
+     [
+      50.75,
+      23.25
+     ],
+     [
+      51.75,
+      23.25
+     ]
+    ],
+    "F": [
+     [
+      16,
+      6.75
+     ],
+     [
+      17,
+      6.75
+     ]
+    ],
+    "cat Special": [
+     [
+      61,
+      30
+     ],
+     [
+      59,
+      28
+     ]
+    ]
+   }
+  },
+  {
+   "name": "ManuSH",
+   "ours_vs_sheet": {
+    "L": [
+     [
+      24,
+      12.3333
+     ],
+     [
+      25,
+      12.3333
+     ]
+    ]
+   }
+  },
+  {
+   "name": "MasterBaiter",
+   "ours_vs_sheet": {
+    "cat Speed": [
+     [
+      2,
+      0.6667
+     ],
+     [
+      3,
+      0.6667
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Maximovic96",
+   "ours_vs_sheet": {
+    "L": [
+     [
+      51.25,
+      30
+     ],
+     [
+      52.25,
+      31
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Mertix96",
+   "ours_vs_sheet": {
+    "cat Silent": [
+     [
+      2,
+      0.6667
+     ],
+     [
+      3,
+      0.6667
+     ]
+    ]
+   }
+  },
+  {
+   "name": "mirroringhim",
+   "ours_vs_sheet": {
+    "L": [
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Moogle",
+   "ours_vs_sheet": {
+    "cat Silent": [
+     [
+      2,
+      1.6667
+     ],
+     [
+      3,
+      1.6667
+     ]
+    ]
+   }
+  },
+  {
+   "name": "moomoom",
+   "ours_vs_sheet": {
+    "gw": [
+     20.6667,
+     20
+    ],
+    "L": [
+     [
+      19,
+      10.6667
+     ],
+     [
+      20,
+      11.6667
+     ]
+    ],
+    "H": [
+     [
+      2.6667,
+      2.3333
+     ],
+     [
+      3.6667,
+      2.3333
+     ]
+    ]
+   }
+  },
+  {
+   "name": "morphy",
+   "ours_vs_sheet": {
+    "cat Silent": [
+     [
+      2,
+      0.6667
+     ],
+     [
+      3,
+      0.6667
+     ]
+    ]
+   }
+  },
+  {
+   "name": "near1337",
+   "ours_vs_sheet": {
+    "L": [
+     [
+      24.6667,
+      15.0833
+     ],
+     [
+      25.6667,
+      15.1111
+     ]
+    ],
+    "cat Special": [
+     [
+      38,
+      23.5
+     ],
+     [
+      37,
+      23
+     ]
+    ]
+   }
+  },
+  {
+   "name": "newmouse2",
+   "ours_vs_sheet": {
+    "gp": [
+     6.6667,
+     7
+    ]
+   }
+  },
+  {
+   "name": "nooooot",
+   "ours_vs_sheet": {
+    "gp": [
+     65,
+     66
+    ],
+    "gw": [
+     35.6667,
+     36.6667
+    ],
+    "L": [
+     [
+      38.5,
+      22.75
+     ],
+     [
+      39.5,
+      22.75
+     ]
+    ],
+    "cat Special": [
+     [
+      44,
+      25
+     ],
+     [
+      41,
+      23
+     ]
+    ],
+    "places": [
+     [
+      2,
+      3,
+      0,
+      1,
+      3,
+      3,
+      0
+     ],
+     [
+      2,
+      3,
+      0,
+      2,
+      2,
+      3,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "name": "NotAPrincePerry",
+   "ours_vs_sheet": {
+    "places": [
+     [
+      1,
+      3,
+      3,
+      1,
+      1,
+      3,
+      0
+     ],
+     [
+      1,
+      3,
+      3,
+      2,
+      0,
+      3,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "name": "nvassOG",
+   "ours_vs_sheet": {
+    "gp": [
+     69,
+     68
+    ],
+    "cat Special": [
+     [
+      6,
+      2.75
+     ],
+     [
+      4,
+      2
+     ]
+    ],
+    "places": [
+     [
+      1,
+      2,
+      2,
+      5,
+      3,
+      2,
+      1
+     ],
+     [
+      1,
+      2,
+      2,
+      6,
+      2,
+      2,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "name": "olly97",
+   "ours_vs_sheet": {
+    "gp": [
+     45.3333,
+     45
+    ],
+    "places": [
+     [
+      1,
+      1,
+      1,
+      1,
+      1,
+      3,
+      1
+     ],
+     [
+      1,
+      1,
+      1,
+      1,
+      0,
+      3,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "name": "olong",
+   "ours_vs_sheet": {
+    "cat Speed": [
+     [
+      8,
+      4
+     ],
+     [
+      9,
+      4
+     ]
+    ]
+   }
+  },
+  {
+   "name": "omichManiac",
+   "ours_vs_sheet": {
+    "L": [
+     [
+      32.4167,
+      13.1667
+     ],
+     [
+      34.4286,
+      14.1667
+     ]
+    ],
+    "places": [
+     [
+      1,
+      0,
+      2,
+      2,
+      3,
+      0,
+      3
+     ],
+     [
+      1,
+      0,
+      2,
+      3,
+      2,
+      0,
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "name": "pandamania",
+   "ours_vs_sheet": {
+    "L": [
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "F": [
+     [
+      2,
+      0
+     ],
+     [
+      4,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "name": "PeinS",
+   "ours_vs_sheet": {
+    "F": [
+     [
+      7.9167,
+      2
+     ],
+     [
+      7.8889,
+      3
+     ]
+    ],
+    "cat Special": [
+     [
+      1,
+      0.25
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "places": [
+     [
+      0,
+      0,
+      2,
+      1,
+      2,
+      1,
+      4
+     ],
+     [
+      0,
+      0,
+      2,
+      2,
+      1,
+      1,
+      4
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Phantym",
+   "ours_vs_sheet": {
+    "places": [
+     [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "name": "pinguREFORMED",
+   "ours_vs_sheet": {
+    "H": [
+     [
+      12.25,
+      9
+     ],
+     [
+      13.25,
+      10
+     ]
+    ]
+   }
+  },
+  {
+   "name": "ploric",
+   "ours_vs_sheet": {
+    "F": [
+     [
+      2,
+      1.3333
+     ],
+     [
+      3,
+      1.3333
+     ]
+    ]
+   }
+  },
+  {
+   "name": "ponzu",
+   "ours_vs_sheet": {
+    "gp": [
+     24,
+     25
+    ],
+    "gw": [
+     10.8333,
+     11.8333
+    ],
+    "L": [
+     [
+      12.3333,
+      4.6667
+     ],
+     [
+      13.3333,
+      5.6667
+     ]
+    ],
+    "F": [
+     [
+      8,
+      3.5
+     ],
+     [
+      9,
+      3.5
+     ]
+    ],
+    "cat Special": [
+     [
+      2,
+      0.5
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "name": "QuinnWuest",
+   "ours_vs_sheet": {
+    "cat Silent": [
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "name": "ray",
+   "ours_vs_sheet": {
+    "H": [
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      3
+     ]
+    ],
+    "cat Special": [
+     [
+      6,
+      2.25
+     ],
+     [
+      4,
+      1
+     ]
+    ],
+    "cat Speed": [
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "name": "S1mpleChess",
+   "ours_vs_sheet": {
+    "cat Special": [
+     [
+      3,
+      1
+     ],
+     [
+      2,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "name": "SadNixon",
+   "ours_vs_sheet": {
+    "L": [
+     [
+      11.75,
+      6.25
+     ],
+     [
+      12.75,
+      7.25
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Sale2016",
+   "ours_vs_sheet": {
+    "gw": [
+     7,
+     6
+    ]
+   }
+  },
+  {
+   "name": "Schlaubi",
+   "ours_vs_sheet": {
+    "gp": [
+     10,
+     11
+    ]
+   }
+  },
+  {
+   "name": "Scorcha",
+   "ours_vs_sheet": {
+    "gw": [
+     10.75,
+     9.75
+    ],
+    "F": [
+     [
+      9.3333,
+      3
+     ],
+     [
+      10.3333,
+      3
+     ]
+    ],
+    "cat Special": [
+     [
+      14,
+      5.75
+     ],
+     [
+      13,
+      5
+     ]
+    ]
+   }
+  },
+  {
+   "name": "SecretGinger",
+   "ours_vs_sheet": {
+    "places": [
+     [
+      1,
+      0,
+      0,
+      0,
+      4,
+      2,
+      1
+     ],
+     [
+      1,
+      0,
+      0,
+      0,
+      3,
+      2,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "name": "shiro",
+   "ours_vs_sheet": {
+    "places": [
+     [
+      1,
+      2,
+      2,
+      1,
+      4,
+      2,
+      1
+     ],
+     [
+      1,
+      2,
+      2,
+      2,
+      3,
+      2,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Shrauger",
+   "ours_vs_sheet": {
+    "cat Speed": [
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "name": "SilentChad",
+   "ours_vs_sheet": {
+    "gw": [
+     15.1667,
+     14.8333
+    ],
+    "cat Special": [
+     [
+      4,
+      2.5
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "name": "SingSing",
+   "ours_vs_sheet": {
+    "F": [
+     [
+      9.6667,
+      4.3333
+     ],
+     [
+      10.6667,
+      4.3333
+     ]
+    ],
+    "H": [
+     [
+      3.6667,
+      1
+     ],
+     [
+      4.6667,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "name": "stafford",
+   "ours_vs_sheet": {
+    "L": [
+     [
+      17,
+      4
+     ],
+     [
+      19,
+      5
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Starkrush",
+   "ours_vs_sheet": {
+    "cat Special": [
+     [
+      5,
+      3.75
+     ],
+     [
+      3,
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "name": "TBoneNya",
+   "ours_vs_sheet": {
+    "cat Special": [
+     [
+      5,
+      3.5
+     ],
+     [
+      2,
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "name": "TedMosby",
+   "ours_vs_sheet": {
+    "F": [
+     [
+      15.5,
+      9
+     ],
+     [
+      16.5,
+      10
+     ]
+    ],
+    "cat Special": [
+     [
+      24,
+      13.25
+     ],
+     [
+      23,
+      13
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Tempest1K",
+   "ours_vs_sheet": {
+    "L": [
+     [
+      19,
+      8
+     ],
+     [
+      20,
+      8
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Terrain",
+   "ours_vs_sheet": {
+    "cat Speed": [
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "name": "TheJustStopO",
+   "ours_vs_sheet": {
+    "gw": [
+     42,
+     43
+    ],
+    "L": [
+     [
+      41,
+      22
+     ],
+     [
+      43,
+      23
+     ]
+    ],
+    "H": [
+     [
+      15,
+      5
+     ],
+     [
+      16,
+      6
+     ]
+    ]
+   }
+  },
+  {
+   "name": "themeeman",
+   "ours_vs_sheet": {
+    "cat Speed": [
+     [
+      8,
+      3.3333
+     ],
+     [
+      9,
+      3.3333
+     ]
+    ]
+   }
+  },
+  {
+   "name": "thenavneet",
+   "ours_vs_sheet": {
+    "cat Special": [
+     [
+      2,
+      0.5
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "name": "thenuke740",
+   "ours_vs_sheet": {
+    "L": [
+     [
+      20,
+      10
+     ],
+     [
+      21,
+      11
+     ]
+    ],
+    "places": [
+     [
+      3,
+      2,
+      1,
+      1,
+      1,
+      2,
+      1
+     ],
+     [
+      3,
+      2,
+      1,
+      2,
+      0,
+      2,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "name": "UnclePeanuts",
+   "ours_vs_sheet": {
+    "L": [
+     [
+      2,
+      1.3333
+     ],
+     [
+      3,
+      1.3333
+     ]
+    ]
+   }
+  },
+  {
+   "name": "Volpina99",
+   "ours_vs_sheet": {
+    "L": [
+     [
+      1.6667,
+      0.6667
+     ],
+     [
+      2.6667,
+      1.6667
+     ]
+    ],
+    "cat Silent": [
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "name": "wanglebangle",
+   "ours_vs_sheet": {
+    "L": [
+     [
+      32,
+      16
+     ],
+     [
+      33,
+      16
+     ]
+    ]
+   }
+  },
+  {
+   "name": "WeNod30",
+   "ours_vs_sheet": {
+    "cat Speed": [
+     [
+      2,
+      0.6667
+     ],
+     [
+      3,
+      0.6667
+     ]
+    ]
+   }
+  },
+  {
+   "name": "wolfbloodwitch",
+   "ours_vs_sheet": {
+    "L": [
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "name": "xanderhawk",
+   "ours_vs_sheet": {
+    "cat Speed": [
+     [
+      2,
+      1.6667
+     ],
+     [
+      3,
+      1.6667
+     ]
+    ]
+   }
+  },
+  {
+   "name": "ZakonCrack",
+   "ours_vs_sheet": {
+    "cat Special": [
+     [
+      2,
+      1.5
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  }
+ ],
+ "byT": [
+  {
+   "t": 4,
+   "name": "alexkorpas",
+   "team": "👏 Please Clap",
+   "gp": [
+    3,
+    2
+   ],
+   "gw": [
+    1.6667,
+    1.67
+   ]
+  },
+  {
+   "t": 4,
+   "name": "Ark112",
+   "team": "👏 Please Clap",
+   "gp": [
+    4,
+    5
+   ],
+   "gw": [
+    2,
+    2
+   ]
+  },
+  {
+   "t": 1,
+   "name": "benjamin172",
+   "team": "We're Secretly Hitler",
+   "gp": [
+    5,
+    4
+   ],
+   "gw": [
+    3,
+    2
+   ]
+  },
+  {
+   "t": 3,
+   "name": "benjamin172",
+   "team": "🙈S * M * A * S * H",
+   "gp": [
+    3,
+    4
+   ],
+   "gw": [
+    0,
+    1
+   ]
+  },
+  {
+   "t": 1,
+   "name": "BilalA",
+   "team": "Sale's Bitches",
+   "gp": [
+    4,
+    3
+   ],
+   "gw": [
+    3,
+    3
+   ]
+  },
+  {
+   "t": 3,
+   "name": "Bremen",
+   "team": "🙈S * M * A * S * H",
+   "gp": [
+    2,
+    1
+   ],
+   "gw": [
+    2,
+    1
+   ]
+  },
+  {
+   "t": 15,
+   "name": "Buncha",
+   "team": "🍻 Xanders and the others",
+   "gp": [
+    6,
+    6
+   ],
+   "gw": [
+    1.5,
+    2.5
+   ]
+  },
+  {
+   "t": 1,
+   "name": "casdude",
+   "team": "Stacked Team",
+   "gp": [
+    3,
+    3
+   ],
+   "gw": [
+    1,
+    2
+   ]
+  },
+  {
+   "t": 1,
+   "name": "devil666",
+   "team": "WE WON",
+   "gp": [
+    0,
+    1
+   ],
+   "gw": [
+    0,
+    0
+   ]
+  },
+  {
+   "t": 1,
+   "name": "DustCultivation",
+   "team": "Team Canada",
+   "gp": [
+    2,
+    3
+   ],
+   "gw": [
+    0,
+    1
+   ]
+  },
+  {
+   "t": 1,
+   "name": "FrankFreedom",
+   "team": "Jules Residentsleeper",
+   "gp": [
+    2,
+    3
+   ],
+   "gw": [
+    0,
+    1
+   ]
+  },
+  {
+   "t": 11,
+   "name": "GioIzHawt",
+   "team": "🐜 Ants in Your Pants",
+   "gp": [
+    6,
+    5
+   ],
+   "gw": [
+    4,
+    4
+   ]
+  },
+  {
+   "t": 15,
+   "name": "GioIzHawt",
+   "team": "🎳 The Big LibOutski",
+   "gp": [
+    6,
+    6
+   ],
+   "gw": [
+    1.5,
+    0.5
+   ]
+  },
+  {
+   "t": 1,
+   "name": "Iconic",
+   "team": "Team Canada",
+   "gp": [
+    4,
+    3
+   ],
+   "gw": [
+    3,
+    2
+   ]
+  },
+  {
+   "t": 4,
+   "name": "Joan",
+   "team": "🍋Sour Losers",
+   "gp": [
+    4,
+    3
+   ],
+   "gw": [
+    3,
+    2
+   ]
+  },
+  {
+   "t": 1,
+   "name": "KevinL",
+   "team": "Team Canada",
+   "gp": [
+    0,
+    1
+   ],
+   "gw": [
+    0,
+    0
+   ]
+  },
+  {
+   "t": 1,
+   "name": "LyingLizard",
+   "team": "Stacked Team",
+   "gp": [
+    4,
+    3
+   ],
+   "gw": [
+    2,
+    2
+   ]
+  },
+  {
+   "t": 16,
+   "name": "moomoom",
+   "team": "🤖 Owl Be Back",
+   "gp": [
+    5,
+    5
+   ],
+   "gw": [
+    4.6667,
+    4
+   ]
+  },
+  {
+   "t": 13,
+   "name": "newmouse2",
+   "team": "🤦‍♂️ PickForCNH",
+   "gp": [
+    3.6667,
+    4
+   ],
+   "gw": [
+    2.3333,
+    2.3333
+   ]
+  },
+  {
+   "t": 1,
+   "name": "nooooot",
+   "team": "We're Secretly Hitler",
+   "gp": [
+    0,
+    1
+   ],
+   "gw": [
+    0,
+    1
+   ]
+  },
+  {
+   "t": 1,
+   "name": "nvassOG",
+   "team": "Sale's Bitches",
+   "gp": [
+    5,
+    4
+   ],
+   "gw": [
+    3,
+    3
+   ]
+  },
+  {
+   "t": 13,
+   "name": "olly97",
+   "team": "🤦‍♂️ PickForCNH",
+   "gp": [
+    6.3333,
+    6
+   ],
+   "gw": [
+    1.3333,
+    1.3333
+   ]
+  },
+  {
+   "t": 13,
+   "name": "Pete",
+   "team": "🏀 Noothing But Net",
+   "gp": [
+    4,
+    4
+   ],
+   "gw": [
+    2,
+    3
+   ]
+  },
+  {
+   "t": 4,
+   "name": "ponzu",
+   "team": "🍋Sour Losers",
+   "gp": [
+    2,
+    3
+   ],
+   "gw": [
+    0,
+    1
+   ]
+  },
+  {
+   "t": 3,
+   "name": "Sale2016",
+   "team": "🐍 God's Army",
+   "gp": [
+    3,
+    3
+   ],
+   "gw": [
+    2,
+    1
+   ]
+  },
+  {
+   "t": 1,
+   "name": "Schlaubi",
+   "team": "Stacked Team",
+   "gp": [
+    3,
+    4
+   ],
+   "gw": [
+    2,
+    2
+   ]
+  },
+  {
+   "t": 15,
+   "name": "Scorcha",
+   "team": "🐈‍⬛ Meow For Blues",
+   "gp": [
+    6,
+    6
+   ],
+   "gw": [
+    3,
+    2
+   ]
+  },
+  {
+   "t": 15,
+   "name": "SilentChad",
+   "team": "🍻 Xanders and the others",
+   "gp": [
+    4,
+    4
+   ],
+   "gw": [
+    2.3333,
+    2
+   ]
+  },
+  {
+   "t": 13,
+   "name": "skinnyjosh",
+   "team": "🎧 Mickey Mouse Dubhouse",
+   "gp": [
+    4,
+    4
+   ],
+   "gw": [
+    2,
+    3
+   ]
+  },
+  {
+   "t": 15,
+   "name": "TheJustStopO",
+   "team": "🐧 TheFlipFlopOs",
+   "gp": [
+    6,
+    6
+   ],
+   "gw": [
+    2,
+    3
+   ]
+  }
+ ],
+ "teams": [
+  {
+   "t": 6,
+   "team": "🤠 Shooters and H00ters",
+   "sheet_pts": 94,
+   "ded_or_adjustment": 1
+  },
+  {
+   "t": 6,
+   "team": "💥 BOOM! Tetris",
+   "sheet_pts": 116,
+   "ded_or_adjustment": 3
+  },
+  {
+   "t": 8,
+   "team": "💨 Gone with the Win",
+   "sheet_pts": 110,
+   "ded_or_adjustment": 3
+  },
+  {
+   "t": 8,
+   "team": "🏋 Summertime Chadness",
+   "sheet_pts": 119,
+   "ded_or_adjustment": 1
+  },
+  {
+   "t": 8,
+   "team": "🧠 ingeniuses",
+   "sheet_pts": 117,
+   "ded_or_adjustment": 4
+  },
+  {
+   "t": 8,
+   "team": "🥜 Deez NOOTS",
+   "sheet_pts": 124,
+   "ded_or_adjustment": 2
+  },
+  {
+   "t": 8,
+   "team": "🍈 SubLimeinal Messages",
+   "sheet_pts": 127,
+   "ded_or_adjustment": 6
+  },
+  {
+   "t": 8,
+   "team": "📈 DEFY THE ODDS",
+   "sheet_pts": 133,
+   "ded_or_adjustment": 3
+  },
+  {
+   "t": 8,
+   "team": "🌈 The Rainbow Connection",
+   "sheet_pts": 126,
+   "ded_or_adjustment": 3
+  },
+  {
+   "t": 11,
+   "team": "🧑‍🍳 Let Us Cook",
+   "sheet_pts": 105,
+   "ded_or_adjustment": -1.5
+  },
+  {
+   "t": 11,
+   "team": "💅 singel females",
+   "sheet_pts": 101,
+   "ded_or_adjustment": -1.25
+  },
+  {
+   "t": 11,
+   "team": "🐜 Ants in Your Pants",
+   "sheet_pts": 78,
+   "ded_or_adjustment": -0.8333
+  },
+  {
+   "t": 11,
+   "team": "⏭️ 4315627",
+   "sheet_pts": 117,
+   "ded_or_adjustment": -1.25
+  },
+  {
+   "t": 11,
+   "team": "🍨 5 Dollar Ice Cream",
+   "sheet_pts": 81,
+   "ded_or_adjustment": -1.5833
+  },
+  {
+   "t": 11,
+   "team": "🔥 J-N-Element",
+   "sheet_pts": 112,
+   "ded_or_adjustment": -0.6667
+  },
+  {
+   "t": 11,
+   "team": "🍹 Chorkaholics Anonymous",
+   "sheet_pts": 74,
+   "ded_or_adjustment": -1.4167
+  },
+  {
+   "t": 12,
+   "team": "⚠️ FINAL WARNING",
+   "sheet_pts": 100,
+   "ded_or_adjustment": -1.3333
+  },
+  {
+   "t": 12,
+   "team": "🕷 Secret Hunters",
+   "sheet_pts": 124,
+   "ded_or_adjustment": -1.6667
+  },
+  {
+   "t": 12,
+   "team": "🧢 OnlyCaps",
+   "sheet_pts": 107,
+   "ded_or_adjustment": -1.6667
+  },
+  {
+   "t": 12,
+   "team": "🍆 BIG PINGERS ENERGY",
+   "sheet_pts": 105,
+   "ded_or_adjustment": -1.6667
+  },
+  {
+   "t": 12,
+   "team": "⚔️ Attack on Liberals",
+   "sheet_pts": 98,
+   "ded_or_adjustment": -1.6667
+  },
+  {
+   "t": 12,
+   "team": "🤝 In CaHOOTS",
+   "sheet_pts": 133,
+   "ded_or_adjustment": -1.3333
+  },
+  {
+   "t": 12,
+   "team": "🤐 The Maxochists",
+   "sheet_pts": 75,
+   "ded_or_adjustment": -1.3333
+  },
+  {
+   "t": 14,
+   "team": "🦆 Rubber Ducks",
+   "sheet_pts": 85,
+   "ded_or_adjustment": -4.3333
+  },
+  {
+   "t": 14,
+   "team": "🔫 Nootorious B.B.B.",
+   "sheet_pts": 98,
+   "ded_or_adjustment": -3
+  },
+  {
+   "t": 14,
+   "team": "🤽‍♂️ We play naked",
+   "sheet_pts": 119,
+   "ded_or_adjustment": -3.3333
+  },
+  {
+   "t": 14,
+   "team": "🥜 Trading for Peanuts",
+   "sheet_pts": 148,
+   "ded_or_adjustment": -5
+  },
+  {
+   "t": 14,
+   "team": "🐸 Too Gekke to Fail",
+   "sheet_pts": 132,
+   "ded_or_adjustment": -4.6667
+  },
+  {
+   "t": 14,
+   "team": "🪩 Dusa's Disco Divas",
+   "sheet_pts": 127,
+   "ded_or_adjustment": -6.6667
+  },
+  {
+   "t": 14,
+   "team": "🛡️ Owlied Forces",
+   "sheet_pts": 97,
+   "ded_or_adjustment": -6.3333
+  },
+  {
+   "t": 15,
+   "team": "📣 A Team",
+   "sheet_pts": 129,
+   "ded_or_adjustment": -4.6667
+  },
+  {
+   "t": 15,
+   "team": "🦅 The California Condors",
+   "sheet_pts": 117,
+   "ded_or_adjustment": -4.3333
+  },
+  {
+   "t": 15,
+   "team": "🍻 Xanders and the others",
+   "sheet_pts": 126,
+   "ded_or_adjustment": 0.6667
+  },
+  {
+   "t": 15,
+   "team": "💥 The Role Models",
+   "sheet_pts": 107,
+   "ded_or_adjustment": -4.3333
+  },
+  {
+   "t": 15,
+   "team": "🐧 TheFlipFlopOs",
+   "sheet_pts": 117,
+   "ded_or_adjustment": -0.3333
+  },
+  {
+   "t": 15,
+   "team": "🐈‍⬛ Meow For Blues",
+   "sheet_pts": 100,
+   "ded_or_adjustment": -11.6667
+  },
+  {
+   "t": 15,
+   "team": "🎳 The Big LibOutski",
+   "sheet_pts": 124,
+   "ded_or_adjustment": -11
+  },
+  {
+   "t": 16,
+   "team": "👺 EL MACHO",
+   "sheet_pts": 134,
+   "ded_or_adjustment": -5
+  },
+  {
+   "t": 16,
+   "team": "💎 Hidden Jems",
+   "sheet_pts": 113,
+   "ded_or_adjustment": -7
+  },
+  {
+   "t": 16,
+   "team": "🤖 Owl Be Back",
+   "sheet_pts": 134,
+   "ded_or_adjustment": -5.3333
+  },
+  {
+   "t": 16,
+   "team": "⚰️ Russian RRRoulette",
+   "sheet_pts": 134,
+   "ded_or_adjustment": -3.6667
+  },
+  {
+   "t": 16,
+   "team": "👀 Gaussip Girl",
+   "sheet_pts": 125,
+   "ded_or_adjustment": -6.3333
+  },
+  {
+   "t": 16,
+   "team": "🎩 The Cats in The Hats",
+   "sheet_pts": 152,
+   "ded_or_adjustment": -5.3333
+  },
+  {
+   "t": 16,
+   "team": "🐰 Get Bunny Jah Jah",
+   "sheet_pts": 143,
+   "ded_or_adjustment": -5
+  }
+ ],
+ "scores": [
+  {
+   "t": 11,
+   "name": "420llamacuts",
+   "points_won": 6.3333,
+   "sheet_score": 6
+  },
+  {
+   "t": 14,
+   "name": "420llamacuts",
+   "points_won": 1.6667,
+   "sheet_score": 1
+  },
+  {
+   "t": 16,
+   "name": "420llamacuts",
+   "points_won": 12.3333,
+   "sheet_score": 12
+  },
+  {
+   "t": 11,
+   "name": "abcdeFthis",
+   "points_won": 6.3333,
+   "sheet_score": 6
+  },
+  {
+   "t": 15,
+   "name": "abcdeFthis",
+   "points_won": 6.3333,
+   "sheet_score": 6
+  },
+  {
+   "t": 15,
+   "name": "AigFalcon",
+   "points_won": 16.3333,
+   "sheet_score": 16
+  },
+  {
+   "t": 16,
+   "name": "AigFalcon",
+   "points_won": 8,
+   "sheet_score": 7
+  },
+  {
+   "t": 15,
+   "name": "Alexandersp1",
+   "points_won": 4.6667,
+   "sheet_score": 4
+  },
+  {
+   "t": 16,
+   "name": "Alexandersp1",
+   "points_won": 9.6667,
+   "sheet_score": 9
+  },
+  {
+   "t": 16,
+   "name": "alexkorpas",
+   "points_won": 9,
+   "sheet_score": 7
+  },
+  {
+   "t": 11,
+   "name": "ambition",
+   "points_won": 8.0833,
+   "sheet_score": 5
+  },
+  {
+   "t": 14,
+   "name": "ambition",
+   "points_won": 1.6667,
+   "sheet_score": 1
+  },
+  {
+   "t": 15,
+   "name": "anna",
+   "points_won": 15.6667,
+   "sheet_score": 15
+  },
+  {
+   "t": 12,
+   "name": "artzy",
+   "points_won": 25,
+   "sheet_score": 24
+  },
+  {
+   "t": 16,
+   "name": "artzy",
+   "points_won": 10.6667,
+   "sheet_score": 10
+  },
+  {
+   "t": 15,
+   "name": "AvaRG",
+   "points_won": 4.6667,
+   "sheet_score": 4
+  },
+  {
+   "t": 16,
+   "name": "AvaRG",
+   "points_won": 13.6667,
+   "sheet_score": 13
+  },
+  {
+   "t": 8,
+   "name": "aziza",
+   "points_won": 7,
+   "sheet_score": 10
+  },
+  {
+   "t": 15,
+   "name": "aziza",
+   "points_won": 6.6667,
+   "sheet_score": 6
+  },
+  {
+   "t": 15,
+   "name": "benjamin172",
+   "points_won": 21,
+   "sheet_score": 20
+  },
+  {
+   "t": 8,
+   "name": "biscuiteater",
+   "points_won": 3,
+   "sheet_score": 5
+  },
+  {
+   "t": 15,
+   "name": "Bixingly",
+   "points_won": 4.6667,
+   "sheet_score": 4
+  },
+  {
+   "t": 16,
+   "name": "Bixingly",
+   "points_won": 4,
+   "sheet_score": 3
+  },
+  {
+   "t": 8,
+   "name": "BlindConf",
+   "points_won": 2,
+   "sheet_score": 3
+  },
+  {
+   "t": 15,
+   "name": "Buncha",
+   "points_won": 9,
+   "sheet_score": 14
+  },
+  {
+   "t": 14,
+   "name": "BurritoMan",
+   "points_won": 3.3333,
+   "sheet_score": 2
+  },
+  {
+   "t": 16,
+   "name": "carlgauss",
+   "points_won": 7.3333,
+   "sheet_score": 7
+  },
+  {
+   "t": 14,
+   "name": "chamelion",
+   "points_won": 12,
+   "sheet_score": 10
+  },
+  {
+   "t": 15,
+   "name": "chorkadork",
+   "points_won": 11.3333,
+   "sheet_score": 11
+  },
+  {
+   "t": 12,
+   "name": "consiridick",
+   "points_won": 3.3333,
+   "sheet_score": 3
+  },
+  {
+   "t": 16,
+   "name": "darkpsyduck",
+   "points_won": 8.6667,
+   "sheet_score": 8
+  },
+  {
+   "t": 11,
+   "name": "dev",
+   "points_won": 14.25,
+   "sheet_score": 14
+  },
+  {
+   "t": 15,
+   "name": "dev",
+   "points_won": 8,
+   "sheet_score": 7
+  },
+  {
+   "t": 16,
+   "name": "dev",
+   "points_won": 19,
+   "sheet_score": 18
+  },
+  {
+   "t": 11,
+   "name": "Dmc0603",
+   "points_won": 14.6667,
+   "sheet_score": 14
+  },
+  {
+   "t": 12,
+   "name": "Dmc0603",
+   "points_won": 7.6667,
+   "sheet_score": 7
+  },
+  {
+   "t": 14,
+   "name": "Dmc0603",
+   "points_won": 8.3333,
+   "sheet_score": 8
+  },
+  {
+   "t": 15,
+   "name": "Dmc0603",
+   "points_won": 6.6667,
+   "sheet_score": 6
+  },
+  {
+   "t": 12,
+   "name": "Dr3",
+   "points_won": 1.6667,
+   "sheet_score": -2
+  },
+  {
+   "t": 14,
+   "name": "Dr3",
+   "points_won": 9.6667,
+   "sheet_score": 9
+  },
+  {
+   "t": 15,
+   "name": "Dr3",
+   "points_won": 1.6667,
+   "sheet_score": 1
+  },
+  {
+   "t": 16,
+   "name": "Dr3",
+   "points_won": 13.3333,
+   "sheet_score": 12
+  },
+  {
+   "t": 12,
+   "name": "eeveessin",
+   "points_won": 6.3333,
+   "sheet_score": 6
+  },
+  {
+   "t": 12,
+   "name": "EnderSH",
+   "points_won": 4.6667,
+   "sheet_score": 4
+  },
+  {
+   "t": 15,
+   "name": "Evan",
+   "points_won": 13.3333,
+   "sheet_score": 13
+  },
+  {
+   "t": 16,
+   "name": "Evan",
+   "points_won": 12.3333,
+   "sheet_score": 11
+  },
+  {
+   "t": 16,
+   "name": "FacismSux",
+   "points_won": 18.3333,
+   "sheet_score": 17
+  },
+  {
+   "t": 11,
+   "name": "Fioralor",
+   "points_won": 5.6667,
+   "sheet_score": 5
+  },
+  {
+   "t": 14,
+   "name": "furrykef",
+   "points_won": 15.3333,
+   "sheet_score": 15
+  },
+  {
+   "t": 12,
+   "name": "gekke",
+   "points_won": 3,
+   "sheet_score": 1
+  },
+  {
+   "t": 14,
+   "name": "gekke",
+   "points_won": 12.6667,
+   "sheet_score": 11
+  },
+  {
+   "t": 16,
+   "name": "gekke",
+   "points_won": 9.6667,
+   "sheet_score": 9
+  },
+  {
+   "t": 14,
+   "name": "Ging",
+   "points_won": 4.6667,
+   "sheet_score": 4
+  },
+  {
+   "t": 15,
+   "name": "GioIzHawt",
+   "points_won": 10,
+   "sheet_score": 1
+  },
+  {
+   "t": 16,
+   "name": "godhemzelve",
+   "points_won": 8,
+   "sheet_score": 5
+  },
+  {
+   "t": 14,
+   "name": "gokzzz",
+   "points_won": 8.3333,
+   "sheet_score": 7
+  },
+  {
+   "t": 15,
+   "name": "gokzzz",
+   "points_won": 9.6667,
+   "sheet_score": 9
+  },
+  {
+   "t": 16,
+   "name": "gokzzz",
+   "points_won": 14.6667,
+   "sheet_score": 14
+  },
+  {
+   "t": 14,
+   "name": "Habsburgher",
+   "points_won": 5,
+   "sheet_score": 1
+  },
+  {
+   "t": 15,
+   "name": "Habsburgher",
+   "points_won": 1.6667,
+   "sheet_score": 1
+  },
+  {
+   "t": 14,
+   "name": "hannah7",
+   "points_won": 13.6667,
+   "sheet_score": 13
+  },
+  {
+   "t": 15,
+   "name": "hannah7",
+   "points_won": 27,
+   "sheet_score": 26
+  },
+  {
+   "t": 16,
+   "name": "hannah7",
+   "points_won": 8.3333,
+   "sheet_score": 8
+  },
+  {
+   "t": 12,
+   "name": "HeavyWeightChump",
+   "points_won": 6.3333,
+   "sheet_score": 6
+  },
+  {
+   "t": 15,
+   "name": "HeavyWeightChump",
+   "points_won": 7.3333,
+   "sheet_score": 6
+  },
+  {
+   "t": 16,
+   "name": "HeavyWeightChump",
+   "points_won": 7.3333,
+   "sheet_score": 7
+  },
+  {
+   "t": 14,
+   "name": "Higler",
+   "points_won": 3,
+   "sheet_score": 1
+  },
+  {
+   "t": 15,
+   "name": "Higler",
+   "points_won": 6.3333,
+   "sheet_score": 6
+  },
+  {
+   "t": 8,
+   "name": "hoboloser",
+   "points_won": 4,
+   "sheet_score": 6
+  },
+  {
+   "t": 14,
+   "name": "Hyperbole",
+   "points_won": 12.3333,
+   "sheet_score": 12
+  },
+  {
+   "t": 15,
+   "name": "Hyperbole",
+   "points_won": 15.6667,
+   "sheet_score": 15
+  },
+  {
+   "t": 16,
+   "name": "Hyperbole",
+   "points_won": 17.6667,
+   "sheet_score": 16
+  },
+  {
+   "t": 11,
+   "name": "ILikeDogs",
+   "points_won": 10.6667,
+   "sheet_score": 10
+  },
+  {
+   "t": 12,
+   "name": "ImAnAnt",
+   "points_won": 17,
+   "sheet_score": 16
+  },
+  {
+   "t": 14,
+   "name": "ImAnAnt",
+   "points_won": 15,
+   "sheet_score": 14
+  },
+  {
+   "t": 11,
+   "name": "IvyCandy",
+   "points_won": 3.3333,
+   "sheet_score": 3
+  },
+  {
+   "t": 15,
+   "name": "JaxsonGamble",
+   "points_won": 18,
+   "sheet_score": 17
+  },
+  {
+   "t": 16,
+   "name": "JaxsonGamble",
+   "points_won": 19,
+   "sheet_score": 17
+  },
+  {
+   "t": 16,
+   "name": "jdza",
+   "points_won": 12.3333,
+   "sheet_score": 12
+  },
+  {
+   "t": 16,
+   "name": "Jemjey",
+   "points_won": 5,
+   "sheet_score": 3
+  },
+  {
+   "t": 12,
+   "name": "jimboo",
+   "points_won": 9.3333,
+   "sheet_score": 9
+  },
+  {
+   "t": 15,
+   "name": "jimboo",
+   "points_won": 18.6667,
+   "sheet_score": 18
+  },
+  {
+   "t": 14,
+   "name": "Joeschmo",
+   "points_won": 3.3333,
+   "sheet_score": 3
+  },
+  {
+   "t": 15,
+   "name": "Joeschmo",
+   "points_won": 3.3333,
+   "sheet_score": 3
+  },
+  {
+   "t": 15,
+   "name": "joethebrooo",
+   "points_won": 6,
+   "sheet_score": 3
+  },
+  {
+   "t": 14,
+   "name": "kbizzle1",
+   "points_won": 6.3333,
+   "sheet_score": 6
+  },
+  {
+   "t": 15,
+   "name": "kbizzle1",
+   "points_won": 18.6667,
+   "sheet_score": 18
+  },
+  {
+   "t": 16,
+   "name": "kiaan",
+   "points_won": 10.3333,
+   "sheet_score": 10
+  },
+  {
+   "t": 14,
+   "name": "Kingbrucey",
+   "points_won": 10.6667,
+   "sheet_score": 9
+  },
+  {
+   "t": 15,
+   "name": "Kingbrucey",
+   "points_won": 1.6667,
+   "sheet_score": 1
+  },
+  {
+   "t": 8,
+   "name": "KingUmami",
+   "points_won": 5,
+   "sheet_score": 7
+  },
+  {
+   "t": 11,
+   "name": "limemorgana",
+   "points_won": 3,
+   "sheet_score": 0
+  },
+  {
+   "t": 6,
+   "name": "limmer",
+   "points_won": 2,
+   "sheet_score": -1
+  },
+  {
+   "t": 15,
+   "name": "litalela",
+   "points_won": 3.3333,
+   "sheet_score": 0
+  },
+  {
+   "t": 11,
+   "name": "LyingLizard",
+   "points_won": 11.25,
+   "sheet_score": 9
+  },
+  {
+   "t": 12,
+   "name": "LyingLizard",
+   "points_won": 28,
+   "sheet_score": 27
+  },
+  {
+   "t": 16,
+   "name": "MasterBaiter",
+   "points_won": 7.3333,
+   "sheet_score": 5
+  },
+  {
+   "t": 11,
+   "name": "Maximovic96",
+   "points_won": 17.5,
+   "sheet_score": 17
+  },
+  {
+   "t": 12,
+   "name": "Mertix96",
+   "points_won": 3.3333,
+   "sheet_score": 3
+  },
+  {
+   "t": 16,
+   "name": "MontyJava",
+   "points_won": 9.3333,
+   "sheet_score": 7
+  },
+  {
+   "t": 15,
+   "name": "moomoom",
+   "points_won": 9.6667,
+   "sheet_score": 9
+  },
+  {
+   "t": 16,
+   "name": "moomoom",
+   "points_won": 18.3333,
+   "sheet_score": 18
+  },
+  {
+   "t": 12,
+   "name": "near1337",
+   "points_won": 12,
+   "sheet_score": 11
+  },
+  {
+   "t": 14,
+   "name": "near1337",
+   "points_won": 14,
+   "sheet_score": 13
+  },
+  {
+   "t": 14,
+   "name": "nooooot",
+   "points_won": 9,
+   "sheet_score": 8
+  },
+  {
+   "t": 16,
+   "name": "nooooot",
+   "points_won": 14,
+   "sheet_score": 10
+  },
+  {
+   "t": 14,
+   "name": "nvassOG",
+   "points_won": 25.3333,
+   "sheet_score": 24
+  },
+  {
+   "t": 15,
+   "name": "nvassOG",
+   "points_won": 10.6667,
+   "sheet_score": 10
+  },
+  {
+   "t": 8,
+   "name": "olly97",
+   "points_won": 14,
+   "sheet_score": 7
+  },
+  {
+   "t": 14,
+   "name": "olly97",
+   "points_won": 15,
+   "sheet_score": 14
+  },
+  {
+   "t": 14,
+   "name": "olong",
+   "points_won": 7.3333,
+   "sheet_score": 7
+  },
+  {
+   "t": 16,
+   "name": "olong",
+   "points_won": 14.6667,
+   "sheet_score": 14
+  },
+  {
+   "t": 11,
+   "name": "omichManiac",
+   "points_won": 9.25,
+   "sheet_score": 9
+  },
+  {
+   "t": 12,
+   "name": "omichManiac",
+   "points_won": 16,
+   "sheet_score": 6
+  },
+  {
+   "t": 16,
+   "name": "omichManiac",
+   "points_won": 13,
+   "sheet_score": 11
+  },
+  {
+   "t": 8,
+   "name": "PeinS",
+   "points_won": 4,
+   "sheet_score": 6
+  },
+  {
+   "t": 11,
+   "name": "PeinS",
+   "points_won": 1.6667,
+   "sheet_score": 1
+  },
+  {
+   "t": 14,
+   "name": "PeinS",
+   "points_won": 3.3333,
+   "sheet_score": 3
+  },
+  {
+   "t": 15,
+   "name": "PeinS",
+   "points_won": 2,
+   "sheet_score": 1
+  },
+  {
+   "t": 16,
+   "name": "PeinS",
+   "points_won": 1.6667,
+   "sheet_score": 1
+  },
+  {
+   "t": 14,
+   "name": "Pete",
+   "points_won": 4.6667,
+   "sheet_score": 4
+  },
+  {
+   "t": 14,
+   "name": "PicaPau",
+   "points_won": 6.3333,
+   "sheet_score": 6
+  },
+  {
+   "t": 15,
+   "name": "PicaPau",
+   "points_won": 9.6667,
+   "sheet_score": 9
+  },
+  {
+   "t": 16,
+   "name": "PicaPau",
+   "points_won": 11.6667,
+   "sheet_score": 11
+  },
+  {
+   "t": 11,
+   "name": "pinguREFORMED",
+   "points_won": 19.5,
+   "sheet_score": 19
+  },
+  {
+   "t": 15,
+   "name": "ploric",
+   "points_won": 1.6667,
+   "sheet_score": 1
+  },
+  {
+   "t": 8,
+   "name": "ponzu",
+   "points_won": 4,
+   "sheet_score": 6
+  },
+  {
+   "t": 14,
+   "name": "ponzu",
+   "points_won": 3.3333,
+   "sheet_score": 3
+  },
+  {
+   "t": 15,
+   "name": "ponzu",
+   "points_won": 8,
+   "sheet_score": 7
+  },
+  {
+   "t": 14,
+   "name": "Quackqueen",
+   "points_won": 6.3333,
+   "sheet_score": 6
+  },
+  {
+   "t": 15,
+   "name": "QuinnWuest",
+   "points_won": 10.6667,
+   "sheet_score": 9
+  },
+  {
+   "t": 15,
+   "name": "Ratstar",
+   "points_won": 6.3333,
+   "sheet_score": 6
+  },
+  {
+   "t": 15,
+   "name": "ray",
+   "points_won": 21.6667,
+   "sheet_score": 20
+  },
+  {
+   "t": 14,
+   "name": "Raydiance",
+   "points_won": 1.6667,
+   "sheet_score": 1
+  },
+  {
+   "t": 8,
+   "name": "S1mpleChess",
+   "points_won": 13,
+   "sheet_score": 14
+  },
+  {
+   "t": 12,
+   "name": "S1mpleChess",
+   "points_won": 4.6667,
+   "sheet_score": 4
+  },
+  {
+   "t": 15,
+   "name": "S1mpleChess",
+   "points_won": 3.3333,
+   "sheet_score": 2
+  },
+  {
+   "t": 16,
+   "name": "S1mpleChess",
+   "points_won": 6.6667,
+   "sheet_score": 5
+  },
+  {
+   "t": 8,
+   "name": "SadNixon",
+   "points_won": 9,
+   "sheet_score": 10
+  },
+  {
+   "t": 11,
+   "name": "SadNixon",
+   "points_won": 4.6667,
+   "sheet_score": 4
+  },
+  {
+   "t": 12,
+   "name": "SadNixon",
+   "points_won": 15,
+   "sheet_score": 14
+  },
+  {
+   "t": 15,
+   "name": "Scorcha",
+   "points_won": 16,
+   "sheet_score": 10
+  },
+  {
+   "t": 16,
+   "name": "Scorcha",
+   "points_won": 7.6667,
+   "sheet_score": 6
+  },
+  {
+   "t": 6,
+   "name": "SecretGinger",
+   "points_won": 3,
+   "sheet_score": 4
+  },
+  {
+   "t": 11,
+   "name": "SecretJeb",
+   "points_won": 7.3333,
+   "sheet_score": 7
+  },
+  {
+   "t": 6,
+   "name": "secretwoa",
+   "points_won": 7,
+   "sheet_score": 8
+  },
+  {
+   "t": 8,
+   "name": "secretwoa",
+   "points_won": 0,
+   "sheet_score": -2
+  },
+  {
+   "t": 15,
+   "name": "shiro",
+   "points_won": 11.6667,
+   "sheet_score": 11
+  },
+  {
+   "t": 6,
+   "name": "SilentChad",
+   "points_won": 8,
+   "sheet_score": 6
+  },
+  {
+   "t": 8,
+   "name": "SilentChad",
+   "points_won": 4,
+   "sheet_score": 6
+  },
+  {
+   "t": 14,
+   "name": "SilentChad",
+   "points_won": 17.6667,
+   "sheet_score": 15
+  },
+  {
+   "t": 15,
+   "name": "SilentChad",
+   "points_won": 11.6667,
+   "sheet_score": 10
+  },
+  {
+   "t": 16,
+   "name": "SilentChad",
+   "points_won": 6,
+   "sheet_score": 2
+  },
+  {
+   "t": 14,
+   "name": "Silverhammer",
+   "points_won": 6.3333,
+   "sheet_score": 6
+  },
+  {
+   "t": 14,
+   "name": "SingSing",
+   "points_won": 20.3333,
+   "sheet_score": 20
+  },
+  {
+   "t": 15,
+   "name": "SingSing",
+   "points_won": 12.3333,
+   "sheet_score": 12
+  },
+  {
+   "t": 8,
+   "name": "Skate01king",
+   "points_won": 7,
+   "sheet_score": 1
+  },
+  {
+   "t": 14,
+   "name": "Skate01king",
+   "points_won": 11.3333,
+   "sheet_score": 11
+  },
+  {
+   "t": 8,
+   "name": "skinnyjosh",
+   "points_won": 8,
+   "sheet_score": 10
+  },
+  {
+   "t": 11,
+   "name": "skinnyjosh",
+   "points_won": 6.3333,
+   "sheet_score": 6
+  },
+  {
+   "t": 12,
+   "name": "skinnyjosh",
+   "points_won": 1.6667,
+   "sheet_score": 1
+  },
+  {
+   "t": 8,
+   "name": "Sovereign",
+   "points_won": 2,
+   "sheet_score": 3
+  },
+  {
+   "t": 14,
+   "name": "stafford",
+   "points_won": 5,
+   "sheet_score": 2
+  },
+  {
+   "t": 6,
+   "name": "Starkrush",
+   "points_won": 8,
+   "sheet_score": 9
+  },
+  {
+   "t": 14,
+   "name": "Starkrush",
+   "points_won": 19,
+   "sheet_score": 17
+  },
+  {
+   "t": 6,
+   "name": "Stevedog",
+   "points_won": 4,
+   "sheet_score": 1
+  },
+  {
+   "t": 16,
+   "name": "Stromblessed",
+   "points_won": 3.3333,
+   "sheet_score": 3
+  },
+  {
+   "t": 15,
+   "name": "TBoneNya",
+   "points_won": 23,
+   "sheet_score": 22
+  },
+  {
+   "t": 16,
+   "name": "TBoneNya",
+   "points_won": 15.3333,
+   "sheet_score": 9
+  },
+  {
+   "t": 14,
+   "name": "TedMosby",
+   "points_won": 23,
+   "sheet_score": 22
+  },
+  {
+   "t": 15,
+   "name": "tenachiasaca",
+   "points_won": 5.6667,
+   "sheet_score": 5
+  },
+  {
+   "t": 16,
+   "name": "Terrain",
+   "points_won": 13,
+   "sheet_score": 12
+  },
+  {
+   "t": 8,
+   "name": "TheHats",
+   "points_won": 3,
+   "sheet_score": 1
+  },
+  {
+   "t": 11,
+   "name": "TheHats",
+   "points_won": 7.6667,
+   "sheet_score": 5
+  },
+  {
+   "t": 15,
+   "name": "TheHats",
+   "points_won": 5,
+   "sheet_score": 1
+  },
+  {
+   "t": 16,
+   "name": "TheHats",
+   "points_won": 9,
+   "sheet_score": 8
+  },
+  {
+   "t": 15,
+   "name": "TheJustStopO",
+   "points_won": 10,
+   "sheet_score": 16
+  },
+  {
+   "t": 8,
+   "name": "themeeman",
+   "points_won": 13,
+   "sheet_score": 11
+  },
+  {
+   "t": 15,
+   "name": "thenavneet",
+   "points_won": 5,
+   "sheet_score": 4
+  },
+  {
+   "t": 16,
+   "name": "thenavneet",
+   "points_won": 8,
+   "sheet_score": 7
+  },
+  {
+   "t": 6,
+   "name": "thenuke740",
+   "points_won": 5,
+   "sheet_score": 6
+  },
+  {
+   "t": 12,
+   "name": "thenuke740",
+   "points_won": 8.6667,
+   "sheet_score": 8
+  },
+  {
+   "t": 16,
+   "name": "thenuke740",
+   "points_won": 6.3333,
+   "sheet_score": 6
+  },
+  {
+   "t": 8,
+   "name": "wanglebangle",
+   "points_won": 3,
+   "sheet_score": 0
+  },
+  {
+   "t": 16,
+   "name": "wanglebangle",
+   "points_won": 15,
+   "sheet_score": 13
+  },
+  {
+   "t": 16,
+   "name": "WeNod30",
+   "points_won": 6.6667,
+   "sheet_score": 5
+  },
+  {
+   "t": 14,
+   "name": "Wowzer",
+   "points_won": 3,
+   "sheet_score": -1
+  },
+  {
+   "t": 8,
+   "name": "xanderhawk",
+   "points_won": 3,
+   "sheet_score": 4
+  },
+  {
+   "t": 15,
+   "name": "xanderhawk",
+   "points_won": 6.3333,
+   "sheet_score": 6
+  },
+  {
+   "t": 14,
+   "name": "ZakonCrack",
+   "points_won": 12.3333,
+   "sheet_score": 11
+  },
+  {
+   "t": 14,
+   "name": "Zfactor2",
+   "points_won": 0,
+   "sheet_score": -2
+  }
+ ],
+ "summary": {
+  "players": 430,
+  "players_all_match": 311,
+  "player_tournaments": 1531,
+  "player_tournaments_gp_gw_match": 1501,
+  "tournaments_with_game_points": [
+   6,
+   8,
+   11,
+   12,
+   14,
+   15,
+   16
+  ],
+  "score_differences": 191
+ }
+}
