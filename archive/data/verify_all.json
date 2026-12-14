@@ -79,6 +79,12 @@
    true
   ],
   [
+   14,
+   "🎲 Game Thierry Optimal",
+   "🎲 Game Thierry Optimal",
+   true
+  ],
+  [
    "e1",
    "🌧️ Merlin's Tears",
    "🌧️ Merlin's Tears",
@@ -131,6 +137,48 @@
     21.0,
     4
    ]
+  ],
+  [
+   14,
+   "🚫 Queen's Gambit Declined",
+   73,
+   null,
+   "not found"
+  ],
+  [
+   14,
+   "🗡️ Killer Instincts",
+   88,
+   null,
+   "not found"
+  ],
+  [
+   14,
+   "♟️ Queen's Gambit",
+   72,
+   null,
+   "not found"
+  ],
+  [
+   14,
+   "🎲 Game Thierry Optimal",
+   121,
+   null,
+   "not found"
+  ],
+  [
+   14,
+   "🪽 Ruthless and Toothless",
+   94,
+   null,
+   "not found"
+  ],
+  [
+   14,
+   "📖 Above The Rules",
+   116,
+   null,
+   "not found"
   ]
  ],
  "byT": {
@@ -151,14 +199,14 @@
      21.0
     ],
     [
-     "meir",
-     34.0,
-     35.0
-    ],
-    [
      "Armthur",
      8.0,
      7.0
+    ],
+    [
+     "meir",
+     34.0,
+     35.0
     ],
     [
      "morgenstern",
@@ -166,14 +214,14 @@
      6.0
     ],
     [
-     "Ba3henov",
-     11.0,
-     12.0
-    ],
-    [
      "hermione",
      17.0,
      7.0
+    ],
+    [
+     "Ba3henov",
+     11.0,
+     12.0
     ],
     [
      "ognjen05",
@@ -391,8 +439,9 @@
   }
  },
  "summary": {
-  "differ": 77,
-  "match": 164
+  "differ": 116,
+  "match": 125,
+  "missing": 5
  },
  "onlyInSheet": [],
  "diffs": [
@@ -400,16 +449,90 @@
    "player": "imbapingu",
    "diffs": [
     [
+     "Games Played",
+     119,
+     113
+    ],
+    [
+     "Games Won",
+     61.0,
+     57
+    ],
+    [
      "Personal Score",
-     335.0,
+     355.0,
      336
+    ],
+    [
+     "Res Games",
+     74.0,
+     70
+    ],
+    [
+     "Res Wins",
+     33.0,
+     29
+    ],
+    [
+     "Spy Games",
+     45.0,
+     43
+    ],
+    [
+     "VT games/wins",
+     [
+      46.0,
+      18.0
+     ],
+     [
+      45,
+      17
+     ]
+    ],
+    [
+     "Percival games/wins",
+     [
+      13.0,
+      5.0
+     ],
+     [
+      12,
+      4
+     ]
+    ],
+    [
+     "Merlin games/wins",
+     [
+      15.0,
+      10.0
+     ],
+     [
+      13,
+      8
+     ]
+    ],
+    [
+     "Morgana games/wins",
+     [
+      20.0,
+      13.0
+     ],
+     [
+      18,
+      13
+     ]
+    ],
+    [
+     "Tourneys played",
+     18,
+     17
     ],
     [
      "Coach games/wins/points",
      [
-      29,
-      16,
-      64
+      31,
+      17,
+      67
      ],
      [
       33,
@@ -422,6 +545,85 @@
   {
    "player": "Maximovic96",
    "diffs": [
+    [
+     "Games Played",
+     109,
+     103
+    ],
+    [
+     "Games Won",
+     61.333333333333336,
+     59
+    ],
+    [
+     "Personal Score",
+     361.0,
+     349
+    ],
+    [
+     "Res Games",
+     73.0,
+     68
+    ],
+    [
+     "Res Wins",
+     32.33333333333333,
+     30
+    ],
+    [
+     "Spy Games",
+     36.0,
+     35
+    ],
+    [
+     "VT games/wins",
+     [
+      43.0,
+      14.0
+     ],
+     [
+      40,
+      13
+     ]
+    ],
+    [
+     "Percival games/wins",
+     [
+      10.666666666666668,
+      8.333333333333332
+     ],
+     [
+      10,
+      8
+     ]
+    ],
+    [
+     "Merlin games/wins",
+     [
+      19.333333333333336,
+      10.0
+     ],
+     [
+      18,
+      9
+     ]
+    ],
+    [
+     "Assassin games/wins",
+     [
+      22.0,
+      16.0
+     ],
+     [
+      21,
+      16
+     ]
+    ],
+    [
+     "Tourneys played",
+     18,
+     17
+    ],
     [
      "Coach games/wins/points",
      [
@@ -441,19 +643,60 @@
    "player": "Ref-Rain",
    "diffs": [
     [
+     "Games Played",
+     104,
+     98
+    ],
+    [
+     "Games Won",
+     52.66666666666667,
+     50
+    ],
+    [
+     "Personal Score",
+     321.0,
+     306
+    ],
+    [
      "Res Games",
-     56.0,
+     59.66666666666667,
      57
+    ],
+    [
+     "Res Wins",
+     28.333333333333332,
+     26
+    ],
+    [
+     "Spy Games",
+     44.33333333333333,
+     42
+    ],
+    [
+     "Spy Wins",
+     24.333333333333336,
+     24
     ],
     [
      "VT games/wins",
      [
-      27.5,
-      9.0
+      29.166666666666664,
+      9.333333333333332
      ],
      [
       28,
       9
+     ]
+    ],
+    [
+     "Percival games/wins",
+     [
+      19.0,
+      14.0
+     ],
+     [
+      17,
+      12
      ]
     ],
     [
@@ -468,11 +711,38 @@
      ]
     ],
     [
-     "Coach games/wins/points",
+     "Assassin games/wins",
+     [
+      24.0,
+      13.0
+     ],
+     [
+      23,
+      13
+     ]
+    ],
+    [
+     "Morgana games/wins",
+     [
+      15.333333333333334,
+      8.333333333333332
+     ],
      [
       14,
-      7,
-      23
+      8
+     ]
+    ],
+    [
+     "Tourneys played",
+     16,
+     15
+    ],
+    [
+     "Coach games/wins/points",
+     [
+      16,
+      8,
+      26
      ],
      [
       20,
@@ -486,19 +756,50 @@
    "player": "Avehunter",
    "diffs": [
     [
+     "Games Played",
+     103,
+     97
+    ],
+    [
+     "Games Won",
+     43.16666666666667,
+     41.5
+    ],
+    [
+     "Personal Score",
+     239.0,
+     231
+    ],
+    [
      "Res Games",
-     63.5,
+     66.5,
      64
     ],
     [
+     "Res Wins",
+     24.0,
+     23
+    ],
+    [
      "Spy Games",
-     33.5,
+     36.5,
      34
     ],
     [
      "Spy Wins",
-     18.5,
+     19.166666666666668,
      19
+    ],
+    [
+     "VT games/wins",
+     [
+      36.0,
+      18.0
+     ],
+     [
+      33,
+      17
+     ]
     ],
     [
      "Percival games/wins",
@@ -514,8 +815,8 @@
     [
      "Assassin games/wins",
      [
-      13.5,
-      8.5
+      14.166666666666668,
+      8.833333333333334
      ],
      [
       14,
@@ -523,17 +824,20 @@
      ]
     ],
     [
-     "Coach games/wins/points",
+     "Morgana games/wins",
      [
-      13,
-      5,
-      22
+      18.333333333333336,
+      6.333333333333333
      ],
      [
-      14,
-      5,
-      22
+      16,
+      6
      ]
+    ],
+    [
+     "Tourneys played",
+     18,
+     17
     ]
    ]
   },
@@ -541,34 +845,71 @@
    "player": "FeelsRiddle",
    "diffs": [
     [
+     "Games Played",
+     102,
+     96
+    ],
+    [
+     "Games Won",
+     52.333333333333336,
+     49
+    ],
+    [
+     "Personal Score",
+     335.0,
+     317
+    ],
+    [
      "Res Games",
-     68.0,
+     72.0,
      69
     ],
     [
      "Res Wins",
-     32.5,
+     34.83333333333333,
      33
     ],
     [
      "Spy Games",
-     28.0,
+     30.0,
      29
     ],
     [
      "Spy Wins",
-     16.5,
+     17.5,
      17
     ],
     [
      "VT games/wins",
      [
-      39.0,
-      19.5
+      42.0,
+      20.833333333333336
      ],
      [
       40,
       20
+     ]
+    ],
+    [
+     "Percival games/wins",
+     [
+      19.0,
+      10.0
+     ],
+     [
+      18,
+      9
+     ]
+    ],
+    [
+     "Assassin games/wins",
+     [
+      14.0,
+      8.0
+     ],
+     [
+      12,
+      7
      ]
     ],
     [
@@ -583,11 +924,16 @@
      ]
     ],
     [
+     "Tourneys played",
+     16,
+     15
+    ],
+    [
      "Coach games/wins/points",
      [
-      21,
-      8,
-      22
+      23,
+      9,
+      26
      ],
      [
       26,
@@ -601,13 +947,28 @@
    "player": "Crouton",
    "diffs": [
     [
+     "Games Played",
+     90,
+     85
+    ],
+    [
+     "Games Won",
+     41.0,
+     39
+    ],
+    [
+     "Personal Score",
+     244.0,
+     236
+    ],
+    [
      "Res Games",
-     55.5,
+     60.5,
      57
     ],
     [
      "Res Wins",
-     21.0,
+     23.0,
      22
     ],
     [
@@ -618,8 +979,8 @@
     [
      "VT games/wins",
      [
-      26.5,
-      8.5
+      27.5,
+      9.5
      ],
      [
       27,
@@ -629,8 +990,8 @@
     [
      "Percival games/wins",
      [
-      12.5,
-      5.5
+      13.5,
+      6.5
      ],
      [
       13,
@@ -640,7 +1001,7 @@
     [
      "Merlin games/wins",
      [
-      16.5,
+      19.5,
       7.0
      ],
      [
@@ -660,9 +1021,14 @@
      ]
     ],
     [
+     "Tourneys played",
+     16,
+     15
+    ],
+    [
      "Coach games/wins/points",
      [
-      11,
+      12,
       5,
       23
      ],
@@ -675,39 +1041,31 @@
    ]
   },
   {
-   "player": "ingenue",
-   "diffs": [
-    [
-     "Personal Score",
-     224.0,
-     221
-    ],
-    [
-     "Coach games/wins/points",
-     [
-      11,
-      4,
-      12
-     ],
-     [
-      16,
-      5,
-      16
-     ]
-    ]
-   ]
-  },
-  {
    "player": "DestroyerofWorlds",
    "diffs": [
     [
+     "Games Played",
+     82,
+     76
+    ],
+    [
+     "Games Won",
+     38.5,
+     33.5
+    ],
+    [
+     "Personal Score",
+     193.0,
+     168
+    ],
+    [
      "Res Games",
-     44.0,
+     50.0,
      45
     ],
     [
      "Res Wins",
-     18.5,
+     23.5,
      19
     ],
     [
@@ -723,8 +1081,8 @@
     [
      "VT games/wins",
      [
-      21.5,
-      10.5
+      24.5,
+      12.5
      ],
      [
       22,
@@ -734,11 +1092,22 @@
     [
      "Percival games/wins",
      [
-      7.5,
-      4.0
+      8.5,
+      5.0
      ],
      [
       8,
+      4
+     ]
+    ],
+    [
+     "Merlin games/wins",
+     [
+      17.0,
+      6.0
+     ],
+     [
+      15,
       4
      ]
     ],
@@ -766,7 +1135,7 @@
     ],
     [
      "Tourneys played",
-     14,
+     15,
      13
     ],
     [
@@ -788,19 +1157,95 @@
    "player": "zee123",
    "diffs": [
     [
+     "Games Played",
+     79,
+     74
+    ],
+    [
+     "Personal Score",
+     186.0,
+     188
+    ],
+    [
      "Res Games",
-     53.0,
+     57.0,
      54
+    ],
+    [
+     "Spy Games",
+     22.0,
+     21
     ],
     [
      "VT games/wins",
      [
-      25.0,
+      27.0,
       14.0
      ],
      [
       26,
       14
+     ]
+    ],
+    [
+     "Percival games/wins",
+     [
+      19.0,
+      10.0
+     ],
+     [
+      18,
+      10
+     ]
+    ],
+    [
+     "Merlin games/wins",
+     [
+      11.0,
+      5.0
+     ],
+     [
+      10,
+      5
+     ]
+    ],
+    [
+     "Morgana games/wins",
+     [
+      12.0,
+      8.0
+     ],
+     [
+      11,
+      8
+     ]
+    ],
+    [
+     "Tourneys played",
+     14,
+     13
+    ]
+   ]
+  },
+  {
+   "player": "ingenue",
+   "diffs": [
+    [
+     "Personal Score",
+     224.0,
+     221
+    ],
+    [
+     "Coach games/wins/points",
+     [
+      11,
+      4,
+      12
+     ],
+     [
+      16,
+      5,
+      16
      ]
     ]
    ]
@@ -809,9 +1254,93 @@
    "player": "wanglebangle",
    "diffs": [
     [
-     "Coach games/wins/points",
+     "Games Played",
+     78,
+     72
+    ],
+    [
+     "Games Won",
+     37.0,
+     34
+    ],
+    [
+     "Personal Score",
+     178.0,
+     164
+    ],
+    [
+     "Res Games",
+     48.0,
+     45
+    ],
+    [
+     "Res Wins",
+     20.0,
+     19
+    ],
+    [
+     "Spy Games",
+     30.0,
+     27
+    ],
+    [
+     "Spy Wins",
+     17.0,
+     15
+    ],
+    [
+     "VT games/wins",
+     [
+      24.0,
+      13.0
+     ],
+     [
+      23,
+      12
+     ]
+    ],
+    [
+     "Merlin games/wins",
+     [
+      13.0,
+      3.0
+     ],
+     [
+      11,
+      3
+     ]
+    ],
+    [
+     "Assassin games/wins",
+     [
+      16.0,
+      9.0
+     ],
+     [
+      14,
+      8
+     ]
+    ],
+    [
+     "Morgana games/wins",
+     [
+      9.0,
+      6.0
+     ],
      [
       8,
+      5
+     ]
+    ],
+    [
+     "Tourneys played",
+     14,
+     13
+    ],
+    [
+     "Coach games/wins/points",
+     [
+      9,
       0,
       0
      ],
@@ -838,6 +1367,106 @@
       6,
       20
      ]
+    ]
+   ]
+  },
+  {
+   "player": "Armthur",
+   "diffs": [
+    [
+     "Games Played",
+     67,
+     61
+    ],
+    [
+     "Games Won",
+     33.0,
+     28
+    ],
+    [
+     "Personal Score",
+     226.0,
+     199
+    ],
+    [
+     "Res Games",
+     41.0,
+     37
+    ],
+    [
+     "Res Wins",
+     22.0,
+     18
+    ],
+    [
+     "Spy Games",
+     26.0,
+     24
+    ],
+    [
+     "Spy Wins",
+     11.0,
+     10
+    ],
+    [
+     "VT games/wins",
+     [
+      16.0,
+      9.0
+     ],
+     [
+      14,
+      7
+     ]
+    ],
+    [
+     "Percival games/wins",
+     [
+      14.0,
+      5.0
+     ],
+     [
+      13,
+      4
+     ]
+    ],
+    [
+     "Merlin games/wins",
+     [
+      11.0,
+      8.0
+     ],
+     [
+      10,
+      7
+     ]
+    ],
+    [
+     "Assassin games/wins",
+     [
+      11.0,
+      3.0
+     ],
+     [
+      10,
+      3
+     ]
+    ],
+    [
+     "Morgana games/wins",
+     [
+      15.0,
+      8.0
+     ],
+     [
+      14,
+      7
+     ]
+    ],
+    [
+     "Tourneys played",
+     13,
+     12
     ]
    ]
   },
@@ -887,6 +1516,92 @@
       17,
       8,
       26
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "jsm",
+   "diffs": [
+    [
+     "Games Played",
+     65,
+     59
+    ],
+    [
+     "Games Won",
+     38.0,
+     34
+    ],
+    [
+     "Personal Score",
+     170.0,
+     149
+    ],
+    [
+     "Res Games",
+     39.0,
+     34
+    ],
+    [
+     "Res Wins",
+     23.0,
+     19
+    ],
+    [
+     "Spy Games",
+     26.0,
+     25
+    ],
+    [
+     "VT games/wins",
+     [
+      29.0,
+      15.0
+     ],
+     [
+      25,
+      12
+     ]
+    ],
+    [
+     "Merlin games/wins",
+     [
+      3.0,
+      3.0
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    [
+     "Morgana games/wins",
+     [
+      15.0,
+      7.0
+     ],
+     [
+      14,
+      7
+     ]
+    ],
+    [
+     "Tourneys played",
+     10,
+     9
+    ],
+    [
+     "Coach games/wins/points",
+     [
+      9,
+      4,
+      12
+     ],
+     [
+      12,
+      5,
+      18
      ]
     ]
    ]
@@ -947,29 +1662,114 @@
    ]
   },
   {
-   "player": "Armthur",
+   "player": "RadiantCowbells",
    "diffs": [
     [
+     "Games Played",
+     63,
+     57
+    ],
+    [
+     "Games Won",
+     39.00000000000001,
+     34
+    ],
+    [
      "Personal Score",
-     200.0,
-     199
-    ]
-   ]
-  },
-  {
-   "player": "jsm",
-   "diffs": [
+     227.0,
+     200
+    ],
+    [
+     "Res Games",
+     50.333333333333336,
+     46
+    ],
+    [
+     "Res Wins",
+     29.333333333333332,
+     26
+    ],
+    [
+     "Spy Games",
+     12.666666666666668,
+     11
+    ],
+    [
+     "Spy Wins",
+     9.666666666666668,
+     8
+    ],
+    [
+     "VT games/wins",
+     [
+      26.0,
+      15.0
+     ],
+     [
+      24,
+      13
+     ]
+    ],
+    [
+     "Percival games/wins",
+     [
+      12.0,
+      7.0
+     ],
+     [
+      11,
+      7
+     ]
+    ],
+    [
+     "Merlin games/wins",
+     [
+      12.333333333333334,
+      7.333333333333333
+     ],
+     [
+      11,
+      6
+     ]
+    ],
+    [
+     "Assassin games/wins",
+     [
+      5.333333333333333,
+      4.333333333333333
+     ],
+     [
+      4,
+      3
+     ]
+    ],
+    [
+     "Morgana games/wins",
+     [
+      7.333333333333333,
+      5.333333333333333
+     ],
+     [
+      7,
+      5
+     ]
+    ],
+    [
+     "Tourneys played",
+     11,
+     10
+    ],
     [
      "Coach games/wins/points",
      [
-      9,
-      4,
-      12
+      17,
+      7,
+      29
      ],
      [
-      12,
+      14,
       5,
-      18
+      23
      ]
     ]
    ]
@@ -977,6 +1777,90 @@
   {
    "player": "dev",
    "diffs": [
+    [
+     "Games Played",
+     62,
+     57
+    ],
+    [
+     "Games Won",
+     36.0,
+     33
+    ],
+    [
+     "Personal Score",
+     177.0,
+     164
+    ],
+    [
+     "Res Games",
+     33.66666666666666,
+     32
+    ],
+    [
+     "Res Wins",
+     19.0,
+     18
+    ],
+    [
+     "Spy Games",
+     28.333333333333332,
+     25
+    ],
+    [
+     "Spy Wins",
+     17.0,
+     15
+    ],
+    [
+     "VT games/wins",
+     [
+      17.0,
+      9.666666666666666
+     ],
+     [
+      16,
+      9
+     ]
+    ],
+    [
+     "Merlin games/wins",
+     [
+      9.666666666666666,
+      5.333333333333333
+     ],
+     [
+      9,
+      5
+     ]
+    ],
+    [
+     "Assassin games/wins",
+     [
+      12.0,
+      10.0
+     ],
+     [
+      10,
+      9
+     ]
+    ],
+    [
+     "Morgana games/wins",
+     [
+      14.333333333333334,
+      7.0
+     ],
+     [
+      13,
+      6
+     ]
+    ],
+    [
+     "Tourneys played",
+     11,
+     10
+    ],
     [
      "Coach games/wins/points",
      [
@@ -996,11 +1880,106 @@
    "player": "sidewalkill",
    "diffs": [
     [
-     "Coach games/wins/points",
+     "Games Played",
+     61,
+     55
+    ],
+    [
+     "Games Won",
+     36.0,
+     31
+    ],
+    [
+     "Personal Score",
+     220.0,
+     196
+    ],
+    [
+     "Res Games",
+     37.666666666666664,
+     34
+    ],
+    [
+     "Res Wins",
+     20.0,
+     17
+    ],
+    [
+     "Spy Games",
+     23.333333333333336,
+     21
+    ],
+    [
+     "Spy Wins",
+     16.0,
+     14
+    ],
+    [
+     "VT games/wins",
+     [
+      25.0,
+      11.0
+     ],
+     [
+      22,
+      8
+     ]
+    ],
+    [
+     "Percival games/wins",
+     [
+      8.333333333333334,
+      7.0
+     ],
+     [
+      8,
+      7
+     ]
+    ],
+    [
+     "Merlin games/wins",
+     [
+      4.333333333333333,
+      2.0
+     ],
      [
       4,
-      1,
+      2
+     ]
+    ],
+    [
+     "Assassin games/wins",
+     [
+      12.0,
+      10.0
+     ],
+     [
+      10,
+      8
+     ]
+    ],
+    [
+     "Morgana games/wins",
+     [
+      5.333333333333333,
+      3.0
+     ],
+     [
+      5,
       3
+     ]
+    ],
+    [
+     "Tourneys played",
+     10,
+     9
+    ],
+    [
+     "Coach games/wins/points",
+     [
+      6,
+      2,
+      6
      ],
      [
       8,
@@ -1014,14 +1993,45 @@
    "player": "SadNixon",
    "diffs": [
     [
-     "Res Games",
-     38.0,
-     40
+     "Games Played",
+     59,
+     54
+    ],
+    [
+     "Games Won",
+     31.5,
+     29.5
+    ],
+    [
+     "Personal Score",
+     129.0,
+     121
     ],
     [
      "Res Wins",
      19.5,
      20
+    ],
+    [
+     "Spy Games",
+     19.0,
+     16
+    ],
+    [
+     "Spy Wins",
+     12.0,
+     10
+    ],
+    [
+     "VT games/wins",
+     [
+      18.0,
+      6.0
+     ],
+     [
+      17,
+      6
+     ]
     ],
     [
      "Percival games/wins",
@@ -1033,6 +2043,44 @@
       15,
       9
      ]
+    ],
+    [
+     "Merlin games/wins",
+     [
+      9.0,
+      5.0
+     ],
+     [
+      8,
+      5
+     ]
+    ],
+    [
+     "Assassin games/wins",
+     [
+      7.0,
+      4.0
+     ],
+     [
+      6,
+      4
+     ]
+    ],
+    [
+     "Morgana games/wins",
+     [
+      11.0,
+      7.0
+     ],
+     [
+      9,
+      5
+     ]
+    ],
+    [
+     "Tourneys played",
+     14,
+     13
     ]
    ]
   },
@@ -1040,25 +2088,67 @@
    "player": "Mick78910",
    "diffs": [
     [
+     "Games Played",
+     59,
+     54
+    ],
+    [
+     "Games Won",
+     31.83333333333333,
+     28.5
+    ],
+    [
+     "Personal Score",
+     121.0,
+     109
+    ],
+    [
      "Res Games",
-     32.5,
+     34.5,
      33
     ],
     [
+     "Res Wins",
+     15.666666666666668,
+     15
+    ],
+    [
      "Spy Games",
-     21.5,
+     24.5,
      22
     ],
     [
      "Spy Wins",
-     13.5,
+     16.166666666666668,
      14
+    ],
+    [
+     "VT games/wins",
+     [
+      16.666666666666668,
+      10.333333333333332
+     ],
+     [
+      16,
+      10
+     ]
+    ],
+    [
+     "Percival games/wins",
+     [
+      8.0,
+      2.0
+     ],
+     [
+      7,
+      2
+     ]
     ],
     [
      "Merlin games/wins",
      [
-      9.5,
-      3.0
+      9.833333333333332,
+      3.3333333333333335
      ],
      [
       10,
@@ -1068,8 +2158,8 @@
     [
      "Assassin games/wins",
      [
-      5.5,
-      2.5
+      7.166666666666666,
+      3.8333333333333335
      ],
      [
       6,
@@ -1077,9 +2167,277 @@
      ]
     ],
     [
+     "Morgana games/wins",
+     [
+      15.333333333333334,
+      11.333333333333334
+     ],
+     [
+      14,
+      10
+     ]
+    ],
+    [
      "Tourneys played",
-     12,
+     13,
      11
+    ]
+   ]
+  },
+  {
+   "player": "420LlamaPerci",
+   "diffs": [
+    [
+     "Games Played",
+     53,
+     48
+    ],
+    [
+     "Games Won",
+     18.666666666666668,
+     18
+    ],
+    [
+     "Personal Score",
+     78.0,
+     75
+    ],
+    [
+     "Res Games",
+     35.33333333333333,
+     34
+    ],
+    [
+     "Res Wins",
+     11.333333333333334,
+     11
+    ],
+    [
+     "Spy Games",
+     17.666666666666668,
+     14
+    ],
+    [
+     "Spy Wins",
+     7.333333333333333,
+     7
+    ],
+    [
+     "Percival games/wins",
+     [
+      5.333333333333334,
+      1.3333333333333333
+     ],
+     [
+      5,
+      1
+     ]
+    ],
+    [
+     "Merlin games/wins",
+     [
+      5.0,
+      3.0
+     ],
+     [
+      4,
+      3
+     ]
+    ],
+    [
+     "Assassin games/wins",
+     [
+      6.333333333333334,
+      3.3333333333333335
+     ],
+     [
+      4,
+      3
+     ]
+    ],
+    [
+     "Morgana games/wins",
+     [
+      8.333333333333332,
+      3.0
+     ],
+     [
+      7,
+      3
+     ]
+    ],
+    [
+     "Tourneys played",
+     11,
+     10
+    ],
+    [
+     "Coach games/wins/points",
+     [
+      4,
+      1,
+      3
+     ],
+     [
+      3,
+      0,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "muteevader16",
+   "diffs": [
+    [
+     "Games Played",
+     51,
+     46
+    ],
+    [
+     "Games Won",
+     21.5,
+     17.5
+    ],
+    [
+     "Personal Score",
+     102.0,
+     90
+    ],
+    [
+     "Res Games",
+     35.0,
+     30
+    ],
+    [
+     "Res Wins",
+     15.0,
+     11
+    ],
+    [
+     "Spy Games",
+     16.0,
+     12
+    ],
+    [
+     "Spy Wins",
+     6.5,
+     2
+    ],
+    [
+     "VT games/wins",
+     [
+      21.5,
+      11.5
+     ],
+     [
+      18,
+      8
+     ]
+    ],
+    [
+     "Percival games/wins",
+     [
+      6.0,
+      3.0
+     ],
+     [
+      4,
+      2
+     ]
+    ],
+    [
+     "Merlin games/wins",
+     [
+      7.5,
+      0.5
+     ],
+     [
+      8,
+      1
+     ]
+    ],
+    [
+     "Assassin games/wins",
+     [
+      7.0,
+      2.5
+     ],
+     [
+      6,
+      1
+     ]
+    ],
+    [
+     "Morgana games/wins",
+     [
+      8.0,
+      3.0
+     ],
+     [
+      6,
+      1
+     ]
+    ],
+    [
+     "Tourneys played",
+     11,
+     10
+    ]
+   ]
+  },
+  {
+   "player": "OhBabyATripleOhhhhYeahhhh",
+   "diffs": [
+    [
+     "Games Played",
+     51,
+     48
+    ],
+    [
+     "Res Games",
+     34.0,
+     31
+    ],
+    [
+     "VT games/wins",
+     [
+      19.0,
+      9.0
+     ],
+     [
+      17,
+      9
+     ]
+    ],
+    [
+     "Percival games/wins",
+     [
+      10.0,
+      6.0
+     ],
+     [
+      9,
+      6
+     ]
+    ],
+    [
+     "Tourneys played",
+     13,
+     12
+    ],
+    [
+     "Coach games/wins/points",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      0
+     ]
     ]
    ]
   },
@@ -1090,6 +2448,109 @@
      "Personal Score",
      85.0,
      83
+    ]
+   ]
+  },
+  {
+   "player": "SaxJon",
+   "diffs": [
+    [
+     "Games Played",
+     50,
+     48
+    ],
+    [
+     "Games Won",
+     25.0,
+     24
+    ],
+    [
+     "Personal Score",
+     104.0,
+     101
+    ],
+    [
+     "Res Games",
+     28.0,
+     26
+    ],
+    [
+     "Res Wins",
+     10.0,
+     9
+    ],
+    [
+     "VT games/wins",
+     [
+      14.0,
+      7.0
+     ],
+     [
+      12,
+      6
+     ]
+    ],
+    [
+     "Tourneys played",
+     14,
+     13
+    ]
+   ]
+  },
+  {
+   "player": "SecretJeb",
+   "diffs": [
+    [
+     "Games Played",
+     48,
+     46
+    ],
+    [
+     "Games Won",
+     26.0,
+     25
+    ],
+    [
+     "Personal Score",
+     106.0,
+     103
+    ],
+    [
+     "Res Games",
+     29.0,
+     27
+    ],
+    [
+     "Res Wins",
+     13.0,
+     12
+    ],
+    [
+     "Percival games/wins",
+     [
+      10.0,
+      5.0
+     ],
+     [
+      9,
+      5
+     ]
+    ],
+    [
+     "Merlin games/wins",
+     [
+      7.0,
+      5.0
+     ],
+     [
+      6,
+      4
+     ]
+    ],
+    [
+     "Tourneys played",
+     14,
+     13
     ]
    ]
   },
@@ -1160,12 +2621,107 @@
    ]
   },
   {
-   "player": "OhBabyATripleOhhhhYeahhhh",
+   "player": "olong",
    "diffs": [
+    [
+     "Games Played",
+     47,
+     42
+    ],
+    [
+     "Games Won",
+     20.333333333333336,
+     18
+    ],
+    [
+     "Personal Score",
+     77.0,
+     65
+    ],
+    [
+     "Res Games",
+     30.999999999999996,
+     26
+    ],
+    [
+     "Res Wins",
+     11.333333333333332,
+     9
+    ],
+    [
+     "Spy Games",
+     16.0,
+     17
+    ],
+    [
+     "Spy Wins",
+     9.0,
+     10
+    ],
+    [
+     "VT games/wins",
+     [
+      17.333333333333336,
+      8.0
+     ],
+     [
+      14,
+      6
+     ]
+    ],
+    [
+     "Percival games/wins",
+     [
+      7.0,
+      1.0
+     ],
+     [
+      6,
+      1
+     ]
+    ],
+    [
+     "Merlin games/wins",
+     [
+      6.666666666666666,
+      2.3333333333333335
+     ],
+     [
+      6,
+      2
+     ]
+    ],
+    [
+     "Assassin games/wins",
+     [
+      10.5,
+      4.5
+     ],
+     [
+      11,
+      5
+     ]
+    ],
+    [
+     "Morgana games/wins",
+     [
+      3.5,
+      3.5
+     ],
+     [
+      4,
+      4
+     ]
+    ],
+    [
+     "Tourneys played",
+     10,
+     9
+    ],
     [
      "Coach games/wins/points",
      [
-      0,
+      2,
       0,
       0
      ],
@@ -1173,75 +2729,6 @@
       1,
       0,
       0
-     ]
-    ]
-   ]
-  },
-  {
-   "player": "muteevader16",
-   "diffs": [
-    [
-     "Res Games",
-     33.0,
-     30
-    ],
-    [
-     "Res Wins",
-     14.0,
-     11
-    ],
-    [
-     "Spy Games",
-     13.0,
-     12
-    ],
-    [
-     "Spy Wins",
-     3.5,
-     2
-    ],
-    [
-     "VT games/wins",
-     [
-      20.5,
-      10.5
-     ],
-     [
-      18,
-      8
-     ]
-    ],
-    [
-     "Percival games/wins",
-     [
-      5.0,
-      3.0
-     ],
-     [
-      4,
-      2
-     ]
-    ],
-    [
-     "Merlin games/wins",
-     [
-      7.5,
-      0.5
-     ],
-     [
-      8,
-      1
-     ]
-    ],
-    [
-     "Assassin games/wins",
-     [
-      6.0,
-      1.5
-     ],
-     [
-      6,
-      1
      ]
     ]
    ]
@@ -1272,6 +2759,97 @@
    ]
   },
   {
+   "player": "hermione",
+   "diffs": [
+    [
+     "Games Played",
+     42,
+     37
+    ],
+    [
+     "Games Won",
+     23.0,
+     21
+    ],
+    [
+     "Personal Score",
+     117.0,
+     99
+    ],
+    [
+     "Res Games",
+     26.333333333333332,
+     23
+    ],
+    [
+     "Res Wins",
+     12.333333333333334,
+     11
+    ],
+    [
+     "Spy Games",
+     15.666666666666666,
+     14
+    ],
+    [
+     "Spy Wins",
+     10.666666666666666,
+     10
+    ],
+    [
+     "VT games/wins",
+     [
+      13.333333333333336,
+      6.333333333333333
+     ],
+     [
+      11,
+      5
+     ]
+    ],
+    [
+     "Percival games/wins",
+     [
+      9.0,
+      4.0
+     ],
+     [
+      8,
+      4
+     ]
+    ],
+    [
+     "Morgana games/wins",
+     [
+      10.666666666666664,
+      7.666666666666666
+     ],
+     [
+      9,
+      7
+     ]
+    ],
+    [
+     "Tourneys played",
+     8,
+     7
+    ],
+    [
+     "Coach games/wins/points",
+     [
+      3,
+      1,
+      4
+     ],
+     [
+      4,
+      1,
+      4
+     ]
+    ]
+   ]
+  },
+  {
    "player": "not.me",
    "diffs": [
     [
@@ -1290,39 +2868,133 @@
    ]
   },
   {
-   "player": "olong",
+   "player": "kbizzle",
    "diffs": [
     [
+     "Games Played",
+     42,
+     39
+    ],
+    [
+     "Games Won",
+     14.166666666666666,
+     13.5
+    ],
+    [
+     "Personal Score",
+     45.0,
+     42
+    ],
+    [
+     "Res Games",
+     27.666666666666664,
+     25
+    ],
+    [
+     "Res Wins",
+     7.666666666666666,
+     7
+    ],
+    [
      "Spy Games",
-     16.0,
-     17
+     14.333333333333332,
+     15
     ],
     [
      "Spy Wins",
-     9.0,
-     10
+     6.5,
+     7
+    ],
+    [
+     "VT games/wins",
+     [
+      16.666666666666668,
+      5.666666666666667
+     ],
+     [
+      16,
+      5
+     ]
+    ],
+    [
+     "Merlin games/wins",
+     [
+      7.0,
+      0.0
+     ],
+     [
+      5,
+      0
+     ]
     ],
     [
      "Assassin games/wins",
      [
-      10.5,
+      9.5,
       4.5
      ],
      [
-      11,
+      10,
       5
      ]
     ],
     [
      "Morgana games/wins",
      [
-      3.5,
-      3.5
+      1.8333333333333333,
+      1.0
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    [
+     "Tourneys played",
+     14,
+     13
+    ]
+   ]
+  },
+  {
+   "player": "ObeyMrWalrus",
+   "diffs": [
+    [
+     "Games Played",
+     40,
+     36
+    ],
+    [
+     "Res Games",
+     29.0,
+     25
+    ],
+    [
+     "VT games/wins",
+     [
+      15.0,
+      6.0
+     ],
+     [
+      12,
+      6
+     ]
+    ],
+    [
+     "Percival games/wins",
+     [
+      5.0,
+      3.0
      ],
      [
       4,
-      4
+      3
      ]
+    ],
+    [
+     "Tourneys played",
+     11,
+     10
     ]
    ]
   },
@@ -1353,43 +3025,6 @@
    ]
   },
   {
-   "player": "kbizzle",
-   "diffs": [
-    [
-     "Spy Games",
-     14.0,
-     15
-    ],
-    [
-     "Spy Wins",
-     6.5,
-     7
-    ],
-    [
-     "Assassin games/wins",
-     [
-      9.5,
-      4.5
-     ],
-     [
-      10,
-      5
-     ]
-    ],
-    [
-     "Morgana games/wins",
-     [
-      1.5,
-      1.0
-     ],
-     [
-      2,
-      1
-     ]
-    ]
-   ]
-  },
-  {
    "player": "Ba3henov",
    "diffs": [
     [
@@ -1400,24 +3035,396 @@
    ]
   },
   {
-   "player": "hermione",
+   "player": "killer",
    "diffs": [
     [
+     "Games Played",
+     38,
+     33
+    ],
+    [
+     "Games Won",
+     24.5,
+     21.5
+    ],
+    [
      "Personal Score",
-     109.0,
-     99
+     78.0,
+     67
+    ],
+    [
+     "Res Games",
+     20.5,
+     18
+    ],
+    [
+     "Res Wins",
+     10.0,
+     7
+    ],
+    [
+     "Spy Games",
+     17.5,
+     16
+    ],
+    [
+     "Spy Wins",
+     14.5,
+     15
+    ],
+    [
+     "VT games/wins",
+     [
+      10.0,
+      5.0
+     ],
+     [
+      9,
+      4
+     ]
+    ],
+    [
+     "Merlin games/wins",
+     [
+      5.5,
+      3.0
+     ],
+     [
+      4,
+      1
+     ]
+    ],
+    [
+     "Assassin games/wins",
+     [
+      10.0,
+      8.0
+     ],
+     [
+      8,
+      8
+     ]
+    ],
+    [
+     "Morgana games/wins",
+     [
+      6.5,
+      6.5
+     ],
+     [
+      7,
+      7
+     ]
+    ],
+    [
+     "Tourneys played",
+     10,
+     9
+    ]
+   ]
+  },
+  {
+   "player": "GioIzHawt",
+   "diffs": [
+    [
+     "Games Played",
+     37,
+     33
+    ],
+    [
+     "Games Won",
+     20.0,
+     17
+    ],
+    [
+     "Personal Score",
+     63.0,
+     53
+    ],
+    [
+     "Res Games",
+     24.0,
+     22
+    ],
+    [
+     "Res Wins",
+     10.0,
+     9
+    ],
+    [
+     "Spy Games",
+     13.0,
+     11
+    ],
+    [
+     "Spy Wins",
+     10.0,
+     8
+    ],
+    [
+     "VT games/wins",
+     [
+      12.0,
+      3.0
+     ],
+     [
+      11,
+      3
+     ]
+    ],
+    [
+     "Percival games/wins",
+     [
+      8.0,
+      4.0
+     ],
+     [
+      7,
+      3
+     ]
+    ],
+    [
+     "Assassin games/wins",
+     [
+      5.0,
+      4.0
+     ],
+     [
+      4,
+      3
+     ]
+    ],
+    [
+     "Morgana games/wins",
+     [
+      8.0,
+      6.0
+     ],
+     [
+      7,
+      5
+     ]
+    ],
+    [
+     "Tourneys played",
+     12,
+     11
+    ]
+   ]
+  },
+  {
+   "player": "Wrath",
+   "diffs": [
+    [
+     "Games Played",
+     36,
+     33
+    ],
+    [
+     "Res Games",
+     22.0,
+     21
+    ],
+    [
+     "Spy Games",
+     14.0,
+     12
+    ],
+    [
+     "Merlin games/wins",
+     [
+      7.0,
+      2.0
+     ],
+     [
+      6,
+      2
+     ]
+    ],
+    [
+     "Assassin games/wins",
+     [
+      10.0,
+      5.0
+     ],
+     [
+      9,
+      5
+     ]
+    ],
+    [
+     "Morgana games/wins",
+     [
+      4.0,
+      2.0
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    [
+     "Tourneys played",
+     10,
+     9
+    ]
+   ]
+  },
+  {
+   "player": "glorious",
+   "diffs": [
+    [
+     "Games Played",
+     35,
+     32
+    ],
+    [
+     "Games Won",
+     13.0,
+     12
+    ],
+    [
+     "Personal Score",
+     42.0,
+     39
+    ],
+    [
+     "Res Games",
+     27.0,
+     24
+    ],
+    [
+     "Res Wins",
+     6.0,
+     5
+    ],
+    [
+     "VT games/wins",
+     [
+      17.0,
+      3.0
+     ],
+     [
+      15,
+      3
+     ]
+    ],
+    [
+     "Percival games/wins",
+     [
+      8.0,
+      3.0
+     ],
+     [
+      7,
+      2
+     ]
+    ],
+    [
+     "Tourneys played",
+     10,
+     9
+    ]
+   ]
+  },
+  {
+   "player": "QuinnWuest",
+   "diffs": [
+    [
+     "Games Played",
+     35,
+     30
+    ],
+    [
+     "Games Won",
+     17.0,
+     15
+    ],
+    [
+     "Personal Score",
+     55.0,
+     48
+    ],
+    [
+     "Res Games",
+     24.666666666666668,
+     21
+    ],
+    [
+     "Res Wins",
+     11.0,
+     10
+    ],
+    [
+     "Spy Games",
+     10.333333333333332,
+     9
+    ],
+    [
+     "Spy Wins",
+     6.0,
+     5
+    ],
+    [
+     "VT games/wins",
+     [
+      15.0,
+      7.0
+     ],
+     [
+      14,
+      7
+     ]
+    ],
+    [
+     "Percival games/wins",
+     [
+      5.666666666666666,
+      1.0
+     ],
+     [
+      4,
+      1
+     ]
+    ],
+    [
+     "Merlin games/wins",
+     [
+      4.0,
+      3.0
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    [
+     "Assassin games/wins",
+     [
+      4.333333333333334,
+      3.0
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    [
+     "Tourneys played",
+     7,
+     6
     ],
     [
      "Coach games/wins/points",
      [
-      3,
       1,
-      4
+      1,
+      3
      ],
      [
-      4,
+      2,
       1,
-      4
+      3
      ]
     ]
    ]
@@ -1446,48 +3453,6 @@
       12,
       4,
       13
-     ]
-    ]
-   ]
-  },
-  {
-   "player": "killer",
-   "diffs": [
-    [
-     "Res Games",
-     17.5,
-     18
-    ],
-    [
-     "Spy Games",
-     15.5,
-     16
-    ],
-    [
-     "Spy Wins",
-     14.5,
-     15
-    ],
-    [
-     "Merlin games/wins",
-     [
-      3.5,
-      1.0
-     ],
-     [
-      4,
-      1
-     ]
-    ],
-    [
-     "Morgana games/wins",
-     [
-      6.5,
-      6.5
-     ],
-     [
-      7,
-      7
      ]
     ]
    ]
@@ -1539,6 +3504,148 @@
    ]
   },
   {
+   "player": "SquirlinMerlin",
+   "diffs": [
+    [
+     "Games Played",
+     32,
+     28
+    ],
+    [
+     "Games Won",
+     10.666666666666668,
+     9
+    ],
+    [
+     "Personal Score",
+     33.0,
+     27
+    ],
+    [
+     "Res Games",
+     17.666666666666668,
+     16
+    ],
+    [
+     "Res Wins",
+     5.666666666666666,
+     5
+    ],
+    [
+     "Spy Games",
+     14.333333333333334,
+     12
+    ],
+    [
+     "Spy Wins",
+     5.0,
+     4
+    ],
+    [
+     "Percival games/wins",
+     [
+      3.666666666666667,
+      0.6666666666666666
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    [
+     "Assassin games/wins",
+     [
+      8.333333333333332,
+      4.0
+     ],
+     [
+      6,
+      3
+     ]
+    ],
+    [
+     "Tourneys played",
+     10,
+     9
+    ]
+   ]
+  },
+  {
+   "player": "Autoprick",
+   "diffs": [
+    [
+     "Games Played",
+     31,
+     27
+    ],
+    [
+     "Games Won",
+     13.0,
+     12
+    ],
+    [
+     "Personal Score",
+     47.0,
+     44
+    ],
+    [
+     "Res Games",
+     19.0,
+     18
+    ],
+    [
+     "Spy Games",
+     12.0,
+     9
+    ],
+    [
+     "Spy Wins",
+     6.0,
+     5
+    ],
+    [
+     "VT games/wins",
+     [
+      12.0,
+      5.0
+     ],
+     [
+      11,
+      5
+     ]
+    ],
+    [
+     "Assassin games/wins",
+     [
+      6.0,
+      3.0
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    [
+     "Tourneys played",
+     7,
+     6
+    ],
+    [
+     "Coach games/wins/points",
+     [
+      3,
+      1,
+      3
+     ],
+     [
+      4,
+      1,
+      3
+     ]
+    ]
+   ]
+  },
+  {
    "player": "Mysticsquire",
    "diffs": [
     [
@@ -1557,38 +3664,406 @@
    ]
   },
   {
-   "player": "QuinnWuest",
+   "player": "pat",
    "diffs": [
     [
-     "Coach games/wins/points",
+     "Games Played",
+     30,
+     27
+    ],
+    [
+     "Games Won",
+     13.0,
+     11
+    ],
+    [
+     "Personal Score",
+     69.0,
+     62
+    ],
+    [
+     "Res Games",
+     19.0,
+     18
+    ],
+    [
+     "Res Wins",
+     8.0,
+     7
+    ],
+    [
+     "Spy Games",
+     11.0,
+     9
+    ],
+    [
+     "Spy Wins",
+     5.0,
+     4
+    ],
+    [
+     "Percival games/wins",
      [
-      1,
-      1,
-      3
+      3.0,
+      1.0
      ],
      [
       2,
-      1,
-      3
+      0
+     ]
+    ],
+    [
+     "Morgana games/wins",
+     [
+      8.0,
+      3.0
+     ],
+     [
+      6,
+      2
+     ]
+    ],
+    [
+     "Tourneys played",
+     7,
+     6
+    ],
+    [
+     "Coach games/wins/points",
+     [
+      9,
+      2,
+      7
+     ],
+     [
+      8,
+      2,
+      7
      ]
     ]
    ]
   },
   {
-   "player": "Autoprick",
+   "player": "TheHats",
    "diffs": [
     [
-     "Coach games/wins/points",
+     "Games Played",
+     30,
+     29
+    ],
+    [
+     "Res Games",
+     21.0,
+     20
+    ],
+    [
+     "VT games/wins",
      [
-      2,
-      1,
+      13.0,
+      6.0
+     ],
+     [
+      12,
+      6
+     ]
+    ],
+    [
+     "Tourneys played",
+     13,
+     12
+    ]
+   ]
+  },
+  {
+   "player": "Wednesday",
+   "diffs": [
+    [
+     "Games Played",
+     29,
+     25
+    ],
+    [
+     "Games Won",
+     14.0,
+     11
+    ],
+    [
+     "Personal Score",
+     50.0,
+     40
+    ],
+    [
+     "Res Games",
+     19.0,
+     16
+    ],
+    [
+     "Res Wins",
+     7.0,
+     5
+    ],
+    [
+     "Spy Games",
+     10.0,
+     9
+    ],
+    [
+     "Spy Wins",
+     7.0,
+     6
+    ],
+    [
+     "VT games/wins",
+     [
+      13.0,
+      4.0
+     ],
+     [
+      11,
       3
+     ]
+    ],
+    [
+     "Percival games/wins",
+     [
+      1.0,
+      1.0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     "Morgana games/wins",
+     [
+      5.0,
+      3.0
      ],
      [
       4,
-      1,
+      2
+     ]
+    ],
+    [
+     "Tourneys played",
+     9,
+     8
+    ]
+   ]
+  },
+  {
+   "player": "Stromblessed",
+   "diffs": [
+    [
+     "Games Played",
+     28,
+     25
+    ],
+    [
+     "Games Won",
+     14.500000000000002,
+     13.5
+    ],
+    [
+     "Personal Score",
+     60.0,
+     56
+    ],
+    [
+     "Res Games",
+     14.000000000000004,
+     13
+    ],
+    [
+     "Res Wins",
+     5.5,
+     5
+    ],
+    [
+     "Spy Games",
+     14.0,
+     13
+    ],
+    [
+     "VT games/wins",
+     [
+      4.999999999999999,
+      1.1666666666666665
+     ],
+     [
+      5,
+      1
+     ]
+    ],
+    [
+     "Percival games/wins",
+     [
+      3.6666666666666665,
+      2.333333333333333
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    [
+     "Merlin games/wins",
+     [
+      5.333333333333333,
+      2.0
+     ],
+     [
+      5,
+      2
+     ]
+    ],
+    [
+     "Morgana games/wins",
+     [
+      7.0,
+      4.0
+     ],
+     [
+      6,
+      4
+     ]
+    ],
+    [
+     "Tourneys played",
+     7,
+     6
+    ]
+   ]
+  },
+  {
+   "player": "wolfbloodwitch",
+   "diffs": [
+    [
+     "Games Played",
+     28,
+     24
+    ],
+    [
+     "Games Won",
+     10.666666666666666,
+     10
+    ],
+    [
+     "Personal Score",
+     50.0,
+     47
+    ],
+    [
+     "Res Games",
+     18.0,
+     15
+    ],
+    [
+     "Res Wins",
+     6.666666666666666,
+     6
+    ],
+    [
+     "Spy Games",
+     10.0,
+     9
+    ],
+    [
+     "VT games/wins",
+     [
+      9.333333333333332,
+      3.3333333333333335
+     ],
+     [
+      7,
       3
      ]
+    ],
+    [
+     "Percival games/wins",
+     [
+      2.3333333333333335,
+      0.0
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    [
+     "Merlin games/wins",
+     [
+      6.333333333333333,
+      3.3333333333333335
+     ],
+     [
+      6,
+      3
+     ]
+    ],
+    [
+     "Morgana games/wins",
+     [
+      4.0,
+      0.0
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    [
+     "Tourneys played",
+     6,
+     5
+    ]
+   ]
+  },
+  {
+   "player": "Nyed",
+   "diffs": [
+    [
+     "Games Played",
+     27,
+     25
+    ],
+    [
+     "Res Games",
+     22.0,
+     21
+    ],
+    [
+     "Spy Games",
+     5.0,
+     4
+    ],
+    [
+     "Percival games/wins",
+     [
+      4.0,
+      2.0
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    [
+     "Morgana games/wins",
+     [
+      1.0,
+      0.0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     "Tourneys played",
+     7,
+     6
     ]
    ]
   },
@@ -1611,27 +4086,92 @@
    ]
   },
   {
-   "player": "Stromblessed",
+   "player": "BasicNerd",
    "diffs": [
     [
-     "Res Games",
-     12.0,
+     "Games Played",
+     26,
+     21
+    ],
+    [
+     "Games Won",
+     16.0,
      13
     ],
     [
+     "Personal Score",
+     56.0,
+     45
+    ],
+    [
+     "Res Games",
+     21.0,
+     17
+    ],
+    [
      "Res Wins",
-     4.5,
-     5
+     12.0,
+     10
+    ],
+    [
+     "Spy Games",
+     5.0,
+     4
+    ],
+    [
+     "Spy Wins",
+     4.0,
+     3
     ],
     [
      "VT games/wins",
      [
-      4.0,
-      0.5
+      12.0,
+      7.0
      ],
      [
-      5,
-      1
+      9,
+      5
+     ]
+    ],
+    [
+     "Merlin games/wins",
+     [
+      5.0,
+      2.0
+     ],
+     [
+      4,
+      2
+     ]
+    ],
+    [
+     "Assassin games/wins",
+     [
+      3.0,
+      3.0
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    [
+     "Tourneys played",
+     5,
+     4
+    ],
+    [
+     "Coach games/wins/points",
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      0
      ]
     ]
    ]
@@ -1640,11 +4180,95 @@
    "player": "Spellblade",
    "diffs": [
     [
+     "Games Played",
+     26,
+     22
+    ],
+    [
+     "Games Won",
+     13.0,
+     10
+    ],
+    [
+     "Personal Score",
+     46.0,
+     35
+    ],
+    [
+     "Res Games",
+     18.0,
+     15
+    ],
+    [
+     "Res Wins",
+     7.0,
+     5
+    ],
+    [
+     "Spy Games",
+     8.0,
+     7
+    ],
+    [
+     "Spy Wins",
+     6.0,
+     5
+    ],
+    [
+     "VT games/wins",
+     [
+      10.0,
+      4.0
+     ],
+     [
+      9,
+      3
+     ]
+    ],
+    [
+     "Percival games/wins",
+     [
+      5.0,
+      1.0
+     ],
+     [
+      4,
+      1
+     ]
+    ],
+    [
+     "Merlin games/wins",
+     [
+      3.0,
+      2.0
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    [
+     "Morgana games/wins",
+     [
+      6.0,
+      5.0
+     ],
+     [
+      5,
+      4
+     ]
+    ],
+    [
+     "Tourneys played",
+     5,
+     4
+    ],
+    [
      "Coach games/wins/points",
      [
-      0,
-      0,
-      0
+      2,
+      1,
+      4
      ],
      [
       1,
@@ -1655,20 +4279,379 @@
    ]
   },
   {
-   "player": "BasicNerd",
+   "player": "Gawaine",
    "diffs": [
     [
-     "Coach games/wins/points",
+     "Games Played",
+     25,
+     20
+    ],
+    [
+     "Games Won",
+     8.333333333333334,
+     6
+    ],
+    [
+     "Personal Score",
+     33.0,
+     25
+    ],
+    [
+     "Res Games",
+     17.0,
+     14
+    ],
+    [
+     "Res Wins",
+     5.333333333333333,
+     5
+    ],
+    [
+     "Spy Games",
+     8.0,
+     6
+    ],
+    [
+     "Spy Wins",
+     3.0,
+     1
+    ],
+    [
+     "VT games/wins",
      [
-      0,
-      0,
-      0
+      12.000000000000002,
+      4.333333333333333
      ],
      [
-      1,
+      10,
+      4
+     ]
+    ],
+    [
+     "Percival games/wins",
+     [
+      1.0,
+      0.0
+     ],
+     [
       0,
       0
      ]
+    ],
+    [
+     "Assassin games/wins",
+     [
+      5.0,
+      2.0
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    [
+     "Tourneys played",
+     6,
+     5
+    ],
+    [
+     "Coach games/wins/points",
+     [
+      4,
+      1,
+      4
+     ],
+     [
+      3,
+      0,
+      0
+     ]
+    ]
+   ]
+  },
+  {
+   "player": "starkrush",
+   "diffs": [
+    [
+     "Games Played",
+     24,
+     23
+    ],
+    [
+     "Games Won",
+     10.0,
+     9
+    ],
+    [
+     "Res Games",
+     16.0,
+     15
+    ],
+    [
+     "Res Wins",
+     7.0,
+     6
+    ],
+    [
+     "Percival games/wins",
+     [
+      7.0,
+      3.0
+     ],
+     [
+      6,
+      2
+     ]
+    ],
+    [
+     "Tourneys played",
+     6,
+     5
+    ]
+   ]
+  },
+  {
+   "player": "retributionist",
+   "diffs": [
+    [
+     "Games Played",
+     24,
+     20
+    ],
+    [
+     "Games Won",
+     11.333333333333336,
+     10
+    ],
+    [
+     "Personal Score",
+     38.0,
+     31
+    ],
+    [
+     "Res Games",
+     15.666666666666668,
+     13
+    ],
+    [
+     "Res Wins",
+     6.333333333333333,
+     6
+    ],
+    [
+     "Spy Games",
+     8.333333333333332,
+     7
+    ],
+    [
+     "Spy Wins",
+     4.999999999999999,
+     4
+    ],
+    [
+     "VT games/wins",
+     [
+      7.666666666666666,
+      5.333333333333333
+     ],
+     [
+      6,
+      5
+     ]
+    ],
+    [
+     "Merlin games/wins",
+     [
+      3.0,
+      0.0
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    [
+     "Assassin games/wins",
+     [
+      5.999999999999999,
+      3.666666666666667
+     ],
+     [
+      5,
+      3
+     ]
+    ],
+    [
+     "Morgana games/wins",
+     [
+      2.3333333333333335,
+      1.3333333333333333
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    [
+     "Tourneys played",
+     6,
+     5
+    ]
+   ]
+  },
+  {
+   "player": "Sachin151",
+   "diffs": [
+    [
+     "Games Played",
+     23,
+     20
+    ],
+    [
+     "Games Won",
+     9.0,
+     7
+    ],
+    [
+     "Personal Score",
+     37.0,
+     31
+    ],
+    [
+     "Res Games",
+     13.0,
+     11
+    ],
+    [
+     "Res Wins",
+     5.0,
+     4
+    ],
+    [
+     "Spy Games",
+     10.0,
+     9
+    ],
+    [
+     "Spy Wins",
+     4.0,
+     3
+    ],
+    [
+     "VT games/wins",
+     [
+      7.0,
+      3.0
+     ],
+     [
+      5,
+      2
+     ]
+    ],
+    [
+     "Morgana games/wins",
+     [
+      7.0,
+      3.0
+     ],
+     [
+      6,
+      2
+     ]
+    ],
+    [
+     "Tourneys played",
+     7,
+     6
+    ]
+   ]
+  },
+  {
+   "player": "Abe",
+   "diffs": [
+    [
+     "Games Played",
+     23,
+     20
+    ],
+    [
+     "Games Won",
+     10.666666666666666,
+     9
+    ],
+    [
+     "Personal Score",
+     31.0,
+     25
+    ],
+    [
+     "Res Games",
+     11.666666666666666,
+     9
+    ],
+    [
+     "Res Wins",
+     5.333333333333334,
+     4
+    ],
+    [
+     "Spy Games",
+     11.333333333333332,
+     12
+    ],
+    [
+     "Spy Wins",
+     5.333333333333334,
+     5
+    ],
+    [
+     "VT games/wins",
+     [
+      3.333333333333333,
+      2.0
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    [
+     "Percival games/wins",
+     [
+      6.333333333333333,
+      3.3333333333333335
+     ],
+     [
+      5,
+      2
+     ]
+    ],
+    [
+     "Merlin games/wins",
+     [
+      2.0,
+      0.0
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    [
+     "Assassin games/wins",
+     [
+      5.333333333333334,
+      1.3333333333333333
+     ],
+     [
+      6,
+      1
+     ]
+    ],
+    [
+     "Tourneys played",
+     7,
+     6
     ]
    ]
   },
@@ -1715,6 +4698,103 @@
    ]
   },
   {
+   "player": "Queen00",
+   "diffs": [
+    [
+     "Games Played",
+     21,
+     15
+    ],
+    [
+     "Games Won",
+     10.0,
+     9
+    ],
+    [
+     "Personal Score",
+     53.0,
+     48
+    ],
+    [
+     "Res Games",
+     17.0,
+     13
+    ],
+    [
+     "Res Wins",
+     9.0,
+     8
+    ],
+    [
+     "Spy Games",
+     4.0,
+     2
+    ],
+    [
+     "VT games/wins",
+     [
+      8.0,
+      4.0
+     ],
+     [
+      6,
+      3
+     ]
+    ],
+    [
+     "Percival games/wins",
+     [
+      4.0,
+      2.0
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    [
+     "Assassin games/wins",
+     [
+      1.0,
+      0.0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     "Morgana games/wins",
+     [
+      2.0,
+      1.0
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    [
+     "Tourneys played",
+     4,
+     3
+    ],
+    [
+     "Coach games/wins/points",
+     [
+      2,
+      1,
+      4
+     ],
+     [
+      5,
+      1,
+      3
+     ]
+    ]
+   ]
+  },
+  {
    "player": "NyanCat",
    "diffs": [
     [
@@ -1748,6 +4828,63 @@
    ]
   },
   {
+   "player": "Thiercy",
+   "diffs": [
+    [
+     "Games Played",
+     20,
+     17
+    ],
+    [
+     "Games Won",
+     9.0,
+     7
+    ],
+    [
+     "Personal Score",
+     59.0,
+     53
+    ],
+    [
+     "Spy Games",
+     11.0,
+     8
+    ],
+    [
+     "Spy Wins",
+     4.0,
+     2
+    ],
+    [
+     "Assassin games/wins",
+     [
+      6.0,
+      0.0
+     ],
+     [
+      5,
+      0
+     ]
+    ],
+    [
+     "Morgana games/wins",
+     [
+      5.0,
+      4.0
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    [
+     "Tourneys played",
+     5,
+     4
+    ]
+   ]
+  },
+  {
    "player": "Antaria",
    "diffs": [
     [
@@ -1758,22 +4895,103 @@
    ]
   },
   {
-   "player": "Abe",
+   "player": "Iconic",
    "diffs": [
     [
-     "Spy Games",
-     11.0,
-     12
+     "Games Played",
+     19,
+     14
     ],
     [
-     "Assassin games/wins",
+     "Games Won",
+     8.0,
+     6
+    ],
+    [
+     "Personal Score",
+     43.0,
+     33
+    ],
+    [
+     "Res Games",
+     14.0,
+     10
+    ],
+    [
+     "Res Wins",
+     4.0,
+     3
+    ],
+    [
+     "Spy Games",
+     5.0,
+     4
+    ],
+    [
+     "Spy Wins",
+     4.0,
+     3
+    ],
+    [
+     "VT games/wins",
+     [
+      5.0,
+      2.0
+     ],
+     [
+      4,
+      2
+     ]
+    ],
+    [
+     "Percival games/wins",
+     [
+      4.0,
+      1.0
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    [
+     "Merlin games/wins",
      [
       5.0,
       1.0
      ],
      [
-      6,
+      4,
       1
+     ]
+    ],
+    [
+     "Assassin games/wins",
+     [
+      3.0,
+      3.0
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    [
+     "Tourneys played",
+     4,
+     3
+    ],
+    [
+     "Coach games/wins/points",
+     [
+      3,
+      2,
+      6
+     ],
+     [
+      3,
+      1,
+      3
      ]
     ]
    ]
@@ -1797,6 +5015,63 @@
    ]
   },
   {
+   "player": "benjamin172",
+   "diffs": [
+    [
+     "Games Played",
+     16,
+     12
+    ],
+    [
+     "Games Won",
+     8.333333333333332,
+     7
+    ],
+    [
+     "Personal Score",
+     27.0,
+     23
+    ],
+    [
+     "Res Games",
+     10.0,
+     6
+    ],
+    [
+     "Res Wins",
+     2.3333333333333335,
+     1
+    ],
+    [
+     "Percival games/wins",
+     [
+      2.666666666666667,
+      0.3333333333333333
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    [
+     "Merlin games/wins",
+     [
+      3.3333333333333335,
+      1.0
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    [
+     "Tourneys played",
+     4,
+     3
+    ]
+   ]
+  },
+  {
    "player": "leaf",
    "diffs": [
     [
@@ -1807,20 +5082,131 @@
    ]
   },
   {
-   "player": "Queen00",
+   "player": "Ragdoll0100",
    "diffs": [
     [
-     "Coach games/wins/points",
+     "Games Played",
+     15,
+     11
+    ],
+    [
+     "Games Won",
+     7.0,
+     4
+    ],
+    [
+     "Personal Score",
+     22.0,
+     12
+    ],
+    [
+     "Res Games",
+     11.0,
+     9
+    ],
+    [
+     "Res Wins",
+     5.0,
+     4
+    ],
+    [
+     "Spy Games",
+     4.0,
+     2
+    ],
+    [
+     "Spy Wins",
+     2.0,
+     0
+    ],
+    [
+     "VT games/wins",
      [
-      1,
-      0,
-      0
+      10.0,
+      5.0
      ],
      [
-      5,
-      1,
-      3
+      8,
+      4
      ]
+    ],
+    [
+     "Assassin games/wins",
+     [
+      4.0,
+      2.0
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    [
+     "Tourneys played",
+     5,
+     4
+    ]
+   ]
+  },
+  {
+   "player": "Jaro",
+   "diffs": [
+    [
+     "Games Played",
+     15,
+     11
+    ],
+    [
+     "Games Won",
+     6.0,
+     5
+    ],
+    [
+     "Personal Score",
+     18.0,
+     15
+    ],
+    [
+     "Res Games",
+     10.0,
+     7
+    ],
+    [
+     "Spy Games",
+     5.0,
+     4
+    ],
+    [
+     "Spy Wins",
+     4.0,
+     3
+    ],
+    [
+     "VT games/wins",
+     [
+      6.0,
+      1.0
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    [
+     "Assassin games/wins",
+     [
+      3.0,
+      3.0
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    [
+     "Tourneys played",
+     4,
+     3
     ]
    ]
   },
@@ -1871,24 +5257,6 @@
       2,
       1,
       4
-     ]
-    ]
-   ]
-  },
-  {
-   "player": "Iconic",
-   "diffs": [
-    [
-     "Coach games/wins/points",
-     [
-      1,
-      0,
-      0
-     ],
-     [
-      3,
-      1,
-      3
      ]
     ]
    ]
@@ -1981,6 +5349,84 @@
    ]
   },
   {
+   "player": "KingGus",
+   "diffs": [
+    [
+     "Games Played",
+     12,
+     7
+    ],
+    [
+     "Games Won",
+     5.0,
+     2
+    ],
+    [
+     "Personal Score",
+     16.0,
+     6
+    ],
+    [
+     "Res Games",
+     10.0,
+     6
+    ],
+    [
+     "Res Wins",
+     3.0,
+     1
+    ],
+    [
+     "Spy Games",
+     2.0,
+     1
+    ],
+    [
+     "Spy Wins",
+     2.0,
+     1
+    ],
+    [
+     "Percival games/wins",
+     [
+      2.0,
+      1.0
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    [
+     "Merlin games/wins",
+     [
+      4.0,
+      1.0
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    [
+     "Morgana games/wins",
+     [
+      1.0,
+      1.0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     "Tourneys played",
+     3,
+     2
+    ]
+   ]
+  },
+  {
    "player": "bb",
    "diffs": [
     [
@@ -2027,6 +5473,404 @@
      "Personal Score",
      34.0,
      33
+    ]
+   ]
+  },
+  {
+   "player": "hannah8",
+   "diffs": [
+    [
+     "Games Played",
+     11,
+     6
+    ],
+    [
+     "Games Won",
+     6.0,
+     2
+    ],
+    [
+     "Personal Score",
+     20.0,
+     7
+    ],
+    [
+     "Res Games",
+     9.0,
+     4
+    ],
+    [
+     "Res Wins",
+     4.0,
+     0
+    ],
+    [
+     "VT games/wins",
+     [
+      4.0,
+      2.0
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    [
+     "Percival games/wins",
+     [
+      4.0,
+      1.0
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    [
+     "Merlin games/wins",
+     [
+      1.0,
+      1.0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     "Tourneys played",
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "player": "Kingsman",
+   "diffs": [
+    [
+     "Games Played",
+     11,
+     6
+    ],
+    [
+     "Games Won",
+     3.0,
+     2
+    ],
+    [
+     "Personal Score",
+     9.0,
+     6
+    ],
+    [
+     "Res Games",
+     6.0,
+     3
+    ],
+    [
+     "Spy Games",
+     5.0,
+     3
+    ],
+    [
+     "Spy Wins",
+     3.0,
+     2
+    ],
+    [
+     "VT games/wins",
+     [
+      2.0,
+      0.0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     "Merlin games/wins",
+     [
+      1.0,
+      0.0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     "Assassin games/wins",
+     [
+      3.0,
+      3.0
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    [
+     "Morgana games/wins",
+     [
+      1.0,
+      0.0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     "Tourneys played",
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "player": "TheBlueDude7",
+   "diffs": [
+    [
+     "Games Played",
+     10,
+     5
+    ],
+    [
+     "Games Won",
+     5.0,
+     3
+    ],
+    [
+     "Personal Score",
+     19.0,
+     12
+    ],
+    [
+     "Res Games",
+     7.0,
+     4
+    ],
+    [
+     "Spy Games",
+     3.0,
+     1
+    ],
+    [
+     "Spy Wins",
+     3.0,
+     1
+    ],
+    [
+     "VT games/wins",
+     [
+      4.0,
+      2.0
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    [
+     "Percival games/wins",
+     [
+      2.0,
+      0.0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     "Assassin games/wins",
+     [
+      2.0,
+      2.0
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    [
+     "Morgana games/wins",
+     [
+      1.0,
+      1.0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     "Tourneys played",
+     3,
+     2
+    ]
+   ]
+  },
+  {
+   "player": "HONGA",
+   "diffs": [
+    [
+     "Games Played",
+     10,
+     6
+    ],
+    [
+     "Games Won",
+     5.666666666666666,
+     3
+    ],
+    [
+     "Personal Score",
+     18.0,
+     9
+    ],
+    [
+     "Res Games",
+     4.666666666666667,
+     3
+    ],
+    [
+     "Res Wins",
+     2.6666666666666665,
+     1
+    ],
+    [
+     "Spy Games",
+     5.333333333333333,
+     3
+    ],
+    [
+     "Spy Wins",
+     3.0,
+     2
+    ],
+    [
+     "VT games/wins",
+     [
+      1.3333333333333333,
+      0.3333333333333333
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    [
+     "Percival games/wins",
+     [
+      2.0,
+      2.0
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    [
+     "Merlin games/wins",
+     [
+      1.3333333333333333,
+      0.3333333333333333
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    [
+     "Assassin games/wins",
+     [
+      4.0,
+      2.0
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    [
+     "Morgana games/wins",
+     [
+      1.3333333333333333,
+      1.0
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    [
+     "Tourneys played",
+     3,
+     2
+    ]
+   ]
+  },
+  {
+   "player": "CarpetCat",
+   "diffs": [
+    [
+     "Games Played",
+     9,
+     7
+    ],
+    [
+     "Games Won",
+     3.0,
+     2
+    ],
+    [
+     "Personal Score",
+     8.0,
+     5
+    ],
+    [
+     "Res Games",
+     7.0,
+     6
+    ],
+    [
+     "Spy Games",
+     2.0,
+     1
+    ],
+    [
+     "Spy Wins",
+     2.0,
+     1
+    ],
+    [
+     "VT games/wins",
+     [
+      7.0,
+      1.0
+     ],
+     [
+      6,
+      1
+     ]
+    ],
+    [
+     "Assassin games/wins",
+     [
+      1.0,
+      1.0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     "Tourneys played",
+     4,
+     3
     ]
    ]
   },
@@ -2085,6 +5929,365 @@
       2,
       2
      ]
+    ]
+   ]
+  },
+  {
+   "player": "bystander",
+   "diffs": [
+    [
+     "Games Played",
+     8,
+     5
+    ],
+    [
+     "Games Won",
+     3.0,
+     2
+    ],
+    [
+     "Personal Score",
+     9.0,
+     6
+    ],
+    [
+     "Res Games",
+     6.0,
+     4
+    ],
+    [
+     "Res Wins",
+     3.0,
+     2
+    ],
+    [
+     "Spy Games",
+     2.0,
+     1
+    ],
+    [
+     "VT games/wins",
+     [
+      4.0,
+      1.0
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    [
+     "Merlin games/wins",
+     [
+      2.0,
+      2.0
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    [
+     "Assassin games/wins",
+     [
+      1.0,
+      0.0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     "Tourneys played",
+     3,
+     2
+    ]
+   ]
+  },
+  {
+   "player": "shx1999",
+   "diffs": [
+    [
+     "Games Played",
+     8,
+     5
+    ],
+    [
+     "Games Won",
+     4.0,
+     2
+    ],
+    [
+     "Personal Score",
+     12.0,
+     6
+    ],
+    [
+     "Res Games",
+     6.0,
+     4
+    ],
+    [
+     "Res Wins",
+     2.0,
+     1
+    ],
+    [
+     "Spy Games",
+     2.0,
+     1
+    ],
+    [
+     "Spy Wins",
+     2.0,
+     1
+    ],
+    [
+     "VT games/wins",
+     [
+      2.0,
+      1.0
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    [
+     "Merlin games/wins",
+     [
+      2.0,
+      0.0
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    [
+     "Assassin games/wins",
+     [
+      2.0,
+      2.0
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    [
+     "Tourneys played",
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "player": "AsherHalperin",
+   "diffs": [
+    [
+     "Games Played",
+     8,
+     6
+    ],
+    [
+     "Games Won",
+     2.0,
+     1
+    ],
+    [
+     "Personal Score",
+     6.0,
+     3
+    ],
+    [
+     "Res Games",
+     6.0,
+     4
+    ],
+    [
+     "Res Wins",
+     2.0,
+     1
+    ],
+    [
+     "Percival games/wins",
+     [
+      2.0,
+      1.0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     "Tourneys played",
+     3,
+     2
+    ]
+   ]
+  },
+  {
+   "player": "gimbap",
+   "diffs": [
+    [
+     "Games Played",
+     8,
+     5
+    ],
+    [
+     "Games Won",
+     5.0,
+     4
+    ],
+    [
+     "Personal Score",
+     18.0,
+     15
+    ],
+    [
+     "Res Games",
+     3.0,
+     1
+    ],
+    [
+     "Spy Games",
+     5.0,
+     4
+    ],
+    [
+     "Spy Wins",
+     5.0,
+     4
+    ],
+    [
+     "VT games/wins",
+     [
+      2.0,
+      0.0
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    [
+     "Percival games/wins",
+     [
+      1.0,
+      0.0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     "Morgana games/wins",
+     [
+      2.0,
+      2.0
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    [
+     "Tourneys played",
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "player": "NoLifeKing",
+   "diffs": [
+    [
+     "Games Played",
+     8,
+     4
+    ],
+    [
+     "Games Won",
+     4.333333333333333,
+     1
+    ],
+    [
+     "Personal Score",
+     15.0,
+     3
+    ],
+    [
+     "Res Games",
+     4.333333333333333,
+     3
+    ],
+    [
+     "Res Wins",
+     1.3333333333333333,
+     0
+    ],
+    [
+     "Spy Games",
+     3.6666666666666665,
+     1
+    ],
+    [
+     "Spy Wins",
+     3.0,
+     1
+    ],
+    [
+     "VT games/wins",
+     [
+      2.0,
+      1.0
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    [
+     "Merlin games/wins",
+     [
+      2.333333333333333,
+      0.3333333333333333
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    [
+     "Assassin games/wins",
+     [
+      1.6666666666666665,
+      1.0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     "Morgana games/wins",
+     [
+      1.0,
+      1.0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     "Tourneys played",
+     2,
+     1
     ]
    ]
   },
@@ -2185,6 +6388,95 @@
    ]
   },
   {
+   "player": "ProNub",
+   "diffs": [
+    [
+     "Games Played",
+     7,
+     2
+    ],
+    [
+     "Games Won",
+     3.0,
+     0
+    ],
+    [
+     "Personal Score",
+     12.0,
+     0
+    ],
+    [
+     "Res Games",
+     6.0,
+     2
+    ],
+    [
+     "Res Wins",
+     2.0,
+     0
+    ],
+    [
+     "Spy Games",
+     1.0,
+     0
+    ],
+    [
+     "Spy Wins",
+     1.0,
+     0
+    ],
+    [
+     "VT games/wins",
+     [
+      2.6666666666666665,
+      0.6666666666666666
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    [
+     "Percival games/wins",
+     [
+      0.3333333333333333,
+      0.3333333333333333
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     "Merlin games/wins",
+     [
+      3.0,
+      1.0
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    [
+     "Morgana games/wins",
+     [
+      1.0,
+      1.0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     "Tourneys played",
+     2,
+     1
+    ]
+   ]
+  },
+  {
    "player": "Hades",
    "diffs": [
     [
@@ -2225,6 +6517,84 @@
    ]
   },
   {
+   "player": "Sakl",
+   "diffs": [
+    [
+     "Games Played",
+     6,
+     2
+    ],
+    [
+     "Games Won",
+     3.0,
+     0
+    ],
+    [
+     "Personal Score",
+     11.0,
+     0
+    ],
+    [
+     "Res Games",
+     3.0,
+     1
+    ],
+    [
+     "Res Wins",
+     1.0,
+     0
+    ],
+    [
+     "Spy Games",
+     3.0,
+     1
+    ],
+    [
+     "Spy Wins",
+     2.0,
+     0
+    ],
+    [
+     "VT games/wins",
+     [
+      2.0,
+      0.0
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    [
+     "Percival games/wins",
+     [
+      1.0,
+      1.0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     "Morgana games/wins",
+     [
+      2.0,
+      2.0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     "Tourneys played",
+     2,
+     1
+    ]
+   ]
+  },
+  {
    "player": "Lillyneth",
    "diffs": [
     [
@@ -2243,6 +6613,89 @@
      23
     ]
    ]
+  },
+  {
+   "player": "AkaneSusQueen",
+   "diffs": [
+    [
+     "Games Played",
+     5,
+     4
+    ],
+    [
+     "Res Games",
+     4.0,
+     3
+    ],
+    [
+     "VT games/wins",
+     [
+      3.0,
+      1.0
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    [
+     "Tourneys played",
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "player": "Devil74488",
+   "diffs": [
+    [
+     "Games Played",
+     5,
+     2
+    ],
+    [
+     "Res Games",
+     3.0,
+     2
+    ],
+    [
+     "Spy Games",
+     2.0,
+     0
+    ],
+    [
+     "VT games/wins",
+     [
+      2.0,
+      0.0
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    [
+     "Morgana games/wins",
+     [
+      2.0,
+      0.0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     "Tourneys played",
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "player": "MistyTheNail",
+   "what": "not in the global sheet",
+   "mine": 5
   },
   {
    "player": "eg06",
@@ -2283,6 +6736,100 @@
    ]
   },
   {
+   "player": "Nightsnake",
+   "diffs": [
+    [
+     "Games Played",
+     4,
+     2
+    ],
+    [
+     "Personal Score",
+     2.0,
+     3
+    ],
+    [
+     "Res Games",
+     3.0,
+     2
+    ],
+    [
+     "Spy Games",
+     1.0,
+     0
+    ],
+    [
+     "Merlin games/wins",
+     [
+      2.0,
+      1.0
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    [
+     "Morgana games/wins",
+     [
+      1.0,
+      0.0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     "Tourneys played",
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "player": "TrueParanormal",
+   "diffs": [
+    [
+     "Games Played",
+     4,
+     2
+    ],
+    [
+     "Res Games",
+     4.0,
+     2
+    ],
+    [
+     "Percival games/wins",
+     [
+      1.0,
+      0.0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     "Merlin games/wins",
+     [
+      1.0,
+      0.0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     "Tourneys played",
+     2,
+     1
+    ]
+   ]
+  },
+  {
    "player": "Escher",
    "diffs": [
     [
@@ -2309,6 +6856,16 @@
    ]
   },
   {
+   "player": "perryy",
+   "what": "not in the global sheet",
+   "mine": 3
+  },
+  {
+   "player": "MuscatGrapes",
+   "what": "not in the global sheet",
+   "mine": 3
+  },
+  {
    "player": "DAlil",
    "diffs": [
     [
@@ -2317,6 +6874,16 @@
      14
     ]
    ]
+  },
+  {
+   "player": "Shaw",
+   "what": "not in the global sheet",
+   "mine": 2
+  },
+  {
+   "player": "ShoeFly",
+   "what": "not in the global sheet",
+   "mine": 2
   },
   {
    "player": "InEdibleCake",
