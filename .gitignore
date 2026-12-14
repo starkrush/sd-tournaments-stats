@@ -4,3 +4,7 @@ sync/state.json
 sync/snap.json
 sync/parsed.json
 *.xlsx
+test/site/
+test/sync/state.json
+test/sync/snap.json
+test/sync/parsed.json

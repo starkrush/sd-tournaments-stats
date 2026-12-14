@@ -2,6 +2,7 @@
 # when a new game is finished it reruns the odds, commits the rebaked page and redeploys GitHub Pages, then starts
 # a fresh run to keep watching. Nothing is committed or deployed when nothing is new.
 # Paused while sync/config.json has "active": false (each hourly run then exits in seconds).
+# "test_sheet_id" in sync/config.json, when set, also watches a test copy of the sheet and serves it at /test/.
 # A run also stops early when no game is due and the next one starts more than an hour away.
 # "Run workflow" by hand with "force" ticked rebuilds and redeploys the site once, even if paused.
 name: sync
@@ -28,54 +29,23 @@ jobs:
       again: ${{ steps.loop.outputs.again }}
     steps:
       - uses: actions/checkout@v7
-      - name: Active?
+      - name: Anything to watch?
         id: cfg
         run: |
-          python3 -c "import json;c=json.load(open('sync/config.json'));print('active='+str(c['active']).lower());print('sheet='+c['sheet_id'])" >> "$GITHUB_OUTPUT"
+          python3 -c "import json;c=json.load(open('sync/config.json'));print('on='+str(bool(c.get('active') or c.get('test_sheet_id'))).lower())" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v7
-        if: steps.cfg.outputs.active == 'true' || inputs.force
+        if: steps.cfg.outputs.on == 'true' || inputs.force
         with:
           python-version: '3.12'
       - name: Install readers
-        if: steps.cfg.outputs.active == 'true' || inputs.force
+        if: steps.cfg.outputs.on == 'true' || inputs.force
         run: |
           python -m pip install --quiet openpyxl
           npm ci --prefix tools --silent
       - name: Check the sheet every minute
         id: loop
-        if: steps.cfg.outputs.active == 'true' || inputs.force
-        env:
-          SHEET: ${{ steps.cfg.outputs.sheet }}
-          FORCE: ${{ inputs.force && '--force' || '' }}
-        run: |
-          end=$((SECONDS + 55*60))
-          while :; do
-            if curl -fsSL --retry 2 -o /tmp/s.xlsx "https://docs.google.com/spreadsheets/d/$SHEET/export?format=xlsx"; then
-              out=$(python -I sync/check.py /tmp/s.xlsx $FORCE) || out='{"action":"error"}'
-              echo "$(date -u +%H:%M) $out"
-              act=$(echo "$out" | python -c "import sys,json;print(json.load(sys.stdin)['action'])")
-              if [ "$act" = publish ] || [ "$act" = rebuild ]; then
-                echo deploy=true >> "$GITHUB_OUTPUT"
-                if [ "$act" = publish ]; then
-                  git config user.name "github-actions[bot]"
-                  git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-                  git add sync/last.json page/index.html page/tabs.js
-                  git commit -q -m "Game $(echo "$out" | python -c "import sys,json;print(json.load(sys.stdin)['g'])") synced"
-                  git push -q
-                  [ -z "$FORCE" ] && echo again=true >> "$GITHUB_OUTPUT"
-                fi
-                break
-              fi
-              [ "$act" = done ] && { echo "All games done."; break; }
-              idle=$(echo "$out" | python -c "import sys,json,time;o=json.load(sys.stdin);n=o.get('nextAt');print('yes' if not o.get('due') and not o.get('partial') and n and n-time.time()>3900 else 'no')")
-              [ "$idle" = yes ] && { echo "Next game is over an hour away; stopping until the next hourly run."; break; }
-            else
-              echo "$(date -u +%H:%M) sheet download failed"
-            fi
-            [ -n "$FORCE" ] && break
-            [ $SECONDS -ge $end ] && break
-            sleep 60
-          done
+        if: steps.cfg.outputs.on == 'true' || inputs.force
+        run: python -I sync/watch.py ${{ inputs.force && '--force' || '' }}
       - uses: actions/upload-pages-artifact@v5
         if: steps.loop.outputs.deploy == 'true'
         with:
