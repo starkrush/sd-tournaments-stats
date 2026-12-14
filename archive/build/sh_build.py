@@ -79,7 +79,9 @@ withpts = {T for T, tr in out['tournaments'].items() if tr['games'] and all(g['p
 for T, tr in out['tournaments'].items():
     for i, tm in enumerate(tr['teams']):
         tm['wins'] = num(tm['wins'])
-        if T in withpts and tm['pts'] is not None: tm['ded'] = num(Fr(tm['pts']).limit_denominator(12) - tpts.get((T, i), 0))
+        # sheet total minus the points read per game: not shown as deductions yet, as the per-game points don't always
+        # add up to the sheet's totals (kept in verify.json until the tournament sheets' deductions are read)
+        if T in withpts and tm['pts'] is not None: tm['_gap'] = num(Fr(tm['pts']).limit_denominator(12) - tpts.get((T, i), 0))
 for m in out['modes'].values(): m['games'] = num(m['games']); m['libWins'] = num(m['libWins'])
 for n, p in sorted(pl.items(), key=lambda x: x[0].lower()):
     s = SP.get(n, {})
@@ -101,6 +103,7 @@ for r in csv.DictReader(open(os.path.join(D, 'names_cross.csv'), encoding='utf-8
     if ans.lower() == 'yes' or (ans and ans.lower() != 'no'):
         n = cur.get(r['sh_name'].strip().lower()) or old.get(r['sh_name'].strip().lower()) or r['sh_name'].strip()
         out['cross'][n] = r['avalon_name'].strip() if ans.lower() == 'yes' else ans
+gaps = {(T, i): tm.pop('_gap') for T, tr in out['tournaments'].items() for i, tm in enumerate(tr['teams']) if '_gap' in tm}
 json.dump(out, open(os.path.join(A, 'sh.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 
 # ---- verify against the sheet's Personal Stats (fractions shown there are rounded, so allow 0.06)
@@ -128,7 +131,7 @@ for n, s in SP.items():
             if diff(num(mine), b['score']): rep['scores'].append({'t': int(t), 'name': n, 'points_won': num(mine), 'sheet_score': b['score']})
 for T in sorted(withpts, key=lambda x: int(x[2:])):
     for tm in out['tournaments'][T]['teams']:
-        if tm['ded']: rep['teams'].append({'t': int(T[2:]), 'team': tm['name'], 'sheet_pts': tm['pts'], 'ded_or_adjustment': tm['ded']})
+        if gaps.get((T, out['tournaments'][T]['teams'].index(tm))): rep['teams'].append({'t': int(T[2:]), 'team': tm['name'], 'sheet_pts': tm['pts'], 'sheet_minus_points_won': gaps[(T, out['tournaments'][T]['teams'].index(tm))]})
 rep['summary'] = {'players': len(SP), 'players_all_match': len(SP) - len(rep['players']), 'player_tournaments': sum(len(s['byT']) for s in SP.values()),
                   'player_tournaments_gp_gw_match': sum(len(s['byT']) for s in SP.values()) - len(rep['byT']),
                   'tournaments_with_game_points': sorted(int(T[2:]) for T in withpts), 'score_differences': len(rep['scores'])}
