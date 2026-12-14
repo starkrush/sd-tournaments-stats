@@ -14,7 +14,7 @@ function doPost(e) {
     cache.put('n', String(n + 1), 600);
     var type = ['bug', 'feature', 'other'].indexOf(d.type) >= 0 ? d.type : 'other';
     var sh = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
-    if (sh.getLastRow() === 0) sh.appendRow(['When (UTC)', 'Type', 'Message', 'Name', 'Page', 'Status']);
+    if (sh.getLastRow() === 0) sh.appendRow(['When', 'Type', 'Message', 'Name', 'Page', 'Status']);
     var clean = function (s, n) { s = String(s || '').slice(0, n); return /^[=+\-@]/.test(s) ? "'" + s : s; }; // no formulas
     sh.appendRow([new Date(), type, clean(msg, MAX_LEN), clean(d.name, 80), clean(d.page, 200), 'new']);
     return out_('ok');

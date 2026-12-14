@@ -30,4 +30,10 @@ Actions > sync > Run workflow, tick "force".
 ## Feedback
 The page's "Feedback" button (shown once `feedback_url` is set in `sync/config.json`) posts to a Google Apps Script
 web app (`feedback/Code.gs`) owned by the site owner, which appends rows to the "Avalon odds page - feedback inbox"
-Google Sheet. No login for viewers. Honeypot field, 2000-character cap, 3 sends per 10 minutes per browser, 40 per 10 minutes overall.
+Google Sheet (id `1tvL6K2gHAV2sPjLKsXz2XnKVGa4i1YDZ2PKuz9h30e4`). No login for viewers. Honeypot field, 2000-character cap,
+3 sends per 10 minutes per browser, 40 per 10 minutes overall. One-time setup: `feedback/DEPLOY.md`.
+
+Reading the feedback (for a future Claude thread): open the sheet with the Google Drive connector
+(`read_file_content` on the id above); do not make it public. Columns: When, Type (bug/feature/other), Message,
+Name, Page, Status. Summarise rows with Status `new`, grouped by type, merging duplicates, and propose which to build.
+The owner marks rows `done` or `skip` in the Status column; only the owner edits the sheet.
